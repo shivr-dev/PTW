@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PTW 2027 | The Global Communication Standard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-red: #d32f2f;
+            --brand-red-dark: #b71c1c;
+            --brand-dark: #0d1117;
+            --brand-mid: #1a2233;
+            --brand-light: #ffffff;
+            --text-gray: #6b7280;
+            --text-mid: #374151;
+            --accent-gold: #f59e0b;
+            --bg-subtle: #f8fafc;
+            --border: #e5e7eb;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #fff; color: var(--brand-dark); overflow-x: hidden; font-family: 'Inter', system-ui, sans-serif; }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background-color: var(--brand-red);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 48px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+        }
+        .nav-left { display: flex; align-items: center; gap: 44px; }
+        .logo { font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 900; letter-spacing: -1px; cursor: pointer; }
+        .logo span { color: rgba(255,255,255,0.55); font-weight: 400; font-size: 13px; margin-left: 6px; letter-spacing: 2px; vertical-align: middle; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links li { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; opacity: 0.88; transition: 0.2s; letter-spacing: 0.5px; text-transform: uppercase; }
+        .nav-links li:hover { opacity: 1; }
+        .lang-switcher select {
+            background: rgba(255,255,255,0.18);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+        }
+        .lang-switcher select option { color: black; }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh;
+            background-image: linear-gradient(135deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.65) 100%), url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        .hero-eyebrow {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 24px;
+            border: 1px solid rgba(245,158,11,0.4);
+            padding: 6px 18px;
+            border-radius: 2px;
+            background: rgba(245,158,11,0.08);
+        }
+        .hero h1 {
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            font-style: italic;
+            line-height: 1.05;
+            letter-spacing: -2.5px;
+            max-width: 920px;
+            margin-bottom: 28px;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+        }
+        .hero-sub {
+            color: rgba(255,255,255,0.78);
+            font-size: 17px;
+            font-weight: 400;
+            max-width: 540px;
+            margin-bottom: 44px;
+            line-height: 1.7;
+        }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+        .hero-btn {
+            padding: 17px 34px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800;
+            border: 2px solid transparent; cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            letter-spacing: 0.5px; text-transform: uppercase;
+        }
+        .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.22); }
+        .hero-btn.primary { background: var(--brand-red); color: white; border-color: var(--brand-red); }
+        .hero-btn.secondary { background: transparent; color: white; border-color: rgba(255,255,255,0.7); }
+        .hero-btn.secondary:hover { background: rgba(255,255,255,0.12); }
+
+        /* Scroll indicator */
+        .scroll-hint {
+            position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+            color: rgba(255,255,255,0.5); font-size: 12px; letter-spacing: 2px;
+            text-transform: uppercase; font-family: 'Montserrat', sans-serif;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .scroll-hint::after {
+            content: ''; width: 1px; height: 40px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+            animation: scrollPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes scrollPulse { 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            background: var(--brand-dark);
+            padding: 0 48px;
+            display: flex;
+            justify-content: center;
+            gap: 0;
+        }
+        .stat-item {
+            flex: 1;
+            max-width: 220px;
+            padding: 36px 24px;
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.08);
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .stat-number span { color: var(--brand-red); }
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SECTION COMMONS ===== */
+        .section-eyebrow {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 4px; text-transform: uppercase;
+            color: var(--brand-red); margin-bottom: 14px;
+        }
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem; font-weight: 900;
+            line-height: 1.15; letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+        .section-desc {
+            font-size: 16px; color: var(--text-gray);
+            line-height: 1.75; max-width: 560px;
+        }
+
+        /* ===== FEATURES ===== */
+        .features-section { max-width: 1120px; margin: 0 auto; padding: 110px 24px 60px; }
+        .feature-row {
+            display: flex; align-items: center; gap: 80px; margin-bottom: 110px;
+        }
+        .feature-row.reverse { flex-direction: row-reverse; }
+        .feature-text { flex: 1; }
+        .feature-text .check-list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+        .check-item {
+            display: flex; align-items: flex-start; gap: 12px;
+            font-size: 15px; color: var(--text-mid); line-height: 1.5;
+        }
+        .check-icon {
+            width: 22px; height: 22px; background: var(--brand-red);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; margin-top: 1px;
+            font-size: 11px; color: white; font-weight: 700;
+        }
+        .feature-visual {
+            flex: 1; height: 360px; border-radius: 12px; overflow: hidden;
+            position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.14);
+        }
+        .feature-visual img { width: 100%; height: 100%; object-fit: cover; }
+        .feature-visual .img-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(211,47,47,0.15), transparent);
+        }
+
+        /* ===== SCORE SYSTEM ===== */
+        .score-section {
+            background: var(--bg-subtle);
+            padding: 100px 24px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .score-inner { max-width: 1120px; margin: 0 auto; }
+        .score-header { text-align: center; margin-bottom: 64px; }
+        .score-header .section-desc { margin: 0 auto; }
+        .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .score-card {
+            background: white; border-radius: 12px;
+            padding: 32px 28px;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.25s, transform 0.25s;
+        }
+        .score-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,0.1); transform: translateY(-4px); }
+        .score-card-icon {
+            width: 48px; height: 48px; background: #fef2f2; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px;
+        }
+        .score-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.3px;
+        }
+        .score-card p { font-size: 14px; color: var(--text-gray); line-height: 1.65; }
+        .score-range {
+            margin-top: 16px; display: inline-block;
+            background: #fef2f2; color: var(--brand-red);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px; font-weight: 800;
+            padding: 5px 12px; border-radius: 4px; letter-spacing: 1px;
+        }
+
+        /* ===== CERTIFICATION / AUTHORITY ===== */
+        .cert-section { padding: 100px 24px; max-width: 1120px; margin: 0 auto; }
+        .cert-header { text-align: center; margin-bottom: 64px; }
+        .cert-logos {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+            border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+        }
+        .cert-logo-item {
+            padding: 30px 20px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+            text-align: center;
+            gap: 10px;
+        }
+        .cert-logo-item:hover { background: #fef2f2; }
+        .cert-logo-item:nth-child(6n) { border-right: none; }
+        .cert-logo-item:nth-child(n+7) { border-bottom: none; }
+        .cert-uni-abbr {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px; font-weight: 900;
+            color: var(--brand-dark); letter-spacing: -0.5px;
+        }
+        .cert-uni-name {
+            font-size: 11px; color: var(--text-gray);
+            font-weight: 500; line-height: 1.4;
+        }
+        .cert-note {
+            text-align: center; margin-top: 32px;
+            font-size: 13px; color: var(--text-gray);
+        }
+        .cert-note strong { color: var(--brand-red); }
+
+        /* ===== PROCESS ===== */
+        .process-section {
+            background: var(--brand-dark); padding: 100px 24px; position: relative; overflow: hidden;
+        }
+        .process-section::before {
+            content: ''; position: absolute;
+            top: -200px; right: -200px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(211,47,47,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .process-inner { max-width: 1000px; margin: 0 auto; }
+        .process-header { text-align: center; margin-bottom: 72px; }
+        .process-header .section-title { color: white; }
+        .process-header .section-desc { color: rgba(255,255,255,0.55); margin: 0 auto; }
+        .process-steps { display: flex; gap: 0; position: relative; }
+        .process-steps::before {
+            content: ''; position: absolute; top: 32px; left: 32px; right: 32px; height: 2px;
+            background: linear-gradient(to right, var(--brand-red), rgba(211,47,47,0.2));
+        }
+        .process-step { flex: 1; text-align: center; padding: 0 20px; position: relative; }
+        .step-number {
+            width: 64px; height: 64px; background: var(--brand-red);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; color: white;
+            margin: 0 auto 24px; position: relative; z-index: 1;
+            border: 4px solid var(--brand-dark);
+        }
+        .step-icon { font-size: 26px; }
+        .process-step h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px; font-weight: 800; color: white;
+            margin-bottom: 10px; letter-spacing: -0.2px;
+        }
+        .process-step p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+        .step-days {
+            display: inline-block; margin-top: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px; font-weight: 700;
+            color: var(--accent-gold); letter-spacing: 1px;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section { padding: 100px 24px; background: var(--bg-subtle); border-top: 1px solid var(--border); }
+        .testimonials-inner { max-width: 1120px; margin: 0 auto; }
+        .testimonials-header { text-align: center; margin-bottom: 64px; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testimonial-card {
+            background: white; border-radius: 12px;
+            padding: 36px 32px; border: 1px solid var(--border);
+            position: relative; transition: box-shadow 0.25s;
+        }
+        .testimonial-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,0.09); }
+        .quote-mark {
+            font-size: 60px; color: #fecaca; font-family: Georgia, serif;
+            line-height: 0.7; margin-bottom: 16px; display: block;
+        }
+        .testimonial-text { font-size: 15px; color: var(--text-mid); line-height: 1.75; margin-bottom: 24px; }
+        .testimonial-author { display: flex; align-items: center; gap: 14px; }
+        .author-avatar {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-red), #ef5350);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 900; color: white;
+            flex-shrink: 0;
+        }
+        .author-name { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; }
+        .author-meta { font-size: 12px; color: var(--text-gray); margin-top: 2px; }
+        .star-row { display: flex; gap: 3px; margin-bottom: 16px; }
+        .star { color: var(--accent-gold); font-size: 14px; }
+
+        /* ===== COMPARISON TABLE ===== */
+        .compare-section { padding: 100px 24px; max-width: 1120px; margin: 0 auto; }
+        .compare-header { text-align: center; margin-bottom: 56px; }
+        .compare-table {
+            width: 100%; border-collapse: collapse;
+            border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+        }
+        .compare-table th {
+            padding: 20px 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px; font-weight: 800;
+            text-align: left; background: var(--brand-dark); color: white;
+        }
+        .compare-table th.highlight { background: var(--brand-red); }
+        .compare-table td {
+            padding: 18px 24px; font-size: 14px;
+            border-top: 1px solid var(--border); color: var(--text-mid);
+        }
+        .compare-table tr:hover td { background: #fef9f9; }
+        .compare-table td.highlight { background: #fff5f5; font-weight: 600; color: var(--brand-red); }
+        .badge-yes { color: #16a34a; font-weight: 700; }
+        .badge-no { color: #9ca3af; }
+        .badge-partial { color: var(--accent-gold); font-weight: 600; }
+
+        /* ===== CTA BANNER ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--brand-red) 0%, #b71c1c 100%);
+            padding: 90px 24px; text-align: center; position: relative; overflow: hidden;
+        }
+        .cta-section::before {
+            content: 'PTW'; position: absolute;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 260px; font-weight: 900; font-style: italic;
+            color: rgba(255,255,255,0.05); top: 50%; left: 50%;
+            transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+        }
+        .cta-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.2rem; font-weight: 900; font-style: italic;
+            color: white; letter-spacing: -1.5px;
+            margin-bottom: 20px; position: relative;
+        }
+        .cta-section p { color: rgba(255,255,255,0.75); font-size: 17px; margin-bottom: 44px; position: relative; }
+        .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+        .cta-btn {
+            padding: 18px 40px; font-family: 'Montserrat', sans-serif;
+            font-size: 15px; font-weight: 800; cursor: pointer;
+            border: 2px solid transparent; transition: 0.2s;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .cta-btn.white { background: white; color: var(--brand-red); border-color: white; }
+        .cta-btn.white:hover { background: transparent; color: white; }
+        .cta-btn.outline { background: transparent; color: white; border-color: rgba(255,255,255,0.6); }
+        .cta-btn.outline:hover { background: rgba(255,255,255,0.12); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--brand-dark); color: rgba(255,255,255,0.45);
+            padding: 56px 48px 36px;
+        }
+        .footer-top {
+            display: flex; justify-content: space-between; margin-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 48px;
+        }
+        .footer-brand .logo-f {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px; font-weight: 900; color: white; margin-bottom: 12px;
+        }
+        .footer-brand p { font-size: 13px; max-width: 280px; line-height: 1.7; }
+        .footer-col h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px; font-weight: 700; color: white;
+            letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+        }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-col ul li { font-size: 13px; cursor: pointer; transition: 0.2s; }
+        .footer-col ul li:hover { color: rgba(255,255,255,0.8); }
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 12px;
+        }
+        .footer-bottom-links { display: flex; gap: 20px; }
+        .footer-bottom-links span { cursor: pointer; transition: 0.2s; }
+        .footer-bottom-links span:hover { color: rgba(255,255,255,0.7); }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+            display: none; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; transition: opacity 0.3s;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content {
+            background: white; padding: 44px; border-radius: 14px;
+            width: 100%; max-width: 460px; position: relative;
+            transform: scale(0.92); transition: transform 0.3s;
+            box-shadow: 0 32px 64px rgba(0,0,0,0.3);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .close-btn {
+            position: absolute; top: 16px; right: 20px;
+            font-size: 22px; cursor: pointer; color: #9ca3af;
+            border: none; background: transparent; line-height: 1;
+        }
+        .close-btn:hover { color: #374151; }
+        .modal-header { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+        .modal-desc { color: var(--text-gray); font-size: 14px; margin-bottom: 28px; line-height: 1.6; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 13px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 15px;
+            outline: none; transition: border 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--brand-red); }
+        .submit-btn {
+            width: 100%; padding: 15px; background: var(--brand-red); color: white;
+            border: none; border-radius: 8px; font-family: 'Montserrat', sans-serif;
+            font-size: 15px; font-weight: 800; cursor: pointer; letter-spacing: 0.3px;
+            transition: background 0.2s;
+        }
+        .submit-btn:hover { background: var(--brand-red-dark); }
+        #successScreen { display: none; text-align: center; }
+        .success-icon { font-size: 56px; margin-bottom: 14px; }
+        .ticket-box {
+            background: #f8fafc; border: 2px dashed #e5e7eb;
+            padding: 22px 20px; margin: 20px 0; border-radius: 10px;
+        }
+        .ticket-label { font-size: 11px; color: #9ca3af; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+        .ticket-number { font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 900; color: var(--brand-red); letter-spacing: 3px; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">PTW <span>2027</span></div>
+            <ul class="nav-links">
+                <li data-i18n="navTakers" onclick="openModal('register')">Test Takers</li>
+                <li data-i18n="navOrgs" onclick="openModal('org')">Organisations</li>
+                <li data-i18n="navNews">News & Insights</li>
+            </ul>
+        </div>
+        <div class="lang-switcher">
+            <select id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="en">English (EN)</option>
+                <option value="zh">简体中文 (ZH)</option>
+                <option value="ja">日本語 (JA)</option>
+                <option value="ko">한국어 (KO)</option>
+                <option value="fr">Français (FR)</option>
+                <option value="ru">Русский (RU)</option>
+            </select>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="heroSection">
+        <div class="hero-eyebrow" data-i18n="heroEyebrow">Recognized in 160+ Countries · Since 2019</div>
+        <h1 data-i18n="heroTitle">The World's Most<br><em>Authoritative</em> Global<br>Communication Test</h1>
+        <p class="hero-sub" data-i18n="heroSub">PTW 2027 sets the new standard for cross-cultural communication assessment — trusted by the world's most demanding institutions.</p>
+        <div class="hero-buttons">
+            <button class="hero-btn primary" data-i18n="btnTaker" onclick="openModal('register')">Register for PTW</button>
+            <button class="hero-btn secondary" data-i18n="btnOrg" onclick="openModal('org')">For Organizations</button>
+        </div>
+        <div class="scroll-hint">Scroll</div>
+    </header>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">13<span>K+</span></div>
+            <div class="stat-label" data-i18n="stat1">Accepting Institutions</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">160<span>+</span></div>
+            <div class="stat-label" data-i18n="stat2">Countries & Regions</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">4<span>M+</span></div>
+            <div class="stat-label" data-i18n="stat3">Test Takers Worldwide</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">4</div>
+            <div class="stat-label" data-i18n="stat4">Day Score Delivery</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">2<span>yr</span></div>
+            <div class="stat-label" data-i18n="stat5">Score Validity</div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="features-section">
+        <div class="feature-row">
+            <div class="feature-visual">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop" alt="Global recognition">
+                <div class="img-overlay"></div>
+            </div>
+            <div class="feature-text">
+                <div class="section-eyebrow" data-i18n="feat1Eyebrow">Global Recognition</div>
+                <h2 class="section-title" data-i18n="feat1Title">Limitless Boundaries.<br>Universal Recognition.</h2>
+                <p class="section-desc" data-i18n="feat1Desc">Trusted by 13,000+ top institutions in 160+ countries. PTW breaks the single-language barrier for authentic, real-world communication assessment.</p>
+                <div class="check-list">
+                    <div class="check-item"><div class="check-icon">✓</div><span data-i18n="feat1c1">Accepted by all Ivy League universities</span></div>
+                    <div class="check-item"><div class="check-icon">✓</div><span data-i18n="feat1c2">Recognized by 500+ top global employers</span></div>
+                    <div class="check-item"><div class="check-icon">✓</div><span data-i18n="feat1c3">Official immigration credential in 28 countries</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="feature-row reverse">
+            <div class="feature-visual">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop" alt="Flexible testing">
+                <div class="img-overlay"></div>
+            </div>
+            <div class="feature-text">
+                <div class="section-eyebrow" data-i18n="feat2Eyebrow">Flexible Testing</div>
+                <h2 class="section-title" data-i18n="feat2Title">Test Your Way.<br>Without Compromise.</h2>
+                <p class="section-desc" data-i18n="feat2Desc">Secure at-home proctoring or 800+ authorized test centers worldwide. You choose when and where, we ensure integrity.</p>
+                <div class="check-list">
+                    <div class="check-item"><div class="check-icon">✓</div><span data-i18n="feat2c1">AI-powered adaptive testing engine</span></div>
+                    <div class="check-item"><div class="check-icon">✓</div><span data-i18n="feat2c2">Real-time live proctoring with 99.8% uptime</span></div>
+                    <div class="check-item"><div class="check-icon">✓</div><span data-i18n="feat2c3">Score report available in 4 business days</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCORE SYSTEM -->
+    <section class="score-section">
+        <div class="score-inner">
+            <div class="score-header">
+                <div class="section-eyebrow" data-i18n="scoreEyebrow">Assessment Framework</div>
+                <h2 class="section-title" data-i18n="scoreTitle">Four Dimensions.<br>One Complete Picture.</h2>
+                <p class="section-desc" data-i18n="scoreDesc">The PTW scoring system evaluates authentic communication ability across four integrated dimensions, each scored independently and combined into your PTW Total.</p>
+            </div>
+            <div class="score-grid">
+                <div class="score-card">
+                    <div class="score-card-icon">🎧</div>
+                    <h3 data-i18n="score1Title">Listening</h3>
+                    <p data-i18n="score1Desc">Academic lectures, conversations, and discussions across multiple disciplines and accents.</p>
+                    <div class="score-range">0 – 30 pts</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-card-icon">📖</div>
+                    <h3 data-i18n="score2Title">Reading</h3>
+                    <p data-i18n="score2Desc">Complex academic texts testing inference, vocabulary, and structural comprehension.</p>
+                    <div class="score-range">0 – 30 pts</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-card-icon">✍️</div>
+                    <h3 data-i18n="score3Title">Writing</h3>
+                    <p data-i18n="score3Desc">Integrated and independent tasks scored by AI + human rater consensus for fairness.</p>
+                    <div class="score-range">0 – 30 pts</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-card-icon">🎤</div>
+                    <h3 data-i18n="score4Title">Speaking</h3>
+                    <p data-i18n="score4Desc">Spontaneous responses evaluated by certified AI speech analysis with human review.</p>
+                    <div class="score-range">0 – 30 pts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTHORITY & CERTIFICATION -->
+    <section class="cert-section">
+        <div class="cert-header">
+            <div class="section-eyebrow" data-i18n="certEyebrow">Institutional Trust</div>
+            <h2 class="section-title" data-i18n="certTitle">Accepted by the World's<br>Leading Institutions</h2>
+            <p class="section-desc" style="margin: 0 auto;" data-i18n="certDesc">From the most selective universities to Fortune 500 companies — PTW is the credential that opens every door.</p>
+        </div>
+        <div class="cert-logos">
+            <div class="cert-logo-item"><div class="cert-uni-abbr">MIT</div><div class="cert-uni-name">Massachusetts Inst. of Technology</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">Oxford</div><div class="cert-uni-name">University of Oxford</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">ETH</div><div class="cert-uni-name">ETH Zürich</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">NUS</div><div class="cert-uni-name">Nat'l University of Singapore</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">Harvard</div><div class="cert-uni-name">Harvard University</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">Sciences Po</div><div class="cert-uni-name">Sciences Po Paris</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">Tsinghua</div><div class="cert-uni-name">Tsinghua University</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">UCL</div><div class="cert-uni-name">University College London</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">McGill</div><div class="cert-uni-name">McGill University</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">KAIST</div><div class="cert-uni-name">Korea Adv. Inst. of Science &amp; Tech</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">Waseda</div><div class="cert-uni-name">Waseda University</div></div>
+            <div class="cert-logo-item"><div class="cert-uni-abbr">+12,994</div><div class="cert-uni-name">more institutions worldwide</div></div>
+        </div>
+        <p class="cert-note">Scores accepted by <strong>13,005 institutions</strong> as of June 2026 · <span style="cursor:pointer;text-decoration:underline;">View full list →</span></p>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process-section">
+        <div class="process-inner">
+            <div class="process-header">
+                <div class="section-eyebrow" style="color: var(--accent-gold);" data-i18n="processEyebrow">How It Works</div>
+                <h2 class="section-title" data-i18n="processTitle">From Registration<br>to Result in Days</h2>
+                <p class="section-desc" data-i18n="processDesc">A streamlined experience designed around your schedule — not the other way around.</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number"><span class="step-icon">📋</span></div>
+                    <h4 data-i18n="step1Title">Register Online</h4>
+                    <p data-i18n="step1Desc">Choose your format, date, and test center or home setup. Instant confirmation.</p>
+                    <div class="step-days" data-i18n="step1Time">Day 0</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number"><span class="step-icon">🖥️</span></div>
+                    <h4 data-i18n="step2Title">Take the Test</h4>
+                    <p data-i18n="step2Desc">3-hour adaptive exam at your chosen venue. Secure, flexible, and standardized.</p>
+                    <div class="step-days" data-i18n="step2Time">Test Day</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number"><span class="step-icon">⚙️</span></div>
+                    <h4 data-i18n="step3Title">AI + Human Scoring</h4>
+                    <p data-i18n="step3Desc">Industry-leading dual-scoring pipeline with independent human review.</p>
+                    <div class="step-days" data-i18n="step3Time">Days 1–3</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number"><span class="step-icon">📊</span></div>
+                    <h4 data-i18n="step4Title">Receive Scores</h4>
+                    <p data-i18n="step4Desc">Full score report + diagnostic feedback delivered to your portal.</p>
+                    <div class="step-days" data-i18n="step4Time">Day 4</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number"><span class="step-icon">🚀</span></div>
+                    <h4 data-i18n="step5Title">Send to Institutions</h4>
+                    <p data-i18n="step5Desc">One-click official score sending to unlimited institutions worldwide.</p>
+                    <div class="step-days" data-i18n="step5Time">Anytime</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+        <div class="testimonials-inner">
+            <div class="testimonials-header">
+                <div class="section-eyebrow" data-i18n="testEyebrow">Real Experiences</div>
+                <h2 class="section-title" data-i18n="testTitle">Trusted by Test Takers<br>Around the World</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="star-row">★★★★★</div>
+                    <span class="quote-mark">"</span>
+                    <p class="testimonial-text" data-i18n="test1Text">PTW's home edition was incredibly smooth. I received my scores in just 3 days and immediately sent them to six universities. The diagnostic breakdown helped me understand exactly where I stood.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">YK</div>
+                        <div>
+                            <div class="author-name" data-i18n="test1Name">Yuki Kimura</div>
+                            <div class="author-meta" data-i18n="test1Meta">Tokyo, Japan · Admitted to UCL</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="star-row">★★★★★</div>
+                    <span class="quote-mark">"</span>
+                    <p class="testimonial-text" data-i18n="test2Text">As an HR manager, PTW scores give us real insight into candidates' communication skills. The detailed sub-scores across all four dimensions tell a much richer story than a single number.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SL</div>
+                        <div>
+                            <div class="author-name" data-i18n="test2Name">Sophie Laurent</div>
+                            <div class="author-meta" data-i18n="test2Meta">Paris, France · HR Director, Schneider Electric</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="star-row">★★★★★</div>
+                    <span class="quote-mark">"</span>
+                    <p class="testimonial-text" data-i18n="test3Text">I took PTW in Seoul and the experience was seamless. The test center was well-organized, the content felt genuinely relevant to academic life, and the score report was the most detailed I've seen.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JP</div>
+                        <div>
+                            <div class="author-name" data-i18n="test3Name">Ji-ho Park</div>
+                            <div class="author-meta" data-i18n="test3Meta">Seoul, Korea · Graduate student at ETH Zürich</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="compare-section">
+        <div class="compare-header">
+            <div class="section-eyebrow" data-i18n="compareEyebrow">Why PTW</div>
+            <h2 class="section-title" data-i18n="compareTitle">The Clear Choice for<br>Global Communicators</h2>
+        </div>
+        <table class="compare-table">
+            <thead>
+                <tr>
+                    <th data-i18n="cmpFeature">Feature</th>
+                    <th class="highlight">PTW 2027</th>
+                    <th data-i18n="cmpOther1">Traditional Test A</th>
+                    <th data-i18n="cmpOther2">Traditional Test B</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-i18n="cmpRow1">Score delivery</td>
+                    <td class="highlight" data-i18n="cmpPTW1">4 business days</td>
+                    <td data-i18n="cmpA1">13 business days</td>
+                    <td data-i18n="cmpB1">5–7 business days</td>
+                </tr>
+                <tr>
+                    <td data-i18n="cmpRow2">Home testing option</td>
+                    <td class="highlight"><span class="badge-yes" data-i18n="yes">✓ Yes</span></td>
+                    <td><span class="badge-yes" data-i18n="yes">✓ Yes</span></td>
+                    <td><span class="badge-no" data-i18n="no">✗ No</span></td>
+                </tr>
+                <tr>
+                    <td data-i18n="cmpRow3">Diagnostic sub-scores</td>
+                    <td class="highlight"><span class="badge-yes" data-i18n="yes">✓ Full report</span></td>
+                    <td><span class="badge-partial" data-i18n="partial">◐ Limited</span></td>
+                    <td><span class="badge-partial" data-i18n="partial">◐ Limited</span></td>
+                </tr>
+                <tr>
+                    <td data-i18n="cmpRow4">Score validity</td>
+                    <td class="highlight" data-i18n="cmpPTW4">2 years</td>
+                    <td data-i18n="cmpA4">2 years</td>
+                    <td data-i18n="cmpB4">2 years</td>
+                </tr>
+                <tr>
+                    <td data-i18n="cmpRow5">Unlimited score sends</td>
+                    <td class="highlight"><span class="badge-yes">✓ Included</span></td>
+                    <td><span class="badge-no">✗ Paid add-on</span></td>
+                    <td><span class="badge-no">✗ Paid add-on</span></td>
+                </tr>
+                <tr>
+                    <td data-i18n="cmpRow6">AI + Human dual scoring</td>
+                    <td class="highlight"><span class="badge-yes">✓ Both tasks</span></td>
+                    <td><span class="badge-partial">◐ AI only</span></td>
+                    <td><span class="badge-partial">◐ Partial</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-section">
+        <h2 data-i18n="ctaTitle">Your Score.<br>Your World.</h2>
+        <p data-i18n="ctaDesc">Join 4 million+ test takers who chose PTW as their global communication credential.</p>
+        <div class="cta-actions">
+            <button class="cta-btn white" onclick="openModal('register')" data-i18n="btnTaker">Register for PTW</button>
+            <button class="cta-btn outline" onclick="openModal('org')" data-i18n="btnOrg">For Organizations</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo-f">PTW 2027</div>
+                <p>The global standard for communication assessment. Empowering individuals and institutions across 160+ countries.</p>
+            </div>
+            <div class="footer-col">
+                <h5 data-i18n="footerTest">Test Takers</h5>
+                <ul>
+                    <li>Register for PTW</li>
+                    <li>Test Centers</li>
+                    <li>Preparation Resources</li>
+                    <li>Score Verification</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5 data-i18n="footerOrgs">Organizations</h5>
+                <ul>
+                    <li>Institutional Portal</li>
+                    <li>Score Acceptance Policy</li>
+                    <li>Bulk Registration</li>
+                    <li>Research & Data</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5 data-i18n="footerAbout">About</h5>
+                <ul>
+                    <li>Our Mission</li>
+                    <li>Technology & Security</li>
+                    <li>Newsroom</li>
+                    <li>Careers</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2027 PTW Global Assessment. All rights reserved.</div>
+            <div class="footer-bottom-links">
+                <span>Privacy Policy</span>
+                <span>Terms of Use</span>
+                <span>Accessibility</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="interactiveModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div id="formScreen">
+                <h3 class="modal-header" id="modalTitle">Register for PTW</h3>
+                <p class="modal-desc" id="modalDesc">Secure your test date and center today.</p>
+                <form id="ptwForm" onsubmit="handleRegistration(event)">
+                    <div class="form-group">
+                        <label data-i18n="formType">Select Exam Format</label>
+                        <select id="examType">
+                            <option value="center">PTW iBT 2.0 (Test Center)</option>
+                            <option value="home">PTW Home Edition</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="formName">Full Name (As in Passport)</label>
+                        <input type="text" id="candidateName" required placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="formEmail">Email Address</label>
+                        <input type="email" id="candidateEmail" required placeholder="e.g. john@email.com">
+                    </div>
+                    <button type="submit" class="submit-btn" data-i18n="formSubmit">Confirm & Generate Ticket</button>
+                </form>
+            </div>
+            <div id="successScreen">
+                <div class="success-icon">✅</div>
+                <h3 class="modal-header" data-i18n="successTitle">Registration Successful!</h3>
+                <p class="modal-desc" data-i18n="successDesc">Your test seat has been reserved. Please save your registration number.</p>
+                <div class="ticket-box">
+                    <div class="ticket-label">PTW Registration No.</div>
+                    <div class="ticket-number" id="generatedNumber">PTW-00000000</div>
+                </div>
+                <button class="submit-btn" onclick="closeModal()" data-i18n="btnClose">Close & Return</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // City backgrounds — Shanghai fixed with a reliable image
+        const cityBackgrounds = {
+            en: 'url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2070&auto=format&fit=crop")',   // London
+            zh: 'url("https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?q=80&w=2070&auto=format&fit=crop")',   // Shanghai (fixed)
+            ja: 'url("https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=2070&auto=format&fit=crop")',   // Tokyo
+            ko: 'url("https://images.unsplash.com/photo-1538485399081-7191377e8241?q=80&w=2068&auto=format&fit=crop")',   // Seoul
+            fr: 'url("https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=2020&auto=format&fit=crop")',   // Paris
+            ru: 'url("https://images.unsplash.com/photo-1513326738677-b964603b136d?q=80&w=1949&auto=format&fit=crop")'   // Moscow
+        };
+
+        const i18n = {
+            en: {
+                navTakers:"Test Takers", navOrgs:"Organisations", navNews:"News & Insights",
+                heroEyebrow:"Recognized in 160+ Countries · Since 2019",
+                heroTitle:"The World's Most<br><em>Authoritative</em> Global<br>Communication Test",
+                heroSub:"PTW 2027 sets the new standard for cross-cultural communication assessment — trusted by the world's most demanding institutions.",
+                btnTaker:"Register for PTW", btnOrg:"For Organizations",
+                stat1:"Accepting Institutions", stat2:"Countries & Regions", stat3:"Test Takers Worldwide", stat4:"Day Score Delivery", stat5:"Score Validity",
+                feat1Eyebrow:"Global Recognition",
+                feat1Title:"Limitless Boundaries.<br>Universal Recognition.",
+                feat1Desc:"Trusted by 13,000+ top institutions in 160+ countries. PTW breaks the single-language barrier for authentic, real-world communication assessment.",
+                feat1c1:"Accepted by all Ivy League universities", feat1c2:"Recognized by 500+ top global employers", feat1c3:"Official immigration credential in 28 countries",
+                feat2Eyebrow:"Flexible Testing",
+                feat2Title:"Test Your Way.<br>Without Compromise.",
+                feat2Desc:"Secure at-home proctoring or 800+ authorized test centers worldwide. You choose when and where, we ensure integrity.",
+                feat2c1:"AI-powered adaptive testing engine", feat2c2:"Real-time live proctoring with 99.8% uptime", feat2c3:"Score report available in 4 business days",
+                scoreEyebrow:"Assessment Framework", scoreTitle:"Four Dimensions.<br>One Complete Picture.",
+                scoreDesc:"The PTW scoring system evaluates authentic communication ability across four integrated dimensions.",
+                score1Title:"Listening", score1Desc:"Academic lectures, conversations, and discussions across multiple disciplines and accents.",
+                score2Title:"Reading", score2Desc:"Complex academic texts testing inference, vocabulary, and structural comprehension.",
+                score3Title:"Writing", score3Desc:"Integrated and independent tasks scored by AI + human rater consensus for fairness.",
+                score4Title:"Speaking", score4Desc:"Spontaneous responses evaluated by certified AI speech analysis with human review.",
+                certEyebrow:"Institutional Trust", certTitle:"Accepted by the World's<br>Leading Institutions",
+                certDesc:"From the most selective universities to Fortune 500 companies — PTW is the credential that opens every door.",
+                processEyebrow:"How It Works", processTitle:"From Registration<br>to Result in Days",
+                processDesc:"A streamlined experience designed around your schedule — not the other way around.",
+                step1Title:"Register Online", step1Desc:"Choose your format, date, and test center or home setup. Instant confirmation.", step1Time:"Day 0",
+                step2Title:"Take the Test", step2Desc:"3-hour adaptive exam at your chosen venue. Secure, flexible, and standardized.", step2Time:"Test Day",
+                step3Title:"AI + Human Scoring", step3Desc:"Industry-leading dual-scoring pipeline with independent human review.", step3Time:"Days 1–3",
+                step4Title:"Receive Scores", step4Desc:"Full score report + diagnostic feedback delivered to your portal.", step4Time:"Day 4",
+                step5Title:"Send to Institutions", step5Desc:"One-click official score sending to unlimited institutions worldwide.", step5Time:"Anytime",
+                testEyebrow:"Real Experiences", testTitle:"Trusted by Test Takers<br>Around the World",
+                test1Text:"PTW's home edition was incredibly smooth. I received my scores in just 3 days and immediately sent them to six universities.", test1Name:"Yuki Kimura", test1Meta:"Tokyo, Japan · Admitted to UCL",
+                test2Text:"As an HR manager, PTW scores give us real insight into candidates' communication skills.", test2Name:"Sophie Laurent", test2Meta:"Paris, France · HR Director, Schneider Electric",
+                test3Text:"The test center was well-organized and the content felt genuinely relevant to academic life.", test3Name:"Ji-ho Park", test3Meta:"Seoul, Korea · Graduate student at ETH Zürich",
+                compareEyebrow:"Why PTW", compareTitle:"The Clear Choice for<br>Global Communicators",
+                cmpFeature:"Feature", cmpOther1:"Traditional Test A", cmpOther2:"Traditional Test B",
+                cmpRow1:"Score delivery", cmpPTW1:"4 business days", cmpA1:"13 business days", cmpB1:"5–7 business days",
+                cmpRow2:"Home testing option", cmpRow3:"Diagnostic sub-scores", cmpRow4:"Score validity", cmpPTW4:"2 years", cmpA4:"2 years", cmpB4:"2 years",
+                cmpRow5:"Unlimited score sends", cmpRow6:"AI + Human dual scoring",
+                yes:"✓ Yes", no:"✗ No", partial:"◐ Limited",
+                ctaTitle:"Your Score.<br>Your World.", ctaDesc:"Join 4 million+ test takers who chose PTW as their global communication credential.",
+                footerTest:"Test Takers", footerOrgs:"Organizations", footerAbout:"About",
+                formType:"Select Exam Format", formName:"Full Name (As in Passport)", formEmail:"Email Address", formSubmit:"Confirm & Generate Ticket",
+                successTitle:"Registration Successful!", successDesc:"Your test seat has been reserved. Please save your registration number.", btnClose:"Close & Return"
+            },
+            zh: {
+                navTakers:"考生报考", navOrgs:"机构合作", navNews:"新闻与洞察",
+                heroEyebrow:"获得全球160+国家认可 · 2019年创立",
+                heroTitle:"全球最权威的<br><em>跨界沟通能力</em><br>水平测试",
+                heroSub:"PTW 2027 重新定义跨文化沟通能力评测标准——获全球最顶尖机构信赖与认可。",
+                btnTaker:"立即报考 PTW", btnOrg:"机构专属通道",
+                stat1:"认可机构数量", stat2:"覆盖国家与地区", stat3:"全球考生人次", stat4:"天极速出分", stat5:"成绩有效期",
+                feat1Eyebrow:"全球认可",
+                feat1Title:"不设限的选择。<br>全球化的认可。",
+                feat1Desc:"获得全球160多个国家、13,000+顶尖机构授信。打破传统外语壁垒，考察真正的跨文化沟通实力。",
+                feat1c1:"获全部常春藤盟校认可", feat1c2:"500+全球顶尖雇主认证", feat1c3:"28个国家官方移民语言凭证",
+                feat2Eyebrow:"灵活考试",
+                feat2Title:"随时随地。<br>灵活且绝对安全。",
+                feat2Desc:"选择居家远程监考或全球800+授权考点。您决定时间和地点，我们保障考试公正性。",
+                feat2c1:"AI驱动自适应考试引擎", feat2c2:"实时在线监考，系统可用率99.8%", feat2c3:"考后最快4个工作日出分",
+                scoreEyebrow:"评测框架", scoreTitle:"四维度立体评估。<br>完整呈现沟通实力。",
+                scoreDesc:"PTW评分体系从四个核心维度全面评估真实沟通能力，每项独立评分，综合汇总为PTW总分。",
+                score1Title:"听力", score1Desc:"涵盖多学科领域的学术演讲、对话和讨论，多口音真实场景。",
+                score2Title:"阅读", score2Desc:"复杂学术文本，考察推断能力、词汇量及文章结构理解。",
+                score3Title:"写作", score3Desc:"综合与独立写作任务，AI与人工双重评分确保公平公正。",
+                score4Title:"口语", score4Desc:"即兴作答，经认证AI语音分析结合人工复核综合评定。",
+                certEyebrow:"机构信任", certTitle:"全球顶尖机构<br>共同选择的权威认证",
+                certDesc:"从最严格的顶尖大学到财富500强企业——PTW是打开每扇门的通行证。",
+                processEyebrow:"考试流程", processTitle:"从报名到出分<br>仅需数日",
+                processDesc:"以考生日程为中心，简洁高效的全流程体验。",
+                step1Title:"在线报名", step1Desc:"选择考试形式、日期及考点或居家方案，即时确认。", step1Time:"第0天",
+                step2Title:"参加考试", step2Desc:"3小时自适应考试，安全、灵活且标准统一。", step2Time:"考试当天",
+                step3Title:"AI+人工评分", step3Desc:"业界领先的双重评分流水线，结合独立人工复核。", step3Time:"第1-3天",
+                step4Title:"获取成绩", step4Desc:"完整成绩报告+诊断反馈直达您的账户。", step4Time:"第4天",
+                step5Title:"发送至院校", step5Desc:"一键将官方成绩发送至全球无限数量机构。", step5Time:"随时可发",
+                testEyebrow:"真实体验", testTitle:"全球考生的共同选择",
+                test1Text:"PTW居家版体验非常顺畅。我在3天内就收到了成绩，并立即发送给了六所大学。", test1Name:"木村由纪", test1Meta:"日本东京 · 已录取至伦敦大学学院",
+                test2Text:"作为人力资源总监，PTW成绩让我们真正了解候选人的沟通能力。四维度细分成绩比单一数字更有价值。", test2Name:"索菲·洛朗", test2Meta:"法国巴黎 · 施耐德电气 人力资源总监",
+                test3Text:"首尔考场组织有序，考试内容与学术生活高度相关，成绩报告是我见过最详尽的。", test3Name:"朴智镐", test3Meta:"韩国首尔 · 苏黎世联邦理工学院研究生",
+                compareEyebrow:"为何选PTW", compareTitle:"全球沟通者的<br>最优选择",
+                cmpFeature:"功能特点", cmpOther1:"传统考试A", cmpOther2:"传统考试B",
+                cmpRow1:"出分时间", cmpPTW1:"4个工作日", cmpA1:"13个工作日", cmpB1:"5-7个工作日",
+                cmpRow2:"居家考试选项", cmpRow3:"诊断细分成绩", cmpRow4:"成绩有效期", cmpPTW4:"2年", cmpA4:"2年", cmpB4:"2年",
+                cmpRow5:"无限次成绩发送", cmpRow6:"AI+人工双重评分",
+                yes:"✓ 支持", no:"✗ 不支持", partial:"◐ 有限支持",
+                ctaTitle:"你的分数。<br>你的世界。", ctaDesc:"加入全球400万+考生，用PTW成绩开启你的世界之门。",
+                footerTest:"考生服务", footerOrgs:"机构合作", footerAbout:"关于我们",
+                formType:"选择考试形式", formName:"考生姓名（须与证件一致）", formEmail:"电子邮箱", formSubmit:"确认提交并生成准考证号",
+                successTitle:"考位预定成功！", successDesc:"系统已为您锁定考位，请妥善保存下方生成的专属准考证号。", btnClose:"关闭窗口"
+            },
+            ja: {
+                navTakers:"受験申込", navOrgs:"団体・機関", navNews:"ニュース",
+                heroEyebrow:"160カ国以上で認定 · 2019年創設",
+                heroTitle:"世界で最も権威ある<br><em>グローバル</em><br>コミュニケーション評価",
+                heroSub:"PTW 2027はクロスカルチャーコミュニケーション評価の新しい基準を打ち立てます。",
+                btnTaker:"PTW に申し込む", btnOrg:"団体窓口はこちら",
+                stat1:"認定機関数", stat2:"対応国・地域", stat3:"全世界の受験者数", stat4:"日でスコア通知", stat5:"スコア有効期間",
+                feat1Eyebrow:"グローバル認定", feat1Title:"限界のない選択。<br>世界的な認知。",
+                feat1Desc:"160カ国以上、13,000以上のトップ機関が信頼。単一言語の壁を打ち破る真の実力評価。",
+                feat1c1:"全てのアイビーリーグ大学が認定", feat1c2:"世界トップ500社以上の雇用主が認定", feat1c3:"28カ国の公式移民資格として認定",
+                feat2Eyebrow:"柔軟な受験方法", feat2Title:"自分らしく受験。<br>妥協のない柔軟性。",
+                feat2Desc:"自宅受験または世界800カ所以上の公認テストセンターからお選びください。",
+                feat2c1:"AI搭載アダプティブ試験エンジン", feat2c2:"リアルタイム監督（稼働率99.8%）", feat2c3:"受験後最短4営業日でスコアを提供",
+                scoreEyebrow:"評価フレームワーク", scoreTitle:"4つの次元で<br>完全な実力を可視化。",
+                scoreDesc:"PTWのスコアリングシステムは、4つの統合された次元にわたって真のコミュニケーション能力を評価します。",
+                score1Title:"リスニング", score1Desc:"複数分野の学術講義、会話、ディスカッション。",
+                score2Title:"リーディング", score2Desc:"推論・語彙・文章構造の理解を問う複雑な学術テキスト。",
+                score3Title:"ライティング", score3Desc:"AIと人間の採点者コンセンサスによる統合・独立タスク。",
+                score4Title:"スピーキング", score4Desc:"認定AI音声分析と人間レビューによる自発的な応答評価。",
+                certEyebrow:"機関からの信頼", certTitle:"世界トップ機関が<br>認定するスコア",
+                certDesc:"最も選択的な大学からフォーチュン500企業まで—PTWはすべての扉を開く資格証明です。",
+                processEyebrow:"受験の流れ", processTitle:"申込からスコア取得まで<br>わずか数日",
+                processDesc:"あなたのスケジュールに合わせて設計された、シームレスな体験。",
+                step1Title:"オンライン申込", step1Desc:"形式・日程・会場を選択。即時確認。", step1Time:"0日目",
+                step2Title:"試験受験", step2Desc:"3時間のアダプティブ試験。安全・柔軟・標準化。", step2Time:"試験当日",
+                step3Title:"AI+人間採点", step3Desc:"業界をリードするデュアル採点パイプライン。", step3Time:"1〜3日目",
+                step4Title:"スコア受取", step4Desc:"完全なスコアレポートと診断フィードバック。", step4Time:"4日目",
+                step5Title:"機関への送付", step5Desc:"ワンクリックで世界中の機関に公式スコアを送付。", step5Time:"いつでも",
+                testEyebrow:"リアルな声", testTitle:"世界中の受験者から<br>信頼されています",
+                test1Text:"ホーム版は非常にスムーズでした。3日でスコアを受け取り、すぐに6大学に送りました。", test1Name:"木村 由希", test1Meta:"日本・東京 · UCL合格",
+                test2Text:"PTWのスコアは候補者のコミュニケーション能力を正確に把握できます。4次元のサブスコアが非常に参考になります。", test2Name:"ソフィー・ローラン", test2Meta:"フランス・パリ · HR ディレクター",
+                test3Text:"試験会場はよく整備されており、内容も実際の学術生活に関連していました。", test3Name:"朴 智鎬", test3Meta:"韓国・ソウル · ETHチューリッヒ大学院生",
+                compareEyebrow:"PTWを選ぶ理由", compareTitle:"グローバルコミュニケーターの<br>明確な選択",
+                cmpFeature:"機能", cmpOther1:"従来の試験A", cmpOther2:"従来の試験B",
+                cmpRow1:"スコア通知", cmpPTW1:"4営業日", cmpA1:"13営業日", cmpB1:"5〜7営業日",
+                cmpRow2:"自宅受験オプション", cmpRow3:"診断サブスコア", cmpRow4:"スコア有効期間", cmpPTW4:"2年", cmpA4:"2年", cmpB4:"2年",
+                cmpRow5:"無制限スコア送付", cmpRow6:"AI+人間デュアル採点",
+                yes:"✓ あり", no:"✗ なし", partial:"◐ 一部",
+                ctaTitle:"あなたのスコア。<br>あなたの世界。", ctaDesc:"400万人以上の受験者と共に、PTWでグローバルな可能性を開きましょう。",
+                footerTest:"受験者", footerOrgs:"機関・団体", footerAbout:"会社情報",
+                formType:"受験形式を選択", formName:"氏名（パスポートと同じ）", formEmail:"メールアドレス", formSubmit:"確認して受験番号を発行",
+                successTitle:"申込完了！", successDesc:"座席が確保されました。以下の受験番号を保存してください。", btnClose:"閉じる"
+            },
+            ko: {
+                navTakers:"시험 접수", navOrgs:"기관 협력", navNews:"뉴스",
+                heroEyebrow:"160개국 이상 공인 · 2019년 설립",
+                heroTitle:"세계에서 가장 권위 있는<br><em>글로벌 커뮤니케이션</em><br>평가 시험",
+                heroSub:"PTW 2027은 세계 최고 기관들이 신뢰하는 크로스-컬처 커뮤니케이션 평가의 새로운 기준입니다.",
+                btnTaker:"PTW 시험 등록", btnOrg:"기관 전용 통로",
+                stat1:"인정 기관 수", stat2:"국가 및 지역", stat3:"전 세계 응시자", stat4:"일 성적 발급", stat5:"성적 유효 기간",
+                feat1Eyebrow:"글로벌 인정", feat1Title:"무한한 가능성.<br>전 세계적인 인정.",
+                feat1Desc:"160개국 13,000개 이상의 최고 기관에서 신뢰받는 PTW. 언어 장벽을 허물고 진정한 소통 능력을 평가합니다.",
+                feat1c1:"모든 아이비리그 대학 인정", feat1c2:"세계 500대 기업 인정", feat1c3:"28개국 공식 이민 언어 자격",
+                feat2Eyebrow:"유연한 응시 방식", feat2Title:"원하는 방식으로.<br>타협 없는 유연성.",
+                feat2Desc:"안전한 자택 응시 또는 전 세계 800개 이상의 공인 센터 중 선택하세요.",
+                feat2c1:"AI 기반 적응형 시험 엔진", feat2c2:"실시간 온라인 감독(가동률 99.8%)", feat2c3:"시험 후 최단 4영업일 내 성적 발급",
+                scoreEyebrow:"평가 체계", scoreTitle:"4가지 차원.<br>완전한 능력 증명.",
+                scoreDesc:"PTW 채점 시스템은 4가지 통합 차원에서 진정한 소통 능력을 평가합니다.",
+                score1Title:"듣기", score1Desc:"다양한 분야의 학술 강의, 대화 및 토론. 다양한 억양 포함.",
+                score2Title:"읽기", score2Desc:"추론, 어휘 및 구조적 이해를 테스트하는 복잡한 학술 텍스트.",
+                score3Title:"쓰기", score3Desc:"AI와 인간 채점관의 합의를 통한 공정한 통합 및 독립 과제.",
+                score4Title:"말하기", score4Desc:"인증된 AI 음성 분석과 인간 검토를 통한 즉흥 응답 평가.",
+                certEyebrow:"기관 신뢰", certTitle:"세계 최고 기관들이<br>선택한 공인 성적",
+                certDesc:"가장 까다로운 대학부터 포천 500대 기업까지 — PTW는 모든 문을 여는 자격입니다.",
+                processEyebrow:"응시 절차", processTitle:"접수부터 성적까지<br>단 며칠",
+                processDesc:"당신의 일정에 맞게 설계된 간편한 전 과정 경험.",
+                step1Title:"온라인 접수", step1Desc:"형식, 날짜, 시험 센터 또는 자택 응시를 선택. 즉시 확인.", step1Time:"0일차",
+                step2Title:"시험 응시", step2Desc:"3시간 적응형 시험. 안전하고 유연하며 표준화된 환경.", step2Time:"시험 당일",
+                step3Title:"AI+인간 채점", step3Desc:"독립적인 인간 검토를 통한 업계 최고의 이중 채점.", step3Time:"1~3일차",
+                step4Title:"성적 수령", step4Desc:"완전한 성적표 및 진단 피드백이 포털로 전달.", step4Time:"4일차",
+                step5Title:"기관 전송", step5Desc:"원클릭으로 전 세계 무제한 기관에 공식 성적 전송.", step5Time:"언제든지",
+                testEyebrow:"실제 경험", testTitle:"전 세계 응시자가<br>신뢰하는 시험",
+                test1Text:"PTW 자택 응시는 매우 원활했습니다. 3일 만에 성적을 받아 6개 대학에 바로 전송했습니다.", test1Name:"기무라 유키", test1Meta:"일본 도쿄 · UCL 합격",
+                test2Text:"PTW 성적은 지원자의 소통 능력에 대한 진정한 통찰을 줍니다. 4차원 세부 점수가 매우 유용합니다.", test2Name:"소피 로랑", test2Meta:"프랑스 파리 · 슈나이더 일렉트릭 HR 디렉터",
+                test3Text:"시험장이 잘 정비되어 있었고 내용이 학문적 생활과 매우 관련 있었습니다.", test3Name:"박지호", test3Meta:"한국 서울 · ETH 취리히 대학원생",
+                compareEyebrow:"PTW를 선택하는 이유", compareTitle:"글로벌 커뮤니케이터를 위한<br>명확한 선택",
+                cmpFeature:"기능", cmpOther1:"기존 시험 A", cmpOther2:"기존 시험 B",
+                cmpRow1:"성적 발급", cmpPTW1:"4영업일", cmpA1:"13영업일", cmpB1:"5~7영업일",
+                cmpRow2:"자택 응시 옵션", cmpRow3:"진단 세부 성적", cmpRow4:"성적 유효 기간", cmpPTW4:"2년", cmpA4:"2년", cmpB4:"2년",
+                cmpRow5:"무제한 성적 전송", cmpRow6:"AI+인간 이중 채점",
+                yes:"✓ 가능", no:"✗ 불가", partial:"◐ 제한적",
+                ctaTitle:"당신의 성적.<br>당신의 세계.", ctaDesc:"400만 명 이상의 응시자와 함께 PTW로 글로벌 가능성을 열어보세요.",
+                footerTest:"응시자 서비스", footerOrgs:"기관 협력", footerAbout:"회사 소개",
+                formType:"시험 형식 선택", formName:"성명(여권과 동일)", formEmail:"이메일 주소", formSubmit:"확인 및 수험번호 생성",
+                successTitle:"접수 완료!", successDesc:"시험 좌석이 예약되었습니다. 생성된 수험번호를 저장해 주세요.", btnClose:"닫기"
+            },
+            fr: {
+                navTakers:"S'inscrire", navOrgs:"Organisations", navNews:"Actualités",
+                heroEyebrow:"Reconnu dans 160+ pays · Depuis 2019",
+                heroTitle:"L'évaluation de<br><em>communication mondiale</em><br>la plus certifiée",
+                heroSub:"PTW 2027 établit le nouveau standard pour l'évaluation de la communication interculturelle.",
+                btnTaker:"S'inscrire au PTW", btnOrg:"Pour les organisations",
+                stat1:"Institutions participantes", stat2:"Pays et régions", stat3:"Candidats dans le monde", stat4:"Jours pour les résultats", stat5:"Validité du score",
+                feat1Eyebrow:"Reconnaissance mondiale", feat1Title:"Choix illimités.<br>Reconnaissance universelle.",
+                feat1Desc:"Reconnu par 13 000+ institutions dans 160+ pays. Brise la barrière de la langue unique pour une évaluation authentique.",
+                feat1c1:"Accepté par toutes les universités Ivy League", feat1c2:"Reconnu par 500+ employeurs mondiaux", feat1c3:"Titre officiel d'immigration dans 28 pays",
+                feat2Eyebrow:"Flexibilité", feat2Title:"Testez à votre façon.<br>Flexible et sécurisé.",
+                feat2Desc:"Surveillance à domicile ou dans l'un des 800+ centres agréés mondiaux. Vous choisissez.",
+                feat2c1:"Moteur d'examen adaptatif IA", feat2c2:"Surveillance en direct (disponibilité 99,8%)", feat2c3:"Résultats officiels en 4 jours ouvrables",
+                scoreEyebrow:"Cadre d'évaluation", scoreTitle:"Quatre dimensions.<br>Une image complète.",
+                scoreDesc:"Le système de notation PTW évalue la capacité de communication authentique selon quatre dimensions intégrées.",
+                score1Title:"Compréhension orale", score1Desc:"Conférences académiques, conversations et discussions dans plusieurs disciplines.",
+                score2Title:"Compréhension écrite", score2Desc:"Textes académiques complexes testant l'inférence, le vocabulaire et la structure.",
+                score3Title:"Expression écrite", score3Desc:"Tâches intégrées et indépendantes notées par consensus IA + correcteur humain.",
+                score4Title:"Expression orale", score4Desc:"Réponses spontanées évaluées par analyse vocale IA certifiée avec révision humaine.",
+                certEyebrow:"Confiance institutionnelle", certTitle:"Accepté par les institutions<br>leaders mondiales",
+                certDesc:"Des universités les plus sélectives aux entreprises du Fortune 500 — PTW est le sésame qui ouvre toutes les portes.",
+                processEyebrow:"Comment ça marche", processTitle:"De l'inscription<br>au résultat en quelques jours",
+                processDesc:"Une expérience rationalisée conçue autour de votre emploi du temps.",
+                step1Title:"S'inscrire en ligne", step1Desc:"Choisissez votre format, date et centre ou domicile. Confirmation instantanée.", step1Time:"Jour 0",
+                step2Title:"Passer l'examen", step2Desc:"Examen adaptatif de 3h. Sécurisé, flexible et standardisé.", step2Time:"Jour J",
+                step3Title:"Notation IA + Humain", step3Desc:"Pipeline de double notation leader du secteur avec révision humaine indépendante.", step3Time:"Jours 1–3",
+                step4Title:"Recevoir les scores", step4Desc:"Rapport de score complet + retour diagnostique dans votre espace personnel.", step4Time:"Jour 4",
+                step5Title:"Envoyer aux institutions", step5Desc:"Envoi officiel en un clic à un nombre illimité d'institutions.", step5Time:"À tout moment",
+                testEyebrow:"Expériences réelles", testTitle:"La confiance des candidats<br>du monde entier",
+                test1Text:"La version à domicile de PTW était incroyablement fluide. J'ai reçu mes scores en 3 jours et les ai envoyés à six universités.", test1Name:"Yuki Kimura", test1Meta:"Tokyo, Japon · Admis à l'UCL",
+                test2Text:"En tant que DRH, les scores PTW nous donnent une vraie vision des compétences de communication des candidats.", test2Name:"Sophie Laurent", test2Meta:"Paris, France · DRH, Schneider Electric",
+                test3Text:"Le centre d'examen était bien organisé et le contenu vraiment pertinent pour la vie académique.", test3Name:"Ji-ho Park", test3Meta:"Séoul, Corée · Étudiant en master à l'ETH Zurich",
+                compareEyebrow:"Pourquoi PTW", compareTitle:"Le choix évident pour<br>les communicants mondiaux",
+                cmpFeature:"Fonctionnalité", cmpOther1:"Test traditionnel A", cmpOther2:"Test traditionnel B",
+                cmpRow1:"Livraison des scores", cmpPTW1:"4 jours ouvrables", cmpA1:"13 jours ouvrables", cmpB1:"5–7 jours ouvrables",
+                cmpRow2:"Option test à domicile", cmpRow3:"Sous-scores diagnostiques", cmpRow4:"Validité du score", cmpPTW4:"2 ans", cmpA4:"2 ans", cmpB4:"2 ans",
+                cmpRow5:"Envois de scores illimités", cmpRow6:"Double notation IA + Humain",
+                yes:"✓ Oui", no:"✗ Non", partial:"◐ Limité",
+                ctaTitle:"Votre score.<br>Votre monde.", ctaDesc:"Rejoignez 4 millions+ de candidats qui ont choisi PTW comme référence mondiale.",
+                footerTest:"Candidats", footerOrgs:"Organisations", footerAbout:"À propos",
+                formType:"Format de l'examen", formName:"Nom complet (comme sur le passeport)", formEmail:"Adresse e-mail", formSubmit:"Confirmer et générer le billet",
+                successTitle:"Inscription réussie !", successDesc:"Votre place a été réservée. Veuillez conserver votre numéro d'inscription.", btnClose:"Fermer"
+            },
+            ru: {
+                navTakers:"Регистрация", navOrgs:"Организации", navNews:"Новости",
+                heroEyebrow:"Признан в 160+ странах · С 2019 года",
+                heroTitle:"Самый авторитетный<br><em>тест глобальной</em><br>коммуникации",
+                heroSub:"PTW 2027 устанавливает новый стандарт оценки межкультурной коммуникации — доверие ведущих мировых институтов.",
+                btnTaker:"Зарегистрироваться на PTW", btnOrg:"Для организаций",
+                stat1:"Принимающих учреждений", stat2:"Стран и регионов", stat3:"Участников по всему миру", stat4:"Дня до результата", stat5:"Срок действия балла",
+                feat1Eyebrow:"Глобальное признание", feat1Title:"Безграничный выбор.<br>Мировое признание.",
+                feat1Desc:"Признан 13 000+ учреждений в 160+ странах. Разрушает языковой барьер для подлинной оценки коммуникации.",
+                feat1c1:"Принят всеми университетами Лиги Плюща", feat1c2:"Признан 500+ ведущими работодателями мира", feat1c3:"Официальное иммиграционное удостоверение в 28 странах",
+                feat2Eyebrow:"Гибкое тестирование", feat2Title:"Тестируйте по-своему.<br>Без компромиссов.",
+                feat2Desc:"Домашнее тестирование или 800+ авторизованных центров по всему миру. Вы выбираете.",
+                feat2c1:"Адаптивный движок на базе ИИ", feat2c2:"Онлайн-наблюдение в реальном времени (99,8% доступности)", feat2c3:"Официальные результаты всего за 4 рабочих дня",
+                scoreEyebrow:"Система оценки", scoreTitle:"Четыре измерения.<br>Полная картина.",
+                scoreDesc:"Система оценки PTW охватывает четыре интегрированных измерения коммуникационных способностей.",
+                score1Title:"Аудирование", score1Desc:"Академические лекции, разговоры и дискуссии в различных дисциплинах.",
+                score2Title:"Чтение", score2Desc:"Сложные академические тексты, проверяющие инференцию, лексику и структуру.",
+                score3Title:"Письмо", score3Desc:"Интегрированные и самостоятельные задания с оценкой ИИ и человека.",
+                score4Title:"Говорение", score4Desc:"Спонтанные ответы, оцениваемые сертифицированным ИИ-анализом речи.",
+                certEyebrow:"Доверие учреждений", certTitle:"Принят ведущими<br>мировыми учреждениями",
+                certDesc:"От самых престижных университетов до компаний из списка Fortune 500 — PTW открывает любые двери.",
+                processEyebrow:"Как это работает", processTitle:"От регистрации<br>до результата за дни",
+                processDesc:"Оптимизированный процесс, созданный вокруг вашего расписания.",
+                step1Title:"Онлайн-регистрация", step1Desc:"Выберите формат, дату и центр или домашнее тестирование. Мгновенное подтверждение.", step1Time:"День 0",
+                step2Title:"Сдача теста", step2Desc:"3-часовой адаптивный экзамен. Безопасный, гибкий и стандартизированный.", step2Time:"День теста",
+                step3Title:"Оценка ИИ + Человек", step3Desc:"Ведущий двойной конвейер оценки с независимой проверкой человеком.", step3Time:"Дни 1–3",
+                step4Title:"Получение результатов", step4Desc:"Полный отчёт о результатах + диагностическая обратная связь.", step4Time:"День 4",
+                step5Title:"Отправка в учреждения", step5Desc:"Одним кликом официальные результаты — неограниченному числу учреждений.", step5Time:"В любое время",
+                testEyebrow:"Реальный опыт", testTitle:"Доверие участников<br>со всего мира",
+                test1Text:"Домашняя версия PTW прошла невероятно гладко. Результаты пришли за 3 дня, и я сразу отправил их в шесть университетов.", test1Name:"Юки Кимура", test1Meta:"Токио, Япония · Принят в UCL",
+                test2Text:"Баллы PTW дают нам реальное представление о коммуникативных навыках кандидатов.", test2Name:"Софи Лоран", test2Meta:"Париж, Франция · HR-директор, Schneider Electric",
+                test3Text:"Центр тестирования был хорошо организован, а содержание действительно соответствовало академической жизни.", test3Name:"Джи-хо Пак", test3Meta:"Сеул, Корея · Аспирант ETH Цюрих",
+                compareEyebrow:"Почему PTW", compareTitle:"Очевидный выбор для<br>глобальных коммуникаторов",
+                cmpFeature:"Функция", cmpOther1:"Традиционный тест A", cmpOther2:"Традиционный тест B",
+                cmpRow1:"Доставка результатов", cmpPTW1:"4 рабочих дня", cmpA1:"13 рабочих дней", cmpB1:"5–7 рабочих дней",
+                cmpRow2:"Домашнее тестирование", cmpRow3:"Диагностические подбаллы", cmpRow4:"Срок действия балла", cmpPTW4:"2 года", cmpA4:"2 года", cmpB4:"2 года",
+                cmpRow5:"Неограниченная отправка", cmpRow6:"Двойная оценка ИИ + Человек",
+                yes:"✓ Да", no:"✗ Нет", partial:"◐ Частично",
+                ctaTitle:"Ваш балл.<br>Ваш мир.", ctaDesc:"Присоединяйтесь к 4 миллионам+ участников, выбравших PTW своим международным сертификатом.",
+                footerTest:"Участники", footerOrgs:"Организации", footerAbout:"О нас",
+                formType:"Формат экзамена", formName:"Полное имя (как в паспорте)", formEmail:"Электронная почта", formSubmit:"Подтвердить и получить номер",
+                successTitle:"Успешная регистрация!", successDesc:"Ваше место забронировано. Пожалуйста, сохраните свой регистрационный номер.", btnClose:"Закрыть"
+            }
+        };
+
+        function changeLanguage(langCode) {
+            const hero = document.getElementById('heroSection');
+            hero.style.backgroundImage = `linear-gradient(135deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.65) 100%), ${cityBackgrounds[langCode]}`;
+            const dictionary = i18n[langCode];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dictionary[key]) el.innerHTML = dictionary[key];
+            });
+        }
+
+        // Modal logic
+        const modal = document.getElementById('interactiveModal');
+        const formScreen = document.getElementById('formScreen');
+        const successScreen = document.getElementById('successScreen');
+
+        function openModal(type) {
+            formScreen.style.display = 'block';
+            successScreen.style.display = 'none';
+            document.getElementById('ptwForm').reset();
+            const lang = document.getElementById('langSelect').value;
+            const dict = i18n[lang];
+            if (type === 'org') {
+                document.getElementById('modalTitle').innerText = lang === 'zh' ? '机构批量合作申请' : lang === 'ja' ? '団体申込' : lang === 'ko' ? '기관 협력 신청' : lang === 'fr' ? 'Demande institutionnelle' : lang === 'ru' ? 'Запрос организации' : 'Organization Inquiry';
+                document.getElementById('modalDesc').innerText = lang === 'zh' ? '填写信息，我们的专属顾问将与您联系。' : 'Fill out the form and our team will contact you within 24 hours.';
+            } else {
+                document.getElementById('modalTitle').innerText = dict.btnTaker;
+                document.getElementById('modalDesc').innerText = lang === 'zh' ? '选择考试形式并填写信息，立即锁定您的考位。' : 'Choose your exam format and secure your seat today.';
+            }
+            modal.classList.add('active');
+        }
+
+        function closeModal() { modal.classList.remove('active'); }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+
+        function handleRegistration(event) {
+            event.preventDefault();
+            const randomNum = Math.floor(1000000 + Math.random() * 9000000);
+            document.getElementById('generatedNumber').innerText = `PTW-2027-${randomNum}`;
+            formScreen.style.display = 'none';
+            successScreen.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
