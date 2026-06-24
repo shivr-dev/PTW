@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTW 2027 — Official Announcements</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d32f2f;--red-d:#b71c1c;--dark:#0d1117;--gray:#6b7280;
+  --gray-mid:#374151;--bg:#f8fafc;--border:#e5e7eb;--gold:#f59e0b;
+  --green:#16a34a;--blue:#2563eb;--font-h:'Montserrat',sans-serif;--font-b:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--dark);font-family:var(--font-b);overflow-x:hidden;}
+
+/* ── ANNOUNCE TICKER ── */
+.announce-bar{background:var(--dark);color:#fff;padding:0;overflow:hidden;position:fixed;top:0;width:100%;z-index:201;height:32px;display:flex;align-items:center;}
+.announce-inner{display:flex;align-items:center;gap:0;width:100%;}
+.announce-label{background:var(--red);font-family:var(--font-h);font-size:10px;font-weight:800;letter-spacing:2px;padding:0 14px;height:32px;display:flex;align-items:center;white-space:nowrap;flex-shrink:0;text-transform:uppercase;}
+.ticker-wrap{overflow:hidden;flex:1;height:32px;position:relative;}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 38s linear infinite;align-items:center;height:32px;}
+.ticker-track:hover{animation-play-state:paused;}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;font-size:12px;padding:0 48px;color:rgba(255,255,255,.85);}
+.ticker-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.ticker-dot.policy{background:#60a5fa;}
+.ticker-dot.deadline{background:#f59e0b;}
+.ticker-dot.venue{background:#a78bfa;}
+.ticker-dot.refund{background:#34d399;}
+.ticker-dot.result{background:#f87171;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--red);display:flex;justify-content:space-between;align-items:center;padding:13px 48px;position:fixed;width:100%;top:32px;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.18);}
+.nav-left{display:flex;align-items:center;gap:40px;}
+.logo{font-family:var(--font-h);font-size:24px;font-weight:900;color:#fff;letter-spacing:-1px;cursor:pointer;text-decoration:none;}
+.logo em{font-style:normal;color:rgba(255,255,255,.5);font-size:11px;font-weight:400;letter-spacing:3px;margin-left:7px;vertical-align:middle;}
+.nav-links{display:flex;gap:22px;list-style:none;}
+.nav-links li{font-family:var(--font-h);font-size:11px;font-weight:700;color:#fff;opacity:.85;cursor:pointer;transition:.2s;text-transform:uppercase;letter-spacing:.6px;}
+.nav-links li:hover,.nav-links li.active{opacity:1;}
+.nav-links li.active{border-bottom:2px solid rgba(255,255,255,.7);padding-bottom:2px;}
+.lang-select{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 12px;border-radius:4px;font-family:var(--font-h);font-weight:700;font-size:11px;cursor:pointer;outline:none;}
+.lang-select option{color:#000;}
+
+/* ── PAGE HERO (no image) ── */
+.page-hero{background:var(--dark);padding:72px 48px 56px;margin-top:80px;position:relative;overflow:hidden;}
+.page-hero::before{content:'NEWS';position:absolute;font-family:var(--font-h);font-size:220px;font-weight:900;font-style:italic;color:rgba(255,255,255,.04);top:50%;right:-20px;transform:translateY(-50%);white-space:nowrap;pointer-events:none;line-height:1;}
+.hero-eyebrow{font-family:var(--font-h);font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;border:1px solid rgba(245,158,11,.4);padding:6px 18px;border-radius:2px;background:rgba(245,158,11,.08);display:inline-block;}
+.page-hero h1{font-family:var(--font-h);font-size:3rem;font-weight:900;font-style:italic;color:#fff;letter-spacing:-1.5px;line-height:1.08;margin-bottom:14px;}
+.page-hero p{color:rgba(255,255,255,.55);font-size:15px;max-width:560px;line-height:1.7;}
+.hero-meta{display:flex;gap:24px;margin-top:28px;}
+.hero-meta-item{display:flex;align-items:center;gap:8px;font-family:var(--font-h);font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.4px;text-transform:uppercase;}
+.hero-meta-item svg{opacity:.5;}
+.hero-badge-live{background:var(--red);color:#fff;font-family:var(--font-h);font-size:9px;font-weight:800;padding:3px 9px;border-radius:3px;letter-spacing:1.5px;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* ── LAYOUT ── */
+.page-wrap{max-width:1200px;margin:0 auto;padding:48px 24px 80px;display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:start;}
+
+/* ── FILTER BAR ── */
+.filter-bar{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.filter-bar-label{font-family:var(--font-h);font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.4px;text-transform:uppercase;flex-shrink:0;}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;}
+.chip{padding:7px 15px;border:1.5px solid var(--border);border-radius:20px;font-family:var(--font-h);font-size:11px;font-weight:700;cursor:pointer;background:#fff;transition:.18s;letter-spacing:.3px;}
+.chip:hover{border-color:var(--red);color:var(--red);}
+.chip.active{background:var(--dark);color:#fff;border-color:var(--dark);}
+.chip.cat-urgent{--cc:var(--red);}
+.chip.cat-venue{--cc:#7c3aed;}
+.chip.cat-schedule{--cc:var(--gold);}
+.chip.cat-policy{--cc:var(--blue);}
+.chip.cat-result{--cc:var(--green);}
+.chip.cat-tech{--cc:#0891b2;}
+.search-wrap{position:relative;flex-shrink:0;}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--gray);}
+.search-input{padding:8px 12px 8px 34px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font-b);outline:none;transition:.2s;width:220px;}
+.search-input:focus{border-color:var(--red);}
+
+/* ── PINNED BANNER ── */
+.pinned-banner{background:linear-gradient(135deg,var(--dark) 0%,#1a2332 100%);border-radius:12px;padding:28px 28px;margin-bottom:24px;display:flex;gap:22px;align-items:flex-start;border-left:5px solid var(--red);position:relative;overflow:hidden;}
+.pinned-banner::after{content:'PINNED';position:absolute;top:14px;right:18px;font-family:var(--font-h);font-size:9px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.25);}
+.pb-icon{width:48px;height:48px;border-radius:10px;background:rgba(211,47,47,.2);border:1px solid rgba(211,47,47,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pb-body{flex:1;}
+.pb-tag{font-family:var(--font-h);font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.pb-title{font-family:var(--font-h);font-size:17px;font-weight:900;color:#fff;line-height:1.25;margin-bottom:8px;letter-spacing:-.3px;}
+.pb-desc{font-size:13px;color:rgba(255,255,255,.55);line-height:1.65;margin-bottom:14px;}
+.pb-meta{display:flex;align-items:center;gap:16px;}
+.pb-date{font-size:11px;color:rgba(255,255,255,.35);font-family:var(--font-h);font-weight:600;letter-spacing:.3px;}
+.pb-btn{padding:9px 18px;background:var(--red);color:#fff;border:none;border-radius:6px;font-family:var(--font-h);font-size:11px;font-weight:800;cursor:pointer;transition:.2s;letter-spacing:.4px;text-transform:uppercase;}
+.pb-btn:hover{background:var(--red-d);}
+
+/* ── NEWS CARD ── */
+.news-list{display:flex;flex-direction:column;gap:16px;}
+.news-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.22s;cursor:pointer;}
+.news-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.1);transform:translateY(-2px);}
+.news-card.expanded .nc-body-full{display:block;}
+.news-card.expanded .nc-expand-btn span:last-child{display:none;}
+.news-card.expanded .nc-expand-btn span:first-child{display:inline;}
+.nc-top{display:flex;gap:0;align-items:stretch;}
+.nc-accent{width:5px;flex-shrink:0;}
+.nc-accent.urgent{background:var(--red);}
+.nc-accent.venue{background:#7c3aed;}
+.nc-accent.schedule{background:var(--gold);}
+.nc-accent.policy{background:var(--blue);}
+.nc-accent.result{background:var(--green);}
+.nc-accent.tech{background:#0891b2;}
+.nc-main{padding:20px 22px;flex:1;}
+.nc-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;}
+.nc-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.nc-tag{font-family:var(--font-h);font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:3px 9px;border-radius:3px;}
+.nc-tag.urgent{background:#fef2f2;color:var(--red);}
+.nc-tag.venue{background:#f5f3ff;color:#7c3aed;}
+.nc-tag.schedule{background:#fffbeb;color:#92400e;}
+.nc-tag.policy{background:#eff6ff;color:var(--blue);}
+.nc-tag.result{background:#f0fdf4;color:var(--green);}
+.nc-tag.tech{background:#ecfeff;color:#0891b2;}
+.nc-tag.new{background:var(--red);color:#fff;}
+.nc-date{font-size:11px;color:var(--gray);font-family:var(--font-h);font-weight:600;white-space:nowrap;letter-spacing:.2px;flex-shrink:0;}
+.nc-title{font-family:var(--font-h);font-size:16px;font-weight:900;line-height:1.3;margin-bottom:8px;letter-spacing:-.3px;}
+.nc-preview{font-size:13px;color:var(--gray);line-height:1.65;}
+.nc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);}
+.nc-author{display:flex;align-items:center;gap:8px;}
+.nc-avatar{width:28px;height:28px;border-radius:50%;background:var(--dark);display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:10px;font-weight:900;color:#fff;flex-shrink:0;}
+.nc-avatar.red{background:var(--red);}
+.nc-avatar.gold{background:var(--gold);color:var(--dark);}
+.nc-avatar.blue{background:var(--blue);}
+.nc-avatar.green{background:var(--green);}
+.nc-author-name{font-family:var(--font-h);font-size:11px;font-weight:700;color:var(--gray-mid);}
+.nc-author-role{font-size:10px;color:var(--gray);}
+.nc-expand-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-family:var(--font-h);font-size:11px;font-weight:700;cursor:pointer;color:var(--gray-mid);transition:.18s;display:flex;align-items:center;gap:5px;}
+.nc-expand-btn:hover{border-color:var(--red);color:var(--red);}
+.nc-expand-btn span:first-child{display:none;}
+
+/* ── EXPANDED BODY ── */
+.nc-body-full{display:none;padding:0 22px 20px;border-top:1px solid var(--border);margin-top:4px;}
+.nc-body-full .body-section{padding-top:18px;}
+.nc-body-full h4{font-family:var(--font-h);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gray-mid);margin-bottom:10px;}
+.nc-body-full p{font-size:13px;color:var(--gray-mid);line-height:1.75;margin-bottom:12px;}
+.nc-body-full ul,.nc-body-full ol{font-size:13px;color:var(--gray-mid);line-height:1.75;padding-left:20px;margin-bottom:12px;}
+.nc-body-full li{margin-bottom:4px;}
+.nc-body-full strong{color:var(--dark);font-weight:600;}
+.nc-body-full a{color:var(--red);text-decoration:underline;}
+.inline-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:14px 0;font-size:12px;}
+.inline-table th{background:var(--bg);padding:10px 14px;font-family:var(--font-h);font-size:11px;font-weight:700;text-align:left;border-bottom:1px solid var(--border);color:var(--gray-mid);letter-spacing:.3px;}
+.inline-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--gray-mid);}
+.inline-table tr:last-child td{border-bottom:none;}
+.inline-table tr:hover td{background:#fef9f9;}
+.inline-table td.red{color:var(--red);font-weight:600;}
+.inline-table td.green{color:var(--green);font-weight:600;}
+.notice-inline{background:#fffbeb;border:1.5px solid #fde68a;border-radius:8px;padding:14px 16px;margin:12px 0;font-size:12px;color:#78350f;line-height:1.65;}
+.notice-inline.red{background:#fef2f2;border-color:#fca5a5;color:#991b1b;}
+.notice-inline.blue{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
+.notice-inline strong{font-weight:700;}
+.contact-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.contact-chip{padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;font-weight:600;color:var(--gray-mid);display:flex;align-items:center;gap:6px;cursor:pointer;transition:.18s;}
+.contact-chip:hover{border-color:var(--red);color:var(--red);}
+
+/* ── LOAD MORE ── */
+.load-more-wrap{text-align:center;margin-top:28px;}
+.load-more-btn{padding:13px 36px;background:#fff;border:1.5px solid var(--border);border-radius:8px;font-family:var(--font-h);font-size:12px;font-weight:800;cursor:pointer;color:var(--gray-mid);transition:.2s;letter-spacing:.4px;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;}
+.load-more-btn:hover{border-color:var(--red);color:var(--red);}
+.results-count{font-size:12px;color:var(--gray);margin-bottom:16px;font-family:var(--font-h);font-weight:600;letter-spacing:.2px;}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:108px;display:flex;flex-direction:column;gap:20px;}
+.sb-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.sb-head{background:var(--dark);padding:14px 18px;display:flex;align-items:center;gap:10px;}
+.sb-head h3{font-family:var(--font-h);font-size:12px;font-weight:800;color:#fff;letter-spacing:.5px;text-transform:uppercase;}
+.sb-body{padding:18px;}
+
+/* Category stats */
+.cat-stat-list{display:flex;flex-direction:column;gap:4px;}
+.cat-stat{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:7px;cursor:pointer;transition:.15s;}
+.cat-stat:hover{background:var(--bg);}
+.cat-stat-left{display:flex;align-items:center;gap:10px;}
+.cat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.cat-dot.urgent{background:var(--red);}
+.cat-dot.venue{background:#7c3aed;}
+.cat-dot.schedule{background:var(--gold);}
+.cat-dot.policy{background:var(--blue);}
+.cat-dot.result{background:var(--green);}
+.cat-dot.tech{background:#0891b2;}
+.cat-name{font-family:var(--font-h);font-size:12px;font-weight:700;color:var(--gray-mid);}
+.cat-count{font-family:var(--font-h);font-size:11px;font-weight:800;color:var(--gray);background:var(--bg);padding:2px 8px;border-radius:10px;}
+
+/* Important dates */
+.dates-list{display:flex;flex-direction:column;gap:10px;}
+.date-item{display:flex;gap:12px;align-items:flex-start;}
+.date-box{background:var(--red);color:#fff;border-radius:6px;padding:6px 9px;text-align:center;flex-shrink:0;min-width:46px;}
+.date-box-month{font-family:var(--font-h);font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.8;}
+.date-box-day{font-family:var(--font-h);font-size:18px;font-weight:900;line-height:1.1;}
+.date-info{flex:1;}
+.date-name{font-family:var(--font-h);font-size:12px;font-weight:700;margin-bottom:2px;}
+.date-desc{font-size:11px;color:var(--gray);line-height:1.4;}
+
+/* Subscribe card */
+.sub-card{background:linear-gradient(135deg,var(--dark),#1a2332);border-radius:12px;padding:22px;}
+.sub-card h3{font-family:var(--font-h);font-size:14px;font-weight:900;color:#fff;margin-bottom:8px;}
+.sub-card p{font-size:12px;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:16px;}
+.sub-form{display:flex;flex-direction:column;gap:8px;}
+.sub-input{padding:10px 13px;border:1.5px solid rgba(255,255,255,.15);border-radius:7px;background:rgba(255,255,255,.08);color:#fff;font-size:13px;outline:none;transition:.2s;font-family:var(--font-b);}
+.sub-input::placeholder{color:rgba(255,255,255,.3);}
+.sub-input:focus{border-color:rgba(211,47,47,.7);}
+.sub-btn{padding:11px;background:var(--red);color:#fff;border:none;border-radius:7px;font-family:var(--font-h);font-size:12px;font-weight:800;cursor:pointer;transition:.2s;letter-spacing:.4px;text-transform:uppercase;}
+.sub-btn:hover{background:var(--red-d);}
+.sub-success{display:none;text-align:center;padding:12px 0;}
+.sub-success p{font-size:13px;color:rgba(255,255,255,.7);margin-top:6px;}
+
+/* Quick links */
+.quick-links{display:flex;flex-direction:column;gap:2px;}
+.ql-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;cursor:pointer;transition:.15s;text-decoration:none;}
+.ql-item:hover{background:var(--bg);}
+.ql-left{display:flex;align-items:center;gap:10px;}
+.ql-icon{width:28px;height:28px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ql-name{font-family:var(--font-h);font-size:12px;font-weight:700;color:var(--gray-mid);}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:rgba(255,255,255,.42);padding:52px 48px 32px;margin-top:20px;}
+.footer-top{display:flex;justify-content:space-between;gap:40px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
+.lf{font-family:var(--font-h);font-size:22px;font-weight:900;color:#fff;margin-bottom:10px;}
+.footer-brand p{font-size:13px;max-width:260px;line-height:1.7;}
+.footer-col h5{font-family:var(--font-h);font-size:10px;font-weight:700;color:#fff;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.footer-col ul li{font-size:13px;cursor:pointer;transition:.2s;}
+.footer-col ul li:hover{color:rgba(255,255,255,.75);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.fl{display:flex;gap:18px;}
+.fl span{cursor:pointer;transition:.2s;}
+.fl span:hover{color:rgba(255,255,255,.7);}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:64px 20px;}
+.empty-state svg{opacity:.25;margin-bottom:16px;}
+.empty-state h3{font-family:var(--font-h);font-size:16px;font-weight:800;margin-bottom:6px;color:var(--gray-mid);}
+.empty-state p{font-size:13px;color:var(--gray);}
+
+/* Dynamic Supabase version additions */
+a, a:visited, a:hover { text-decoration:none !important; }
+.nav-links a, .nav-links a:visited { color:#fff !important; text-decoration:none !important; }
+.nc-body-full a, .notice-inline a, .contact-chip a { color:var(--red) !important; text-decoration:none !important; font-weight:700; }
+.loading-state{background:#fff;border:1px solid var(--border);border-radius:12px;padding:46px 22px;text-align:center;color:var(--gray);font-size:14px;}
+.error-state{background:#fef2f2;border:1px solid #fca5a5;border-radius:12px;padding:24px;color:#991b1b;font-size:13px;line-height:1.7;}
+.news-card.hidden{display:none;}
+.lang-select{min-width:132px;}
+@media(max-width:900px){.navbar{padding:13px 18px}.nav-left{gap:16px}.nav-links{gap:12px;overflow-x:auto;max-width:60vw}.page-wrap{grid-template-columns:1fr}.sidebar{position:static}.page-hero{padding:58px 24px 42px}.filter-bar{align-items:flex-start}.search-input{width:100%}.search-wrap{width:100%}.hero-meta{flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+
+<div class="announce-bar">
+  <div class="announce-inner">
+    <div class="announce-label" id="tickerLabel">Live Updates</div>
+    <div class="ticker-wrap"><div class="ticker-track" id="tickerTrack"><span class="ticker-item">Loading announcements…</span></div></div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <a class="logo" href="index.html">PTW <em>2027</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-ui="home">Home</a></li>
+      <li class="active"><a href="ptw2027-news.html" data-ui="announcements">Announcements</a></li>
+      <li><a href="ptw2027-calendar.html" data-ui="calendar">Calendar</a></li>
+      <li><a href="ptw2027-register.html" data-ui="register">Register</a></li>
+      <li><a href="ptw2027-guide.html" data-ui="guide">Exam Guide</a></li>
+      <li><a href="ptw2027-faq.html" data-ui="faq">FAQ</a></li>
+    </ul>
+  </div>
+  <select class="lang-select" id="langSelect" aria-label="Language">
+    <option value="en">English (EN)</option>
+    <option value="zh">简体中文 (ZH)</option>
+    <option value="ja">日本語 (JA)</option>
+    <option value="ko">한국어 (KO)</option>
+    <option value="fr">Français (FR)</option>
+    <option value="ru">Русский (RU)</option>
+  </select>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-eyebrow" data-ui="officialChannel">Official Channel</div>
+  <h1><span data-ui="heroTitle1">PTW 2027</span><br><span data-ui="heroTitle2">Announcements</span></h1>
+  <p data-ui="heroDesc">Official notices from the PTW Examination Board — venue changes, schedule updates, policy revisions, and result releases.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span id="lastUpdated">Last updated: —</span>
+    </div>
+    <div class="hero-meta-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="activeCount">0 active notices</span>
+    </div>
+    <div class="hero-badge-live"><span class="live-dot"></span><span data-ui="liveBadge">Board Updates Live</span></div>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <main>
+    <div class="filter-bar">
+      <span class="filter-bar-label" data-ui="filter">Filter</span>
+      <div class="filter-chips" id="filterChips"></div>
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" type="text" id="searchInput" placeholder="Search announcements…">
+      </div>
+    </div>
+
+    <div id="pinnedWrap"></div>
+    <div class="results-count" id="resultsCount">Loading announcements…</div>
+    <div class="news-list" id="newsList"><div class="loading-state">Loading announcements from Supabase…</div></div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="sb-card">
+      <div class="sb-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <h3 data-ui="byCategory">By Category</h3>
+      </div>
+      <div class="sb-body"><div class="cat-stat-list" id="categoryStats"></div></div>
+    </div>
+    <div class="sb-card">
+      <div class="sb-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <h3 data-ui="recentNotices">Recent Notices</h3>
+      </div>
+      <div class="sb-body"><div class="dates-list" id="recentDates"></div></div>
+    </div>
+    <div class="sb-card">
+      <div class="sb-head"><h3 data-ui="quickLinks">Quick Links</h3></div>
+      <div class="sb-body">
+        <div class="quick-links">
+          <a class="ql-item" href="ptw2027-calendar.html"><span class="ql-left"><span class="ql-icon">📅</span><span class="ql-name" data-ui="calendar">Calendar</span></span><span>→</span></a>
+          <a class="ql-item" href="ptw2027-register.html"><span class="ql-left"><span class="ql-icon">📝</span><span class="ql-name" data-ui="register">Register</span></span><span>→</span></a>
+          <a class="ql-item" href="ptw2027-guide.html"><span class="ql-left"><span class="ql-icon">📘</span><span class="ql-name" data-ui="guide">Exam Guide</span></span><span>→</span></a>
+          <a class="ql-item" href="ptw2027-faq.html"><span class="ql-left"><span class="ql-icon">❓</span><span class="ql-name" data-ui="faq">FAQ</span></span><span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><div class="lf">PTW 2027</div><p data-ui="footerDesc">Official announcement center for PTW 2027 candidates and institutions.</p></div>
+    <div class="footer-col"><h5 data-ui="navigation">Navigation</h5><ul><li><a href="index.html" data-ui="home">Home</a></li><li><a href="ptw2027-calendar.html" data-ui="calendar">Calendar</a></li><li><a href="ptw2027-register.html" data-ui="register">Register</a></li><li><a href="ptw2027-faq.html" data-ui="faq">FAQ</a></li></ul></div>
+    <div class="footer-col"><h5 data-ui="support">Support</h5><ul><li>support@ptw2027.org</li><li>Mon–Fri, 09:00–18:00 UTC</li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2027 PTW Global Assessment Council</span><div class="fl"><span>Privacy</span><span>Terms</span></div></div>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://yexttnnhemdihitqxhha.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlleHR0bm5oZW1kaWhpdHF4aGhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MzY1MzMsImV4cCI6MjA5NzQxMjUzM30.LTm5wUoVVe6hK4k7bejNuGtYRlAB_p6kO72AIq1tsZI";
+const CATEGORIES = ['urgent','venue','schedule','deadline','policy','result','refund','tech'];
+let announcements = [];
+let activeCategory = 'all';
+let searchTerm = '';
+
+const UI = {
+  en: {home:'Home', announcements:'Announcements', calendar:'Calendar', register:'Register', guide:'Exam Guide', faq:'FAQ', officialChannel:'Official Channel', heroTitle1:'PTW 2027', heroTitle2:'Announcements', heroDesc:'Official notices from the PTW Examination Board — venue changes, schedule updates, policy revisions, and result releases.', liveBadge:'Board Updates Live', filter:'Filter', all:'All', byCategory:'By Category', recentNotices:'Recent Notices', quickLinks:'Quick Links', footerDesc:'Official announcement center for PTW 2027 candidates and institutions.', navigation:'Navigation', support:'Support', search:'Search announcements…', loading:'Loading announcements from Supabase…', empty:'No announcements found.', activeNotices:'active notices', lastUpdated:'Last updated', showing:'Showing', notices:'announcements', pinned:'Pinned', readFull:'Read Full Notice', fullNotice:'Full Notice', collapse:'Collapse'},
+  zh: {home:'首页', announcements:'通知', calendar:'考试日程', register:'报名', guide:'受验指南', faq:'常见问题', officialChannel:'官方渠道', heroTitle1:'PTW 2027', heroTitle2:'官方通知', heroDesc:'来自 PTW 考试委员会的官方通知，包括考点变更、日程更新、政策修订和成绩发布。', liveBadge:'委员会实时更新', filter:'筛选', all:'全部', byCategory:'按类别', recentNotices:'最新通知', quickLinks:'快捷链接', footerDesc:'面向 PTW 2027 考生和机构的官方通知中心。', navigation:'导航', support:'支持', search:'搜索通知…', loading:'正在从 Supabase 加载通知…', empty:'没有找到通知。', activeNotices:'条有效通知', lastUpdated:'最后更新', showing:'显示', notices:'条通知', pinned:'置顶', readFull:'阅读完整通知', fullNotice:'完整通知', collapse:'收起'},
+  ja: {home:'ホーム', announcements:'お知らせ', calendar:'試験日程', register:'登録', guide:'受験ガイド', faq:'FAQ', officialChannel:'公式チャンネル', heroTitle1:'PTW 2027', heroTitle2:'お知らせ', heroDesc:'PTW 試験委員会からの公式通知：会場変更、日程更新、ポリシー改定、結果公開など。', liveBadge:'委員会ライブ更新', filter:'フィルター', all:'すべて', byCategory:'カテゴリ別', recentNotices:'最新のお知らせ', quickLinks:'クイックリンク', footerDesc:'PTW 2027 受験者と機関向けの公式お知らせセンター。', navigation:'ナビゲーション', support:'サポート', search:'お知らせを検索…', loading:'Supabase からお知らせを読み込み中…', empty:'お知らせが見つかりません。', activeNotices:'件の有効なお知らせ', lastUpdated:'最終更新', showing:'表示中', notices:'件のお知らせ', pinned:'固定', readFull:'全文を読む', fullNotice:'全文', collapse:'閉じる'},
+  ko: {home:'홈', announcements:'공지', calendar:'시험 일정', register:'등록', guide:'응시 가이드', faq:'FAQ', officialChannel:'공식 채널', heroTitle1:'PTW 2027', heroTitle2:'공지사항', heroDesc:'PTW 시험위원회의 공식 공지: 시험장 변경, 일정 업데이트, 정책 개정, 성적 발표.', liveBadge:'위원회 실시간 업데이트', filter:'필터', all:'전체', byCategory:'카테고리별', recentNotices:'최근 공지', quickLinks:'빠른 링크', footerDesc:'PTW 2027 응시자 및 기관을 위한 공식 공지 센터.', navigation:'탐색', support:'지원', search:'공지 검색…', loading:'Supabase에서 공지를 불러오는 중…', empty:'공지사항이 없습니다.', activeNotices:'개의 활성 공지', lastUpdated:'마지막 업데이트', showing:'표시 중', notices:'개 공지', pinned:'고정', readFull:'전체 공지 보기', fullNotice:'전체 공지', collapse:'접기'},
+  fr: {home:'Accueil', announcements:'Annonces', calendar:'Calendrier', register:'Inscription', guide:'Guide d’examen', faq:'FAQ', officialChannel:'Canal officiel', heroTitle1:'PTW 2027', heroTitle2:'Annonces', heroDesc:'Avis officiels du comité d’examen PTW : changements de centre, mises à jour du calendrier, révisions de politique et publication des résultats.', liveBadge:'Mises à jour en direct', filter:'Filtrer', all:'Tous', byCategory:'Par catégorie', recentNotices:'Avis récents', quickLinks:'Liens rapides', footerDesc:'Centre officiel des annonces pour les candidats et institutions PTW 2027.', navigation:'Navigation', support:'Assistance', search:'Rechercher des annonces…', loading:'Chargement des annonces depuis Supabase…', empty:'Aucune annonce trouvée.', activeNotices:'avis actifs', lastUpdated:'Dernière mise à jour', showing:'Affichage de', notices:'annonces', pinned:'Épinglé', readFull:'Lire l’avis complet', fullNotice:'Avis complet', collapse:'Réduire'},
+  ru: {home:'Главная', announcements:'Объявления', calendar:'Календарь', register:'Регистрация', guide:'Руководство', faq:'FAQ', officialChannel:'Официальный канал', heroTitle1:'PTW 2027', heroTitle2:'Объявления', heroDesc:'Официальные уведомления экзаменационного совета PTW: изменения площадок, обновления расписания, политики и публикация результатов.', liveBadge:'Обновления совета', filter:'Фильтр', all:'Все', byCategory:'По категории', recentNotices:'Последние уведомления', quickLinks:'Быстрые ссылки', footerDesc:'Официальный центр объявлений для кандидатов и организаций PTW 2027.', navigation:'Навигация', support:'Поддержка', search:'Поиск объявлений…', loading:'Загрузка объявлений из Supabase…', empty:'Объявления не найдены.', activeNotices:'активных уведомлений', lastUpdated:'Последнее обновление', showing:'Показано', notices:'объявлений', pinned:'Закреплено', readFull:'Читать полностью', fullNotice:'Полное уведомление', collapse:'Свернуть'}
+};
+const CAT_LABELS = {
+  en: {urgent:'Urgent',venue:'Venue',schedule:'Schedule',deadline:'Deadline',policy:'Policy',result:'Results',refund:'Refund',tech:'Technical'},
+  zh: {urgent:'紧急',venue:'考点',schedule:'日程',deadline:'截止日期',policy:'政策',result:'成绩',refund:'退款',tech:'技术'},
+  ja: {urgent:'緊急',venue:'会場',schedule:'日程',deadline:'締切',policy:'ポリシー',result:'結果',refund:'返金',tech:'技術'},
+  ko: {urgent:'긴급',venue:'시험장',schedule:'일정',deadline:'마감',policy:'정책',result:'결과',refund:'환불',tech:'기술'},
+  fr: {urgent:'Urgent',venue:'Centre',schedule:'Calendrier',deadline:'Échéance',policy:'Politique',result:'Résultats',refund:'Remboursement',tech:'Technique'},
+  ru: {urgent:'Срочно',venue:'Площадка',schedule:'Расписание',deadline:'Срок',policy:'Политика',result:'Результаты',refund:'Возврат',tech:'Технические'}
+};
+
+function lang() { return document.getElementById('langSelect')?.value || localStorage.getItem('ptw_lang') || 'en'; }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pick(a, base) { const l=lang(); return a[`${base}_${l}`] || a[base+'_'+(l==='zh'?'zh':'en')] || a[base+'_en'] || a[base] || ''; }
+function titleOf(a) { return pick(a,'title') || 'Untitled announcement'; }
+function bodyOf(a) { return pick(a,'body') || pick(a,'content') || pick(a,'description') || pick(a,'summary') || pick(a,'excerpt') || ''; }
+function summaryOf(a) { return pick(a,'summary') || pick(a,'excerpt') || pick(a,'description') || stripHtml(bodyOf(a)).slice(0, 220); }
+function stripHtml(s) { const d=document.createElement('div'); d.innerHTML=String(s||''); return d.textContent||d.innerText||''; }
+function categoryOf(a) { return String(a.category || 'policy').toLowerCase().trim(); }
+function dateOf(a) { return a.published_at || a.created_at || a.updated_at || a.issue_date || null; }
+function formatDate(v) { if(!v) return '—'; const d=new Date(v); if(isNaN(d)) return String(v); return d.toLocaleDateString(lang()==='zh'?'zh-CN':lang()==='ja'?'ja-JP':lang()==='ko'?'ko-KR':lang()==='fr'?'fr-FR':lang()==='ru'?'ru-RU':'en-GB', {year:'numeric', month:'short', day:'numeric'}); }
+function initials(a) { const name = a.author || a.department || 'PTW'; return String(name).split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase(); }
+function isPinned(a) { return a.is_pinned === true || a.pinned === true || a.priority === 'pinned'; }
+function isPublished(a) { return a.is_published !== false && a.status !== 'draft' && a.status !== 'archived'; }
+
+async function sbFetch(endpoint) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type':'application/json' } });
+  if(!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function loadAnnouncements() {
+  const list = document.getElementById('newsList');
+  list.innerHTML = `<div class="loading-state">${UI[lang()].loading}</div>`;
+  try {
+    const data = await sbFetch('ptw_announcements?select=*&order=is_pinned.desc.nullslast,published_at.desc.nullslast,created_at.desc.nullslast');
+    announcements = (data || []).filter(isPublished);
+    renderAll();
+  } catch(e) {
+    list.innerHTML = `<div class="error-state"><strong>Unable to load ptw_announcements.</strong><br>${esc(e.message || e)}<br><br>Check table RLS SELECT policy for anon and make sure the columns used by this page exist.</div>`;
+    document.getElementById('resultsCount').textContent = '0';
+  }
+}
+function applyUI() {
+  const l=lang(), ui=UI[l]||UI.en;
+  document.documentElement.lang = l==='zh'?'zh-CN':l;
+  document.querySelectorAll('[data-ui]').forEach(el=>{ const k=el.getAttribute('data-ui'); if(ui[k]) el.textContent=ui[k]; });
+  const s=document.getElementById('searchInput'); if(s) s.placeholder=ui.search;
+  document.getElementById('tickerLabel').textContent = l==='zh'?'最新': l==='ja'?'最新': l==='ko'?'최신': l==='fr'?'Actualités':'Live Updates';
+}
+function renderTicker() {
+  const track=document.getElementById('tickerTrack');
+  const items=announcements.slice(0,8);
+  if(!items.length) { track.innerHTML = `<span class="ticker-item">${UI[lang()].empty}</span>`; return; }
+  const html=items.map(a=>`<span class="ticker-item"><span class="ticker-dot ${esc(categoryOf(a))}"></span>${esc(titleOf(a))}</span>`).join('');
+  track.innerHTML = html + html;
+}
+function renderFilters() {
+  const l=lang(), ui=UI[l]||UI.en, labels=CAT_LABELS[l]||CAT_LABELS.en;
+  const counts={}; announcements.forEach(a=>{ categoryOf(a).split(/\s+/).forEach(c=>counts[c]=(counts[c]||0)+1); });
+  const chips=[`<div class="chip ${activeCategory==='all'?'active':''}" data-cat="all">${ui.all} (${announcements.length})</div>`];
+  Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).forEach(c=>{
+    const cls=CATEGORIES.includes(c)?c:'policy';
+    chips.push(`<div class="chip cat-${cls} ${activeCategory===c?'active':''}" data-cat="${esc(c)}">${esc(labels[c]||c)} (${counts[c]})</div>`);
+  });
+  document.getElementById('filterChips').innerHTML=chips.join('');
+  document.querySelectorAll('#filterChips .chip').forEach(ch=>ch.onclick=()=>{activeCategory=ch.dataset.cat; renderAll(false);});
+}
+function matches(a) {
+  const txt=(titleOf(a)+' '+summaryOf(a)+' '+stripHtml(bodyOf(a))+' '+categoryOf(a)).toLowerCase();
+  const catok=activeCategory==='all' || categoryOf(a).split(/\s+/).includes(activeCategory);
+  return catok && (!searchTerm || txt.includes(searchTerm.toLowerCase()));
+}
+function renderPinned() {
+  const p=announcements.find(isPinned);
+  const wrap=document.getElementById('pinnedWrap');
+  if(!p) { wrap.innerHTML=''; return; }
+  const cat=categoryOf(p).split(/\s+/)[0] || 'policy';
+  const ui=UI[lang()]||UI.en, labels=CAT_LABELS[lang()]||CAT_LABELS.en;
+  wrap.innerHTML=`<div class="pinned-banner" data-cat="${esc(cat)}"><div class="pb-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d32f2f" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="pb-body"><div class="pb-tag">${ui.pinned} — ${esc(labels[cat]||cat)}</div><div class="pb-title">${esc(titleOf(p))}</div><div class="pb-desc">${esc(summaryOf(p))}</div><div class="pb-meta"><span class="pb-date">${formatDate(dateOf(p))} — PTW Examination Board</span><button class="pb-btn" onclick="expandCard('${esc(p.id)}')">${ui.readFull}</button></div></div></div>`;
+}
+function renderCards() {
+  const list=document.getElementById('newsList'), ui=UI[lang()]||UI.en, labels=CAT_LABELS[lang()]||CAT_LABELS.en;
+  const filtered=announcements.filter(matches);
+  document.getElementById('resultsCount').textContent=`${ui.showing} ${filtered.length} ${ui.notices}`;
+  if(!filtered.length) { list.innerHTML=`<div class="empty-state"><h3>${ui.empty}</h3></div>`; return; }
+  list.innerHTML=filtered.map((a,i)=>{
+    const cats=categoryOf(a).split(/\s+/).filter(Boolean); const main=CATEGORIES.includes(cats[0])?cats[0]:'policy';
+    const body=bodyOf(a); const safeBody=body && /<\w+[^>]*>/.test(body) ? body : `<p>${esc(body)}</p>`;
+    return `<div class="news-card" id="card-${esc(a.id)}" data-cat="${esc(cats.join(' '))}"><div class="nc-top"><div class="nc-accent ${main}"></div><div class="nc-main"><div class="nc-header"><div class="nc-tags">${cats.map(c=>`<span class="nc-tag ${CATEGORIES.includes(c)?c:'policy'}">${esc(labels[c]||c)}</span>`).join('')}${isPinned(a)?`<span class="nc-tag new">${ui.pinned}</span>`:''}</div><span class="nc-date">${formatDate(dateOf(a))}</span></div><div class="nc-title">${esc(titleOf(a))}</div><div class="nc-preview">${esc(summaryOf(a))}</div><div class="nc-footer"><div class="nc-author"><div class="nc-avatar ${main==='urgent'?'red':main==='result'?'green':main==='schedule'||main==='refund'?'gold':main==='policy'?'blue':''}">${esc(initials(a))}</div><div><div class="nc-author-name">${esc(a.author || a.department || 'PTW Examination Board')}</div><div class="nc-author-role">${esc(a.role || 'Official Notice')}</div></div></div><button class="nc-expand-btn" onclick="toggleCard('card-${esc(a.id)}', this)"><span>${ui.collapse}</span><span>${ui.fullNotice}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button></div></div></div><div class="nc-body-full"><div class="body-section">${safeBody}</div></div></div>`;
+  }).join('');
+}
+function renderSidebar() {
+  const labels=CAT_LABELS[lang()]||CAT_LABELS.en;
+  const counts={}; announcements.forEach(a=>categoryOf(a).split(/\s+/).forEach(c=>counts[c]=(counts[c]||0)+1));
+  document.getElementById('categoryStats').innerHTML = Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).map(c=>{const cls=CATEGORIES.includes(c)?c:'policy';return `<div class="cat-stat" data-cat="${esc(c)}"><div class="cat-stat-left"><span class="cat-dot ${cls}"></span><span class="cat-name">${esc(labels[c]||c)}</span></div><span class="cat-count">${counts[c]}</span></div>`;}).join('');
+  document.querySelectorAll('.cat-stat').forEach(el=>el.onclick=()=>{activeCategory=el.dataset.cat; renderAll(false); window.scrollTo({top:0,behavior:'smooth'});});
+  document.getElementById('recentDates').innerHTML = announcements.slice(0,5).map(a=>{const d=new Date(dateOf(a)); const day=isNaN(d)?'--':String(d.getDate()).padStart(2,'0'); const mon=isNaN(d)?'---':d.toLocaleString('en',{month:'short'}).toUpperCase(); return `<div class="date-item"><div class="date-box"><div class="date-box-month">${mon}</div><div class="date-box-day">${day}</div></div><div class="date-info"><div class="date-name">${esc(titleOf(a))}</div><div class="date-desc">${esc(CAT_LABELS[lang()]?.[categoryOf(a).split(/\s+/)[0]] || categoryOf(a))}</div></div></div>`;}).join('');
+}
+function renderHeroMeta() {
+  const ui=UI[lang()]||UI.en; const dates=announcements.map(dateOf).filter(Boolean).map(x=>new Date(x)).filter(d=>!isNaN(d));
+  const last=dates.length ? new Date(Math.max(...dates.map(d=>d.getTime()))) : null;
+  document.getElementById('lastUpdated').textContent=`${ui.lastUpdated}: ${last?formatDate(last):'—'}`;
+  document.getElementById('activeCount').textContent=`${announcements.length} ${ui.activeNotices}`;
+}
+function renderAll(resetFilters=true) { applyUI(); if(resetFilters) activeCategory=activeCategory||'all'; renderTicker(); renderFilters(); renderPinned(); renderCards(); renderSidebar(); renderHeroMeta(); }
+function toggleCard(id, btn) { const card=document.getElementById(id); if(card) card.classList.toggle('expanded'); }
+function expandCard(id) { const card=document.getElementById('card-'+id); if(card) { card.classList.add('expanded'); card.scrollIntoView({behavior:'smooth', block:'center'}); } }
+window.toggleCard=toggleCard; window.expandCard=expandCard;
+document.getElementById('searchInput').addEventListener('input', e=>{ searchTerm=e.target.value; renderCards(); });
+document.getElementById('langSelect').addEventListener('change', e=>{ localStorage.setItem('ptw_lang', e.target.value); renderAll(false); });
+(function init(){ const saved=localStorage.getItem('ptw_lang'); if(saved) document.getElementById('langSelect').value=saved; applyUI(); loadAnnouncements(); })();
+</script>
+</body>
+</html>

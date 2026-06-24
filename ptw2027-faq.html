@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTW 2027 — FAQ | 常见问题</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d32f2f;--red-d:#b71c1c;--dark:#0d1117;--gray:#6b7280;--gray-mid:#374151;
+  --bg:#f8fafc;--border:#e5e7eb;--gold:#f59e0b;--green:#16a34a;
+  --font-h:'Montserrat',sans-serif;--font-b:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--dark);font-family:var(--font-b);overflow-x:hidden;}
+
+/* ── ANNOUNCE TICKER ── */
+.announce-bar{background:var(--dark);color:#fff;padding:0;overflow:hidden;position:fixed;top:0;width:100%;z-index:201;height:32px;display:flex;align-items:center;}
+.announce-inner{display:flex;align-items:center;gap:0;width:100%;}
+.announce-label{background:var(--red);font-family:var(--font-h);font-size:10px;font-weight:800;letter-spacing:2px;padding:0 14px;height:32px;display:flex;align-items:center;white-space:nowrap;flex-shrink:0;text-transform:uppercase;}
+.ticker-wrap{overflow:hidden;flex:1;height:32px;position:relative;}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 38s linear infinite;align-items:center;height:32px;}
+.ticker-track:hover{animation-play-state:paused;}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;font-size:12px;padding:0 48px;color:rgba(255,255,255,.85);}
+.ticker-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.ticker-dot.policy{background:#60a5fa;}
+.ticker-dot.deadline{background:#f59e0b;}
+.ticker-dot.venue{background:#a78bfa;}
+.ticker-dot.refund{background:#34d399;}
+.ticker-dot.result{background:#f87171;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--red);display:flex;justify-content:space-between;align-items:center;padding:13px 48px;position:fixed;width:100%;top:32px;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.18);}
+.nav-left{display:flex;align-items:center;gap:40px;}
+.logo{font-family:var(--font-h);font-size:24px;font-weight:900;color:#fff;letter-spacing:-1px;cursor:pointer;text-decoration:none;}
+.logo em{font-style:normal;color:rgba(255,255,255,.5);font-size:11px;font-weight:400;letter-spacing:3px;margin-left:7px;vertical-align:middle;}
+.nav-links{display:flex;gap:22px;list-style:none;}
+.nav-links li a{font-family:var(--font-h);font-size:11px;font-weight:700;color:#fff;opacity:.85;cursor:pointer;transition:.2s;text-transform:uppercase;letter-spacing:.6px;text-decoration:none;}
+.nav-links li a:hover,.nav-links li a.active{opacity:1;}
+.nav-links li a.active{border-bottom:2px solid rgba(255,255,255,.7);padding-bottom:2px;}
+.lang-select{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 12px;border-radius:4px;font-family:var(--font-h);font-weight:700;font-size:11px;cursor:pointer;outline:none;}
+.lang-select option{color:#000;}
+
+/* ── PAGE HERO ── */
+.page-hero{background:var(--dark);padding:90px 48px 64px;margin-top:64px;position:relative;overflow:hidden;}
+.page-hero::before{content:'FAQ';position:absolute;font-family:var(--font-h);font-size:320px;font-weight:900;font-style:italic;color:rgba(255,255,255,.025);top:50%;right:-40px;transform:translateY(-50%);white-space:nowrap;pointer-events:none;letter-spacing:-12px;}
+.page-hero-inner{max-width:1120px;margin:0 auto;}
+.ph-eyebrow{font-family:var(--font-h);font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;border:1px solid rgba(245,158,11,.35);padding:5px 14px;border-radius:2px;background:rgba(245,158,11,.07);display:inline-block;}
+.ph-title{font-family:var(--font-h);font-size:3rem;font-weight:900;font-style:italic;color:#fff;letter-spacing:-1.5px;line-height:1.05;margin-bottom:14px;}
+.ph-desc{font-size:15px;color:rgba(255,255,255,.55);max-width:560px;line-height:1.75;}
+
+/* ── SEARCH HERO ── */
+.search-hero{margin-top:32px;}
+.sh-box{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:14px 18px;max-width:560px;}
+.sh-box input{flex:1;background:none;border:none;outline:none;font-size:15px;font-family:var(--font-b);color:#fff;placeholder-color:rgba(255,255,255,.35);}
+.sh-box input::placeholder{color:rgba(255,255,255,.35);}
+.sh-box svg{color:rgba(255,255,255,.4);flex-shrink:0;}
+.sh-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.sh-chip{font-family:var(--font-h);font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:5px 12px;border:1px solid rgba(255,255,255,.15);border-radius:20px;color:rgba(255,255,255,.55);cursor:pointer;transition:.2s;}
+.sh-chip:hover,.sh-chip.active{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3);}
+
+/* ── MAIN LAYOUT ── */
+.faq-layout{max-width:1120px;margin:0 auto;padding:52px 48px 100px;display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start;}
+
+/* ── SIDEBAR ── */
+.sidebar-nav{position:sticky;top:96px;}
+.sidebar-nav-title{font-family:var(--font-h);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:14px;}
+.sidebar-nav-list{list-style:none;display:flex;flex-direction:column;gap:2px;}
+.snl-item a{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-family:var(--font-h);font-size:12px;font-weight:700;color:var(--gray);text-decoration:none;border-radius:6px;transition:.2s;border-left:2px solid transparent;}
+.snl-item a:hover{color:var(--dark);background:#fff;}
+.snl-item a.active{color:var(--red);background:#fff5f5;border-left-color:var(--red);}
+.snl-count{font-family:var(--font-h);font-size:10px;font-weight:700;background:var(--border);color:var(--gray);padding:2px 7px;border-radius:10px;}
+.snl-item a.active .snl-count{background:#fca5a5;color:#7f1d1d;}
+.sidebar-contact{margin-top:24px;padding:18px;background:#fff;border:1px solid var(--border);border-radius:10px;}
+.sidebar-contact h4{font-family:var(--font-h);font-size:12px;font-weight:800;margin-bottom:6px;}
+.sidebar-contact p{font-size:11px;color:var(--gray);line-height:1.5;margin-bottom:12px;}
+.sidebar-contact-btn{display:block;width:100%;padding:10px;background:var(--dark);color:#fff;border:none;border-radius:6px;font-family:var(--font-h);font-size:11px;font-weight:800;cursor:pointer;text-align:center;transition:.2s;text-decoration:none;}
+.sidebar-contact-btn:hover{background:var(--red);}
+.sidebar-contact .sc-divider{height:1px;background:var(--border);margin:12px 0;}
+.sidebar-contact .sc-link{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--gray);text-decoration:none;transition:.2s;padding:4px 0;}
+.sidebar-contact .sc-link:hover{color:var(--red);}
+
+/* ── FAQ CONTENT ── */
+.faq-content{min-width:0;}
+
+/* ── CATEGORY SECTION ── */
+.faq-category{margin-bottom:56px;scroll-margin-top:96px;}
+.fc-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
+.fc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fc-icon.reg{background:#fef2f2;}
+.fc-icon.exam{background:#eff6ff;}
+.fc-icon.score{background:#f0fdf4;}
+.fc-icon.home{background:#fefce8;}
+.fc-icon.payment{background:#fdf4ff;}
+.fc-icon.tech{background:#f0f9ff;}
+.fc-eyebrow{font-family:var(--font-h);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:3px;}
+.fc-title{font-family:var(--font-h);font-size:1.5rem;font-weight:900;letter-spacing:-.4px;}
+.fc-count{font-family:var(--font-h);font-size:11px;font-weight:700;color:var(--gray);margin-left:auto;background:#fff;border:1px solid var(--border);padding:4px 12px;border-radius:20px;}
+
+/* ── ACCORDION ── */
+.accordion{display:flex;flex-direction:column;gap:8px;}
+.acc-item{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:.2s;}
+.acc-item:hover{border-color:rgba(211,47,47,.25);}
+.acc-item.open{border-color:rgba(211,47,47,.35);box-shadow:0 4px 16px rgba(211,47,47,.06);}
+.acc-trigger{width:100%;display:flex;align-items:center;gap:14px;padding:18px 20px;background:none;border:none;cursor:pointer;text-align:left;}
+.acc-q-num{font-family:var(--font-h);font-size:11px;font-weight:700;color:var(--red);opacity:.6;flex-shrink:0;min-width:28px;}
+.acc-q-text{flex:1;font-family:var(--font-h);font-size:14px;font-weight:800;color:var(--dark);text-align:left;line-height:1.4;}
+.acc-item.open .acc-q-text{color:var(--red);}
+.acc-arrow{width:24px;height:24px;background:var(--bg);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .28s ease;}
+.acc-item.open .acc-arrow{transform:rotate(180deg);background:#fef2f2;}
+.acc-arrow svg{color:var(--gray);}
+.acc-item.open .acc-arrow svg{color:var(--red);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.acc-inner{padding:0 20px 20px 62px;}
+.acc-inner p{font-size:13px;color:var(--gray-mid);line-height:1.75;margin-bottom:10px;}
+.acc-inner p:last-child{margin-bottom:0;}
+.acc-inner ul,.acc-inner ol{padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--gray-mid);line-height:1.65;}
+.acc-inner ul li,.acc-inner ol li{line-height:1.65;}
+.acc-inner strong{color:var(--dark);}
+.acc-inner .acc-tag{display:inline-block;font-family:var(--font-h);font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 9px;border-radius:3px;margin-right:6px;margin-bottom:6px;text-transform:uppercase;}
+.acc-tag.green{background:#f0fdf4;color:var(--green);border:1px solid #bbf7d0;}
+.acc-tag.gold{background:#fffbeb;color:#92400e;border:1px solid #fde68a;}
+.acc-tag.red{background:#fff5f5;color:#991b1b;border:1px solid #fca5a5;}
+.acc-tag.blue{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}
+.acc-inner .mini-table{width:100%;border-collapse:collapse;margin-top:10px;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.acc-inner .mini-table th{padding:10px 14px;font-family:var(--font-h);font-size:10px;font-weight:800;background:var(--dark);color:#fff;text-align:left;text-transform:uppercase;letter-spacing:.4px;}
+.acc-inner .mini-table td{padding:10px 14px;font-size:12px;color:var(--gray-mid);border-top:1px solid var(--border);}
+.acc-inner .mini-table tr:hover td{background:#fef9f9;}
+.acc-inner .mini-table td.mono{font-family:var(--font-h);font-weight:700;color:var(--dark);}
+.acc-inner .link-btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-h);font-size:11px;font-weight:700;color:var(--red);text-decoration:none;margin-top:10px;padding:6px 12px;border:1px solid rgba(211,47,47,.25);border-radius:5px;transition:.2s;}
+.acc-inner .link-btn:hover{background:#fff5f5;}
+.acc-divider{height:1px;background:var(--border);margin:24px 0;}
+
+/* ── CATEGORY LINE SEPARATOR ── */
+.cat-divider{height:1px;background:var(--border);margin:0 0 56px;}
+
+/* ── CONTACT BANNER ── */
+.contact-banner{background:var(--dark);border-radius:14px;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:16px;}
+.cb-left{}
+.cb-eyebrow{font-family:var(--font-h);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.cb-title{font-family:var(--font-h);font-size:1.5rem;font-weight:900;color:#fff;letter-spacing:-.4px;margin-bottom:6px;}
+.cb-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6;}
+.cb-actions{display:flex;gap:12px;flex-shrink:0;}
+.cb-btn-primary{padding:13px 24px;background:var(--red);color:#fff;border:none;border-radius:8px;font-family:var(--font-h);font-size:12px;font-weight:800;cursor:pointer;transition:.2s;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:7px;}
+.cb-btn-primary:hover{background:var(--red-d);}
+.cb-btn-secondary{padding:13px 24px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:8px;font-family:var(--font-h);font-size:12px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:7px;}
+.cb-btn-secondary:hover{background:rgba(255,255,255,.14);}
+
+/* ── STATS STRIP ── */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:40px;}
+.stat-cell{background:#fff;padding:22px 20px;text-align:center;}
+.stat-n{font-family:var(--font-h);font-size:2rem;font-weight:900;color:var(--dark);line-height:1;margin-bottom:4px;}
+.stat-n span{color:var(--red);}
+.stat-l{font-size:11px;color:var(--gray);letter-spacing:.3px;}
+
+/* ── BACK TO TOP ── */
+.back-top{position:fixed;bottom:32px;right:32px;width:44px;height:44px;background:var(--dark);color:#fff;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:.2s;opacity:0;pointer-events:none;z-index:100;}
+.back-top.visible{opacity:1;pointer-events:all;}
+.back-top:hover{background:var(--red);transform:translateY(-2px);}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:rgba(255,255,255,.42);padding:52px 48px 32px;}
+.footer-top{display:flex;justify-content:space-between;gap:40px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
+.lf{font-family:var(--font-h);font-size:22px;font-weight:900;color:#fff;margin-bottom:10px;}
+.footer-brand p{font-size:13px;max-width:260px;line-height:1.7;}
+.footer-col h5{font-family:var(--font-h);font-size:10px;font-weight:700;color:#fff;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.footer-col ul li{font-size:13px;cursor:pointer;transition:.2s;}
+.footer-col ul li:hover{color:rgba(255,255,255,.75);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.fl{display:flex;gap:18px;}
+.fl span{cursor:pointer;transition:.2s;}
+.fl span:hover{color:rgba(255,255,255,.7);}
+
+/* ── HIDDEN ── */
+.acc-item[data-hidden="true"]{display:none;}
+.faq-category[data-hidden="true"]{display:none;}
+
+/* PTW no-default-link-style */
+a, a:visited, a:hover, a:active { text-decoration: none !important; color: inherit; }
+.nav-links a, .nav-links a:visited { color:#fff !important; }
+
+/* PTW no default link underline v6 */
+a, a:visited, a:hover { text-decoration:none !important; }
+.nav-links a, .nav-links a:visited { color:#fff !important; text-decoration:none !important; }
+</style>
+
+<style id="ptw-global-polish">
+a, a:link, a:visited, a:hover, a:active { text-decoration: none !important; }
+a { color: inherit; }
+.nav-links a, .logo, .nav-back, footer a, .footer-col a, .footer-col li a { color: inherit !important; text-decoration: none !important; }
+.acc-inner a, .link-btn, .view-link, .elig-desc a, .card-desc a, .doc-req-bd a, .cb-btn-secondary { color: var(--red) !important; text-decoration: none !important; }
+.acc-inner a.link-btn, a.link-btn { color: var(--red) !important; border-color: #f3b4b4 !important; }
+.lang-select { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.45); padding: 7px 12px; border-radius: 4px; font-family: var(--font-h, sans-serif); font-weight: 700; font-size: 11px; cursor: pointer; outline: none; }
+.lang-select option { color:#000; background:#fff; }
+</style>
+
+</head>
+<body>
+
+<!-- ANNOUNCE BAR -->
+<div class="announce-bar">
+  <div class="announce-inner">
+    <div class="announce-label">Latest</div>
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <span class="ticker-item"><span class="ticker-dot policy"></span>2027 Exam Policy Update: Speaking Section Revised (Task 5 added)</span>
+        <span class="ticker-item"><span class="ticker-dot deadline"></span>January Session Registration Closes Jan 9, 2027 at 23:59 UTC</span>
+        <span class="ticker-item"><span class="ticker-dot venue"></span>HBBSS Beijing Center: March Session moved to Annex Building B, 2F</span>
+        <span class="ticker-item"><span class="ticker-dot refund"></span>Refund &amp; Reschedule Policy Update effective Jan 1, 2027</span>
+        <span class="ticker-item"><span class="ticker-dot result"></span>November 2026 Score Reports now available in your portal</span>
+        <span class="ticker-item"><span class="ticker-dot policy"></span>2027 Exam Policy Update: Speaking Section Revised (Task 5 added)</span>
+        <span class="ticker-item"><span class="ticker-dot deadline"></span>January Session Registration Closes Jan 9, 2027 at 23:59 UTC</span>
+        <span class="ticker-item"><span class="ticker-dot venue"></span>HBBSS Beijing Center: March Session moved to Annex Building B, 2F</span>
+        <span class="ticker-item"><span class="ticker-dot refund"></span>Refund &amp; Reschedule Policy Update effective Jan 1, 2027</span>
+        <span class="ticker-item"><span class="ticker-dot result"></span>November 2026 Score Reports now available in your portal</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-left">
+    <a class="logo" href="index.html">PTW <em>2027</em></a>
+    <ul class="nav-links">
+      <li><a href="ptw2027-register.html">Test Takers</a></li>
+      <li><a href="index.html#organizations">Organisations</a></li>
+      <li><a href="ptw2027-calendar.html">Calendar</a></li>
+      <li><a href="ptw2027-news.html">Announcements</a></li>
+      <li><a href="ptw2027-guide.html">Exam Guide</a></li>
+      <li><a href="ptw2027-faq.html" class="active">FAQ</a></li>
+    </ul>
+  </div>
+  <select class="lang-select">
+    <option value="en">English (EN)</option>
+    <option value="zh">简体中文 (ZH)</option>
+    <option value="ja">日本語 (JA)</option>
+    <option value="ko">한국어 (KO)</option>
+    <option value="fr">Français (FR)</option>
+    <option value="ru">Русский (RU)</option>
+  </select>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="ph-eyebrow">Help Center · 常见问题</div>
+    <h1 class="ph-title">Frequently Asked Questions</h1>
+    <p class="ph-desc">Find answers to the most common questions about PTW 2027 registration, exam procedures, scoring, and results.</p>
+    <div class="search-hero">
+      <div class="sh-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="faq-search" placeholder="Search questions..." autocomplete="off">
+      </div>
+      <div class="sh-chips">
+        <span class="sh-chip active" data-cat="all">All Topics</span>
+        <span class="sh-chip" data-cat="registration">Registration</span>
+        <span class="sh-chip" data-cat="exam-day">Exam Day</span>
+        <span class="sh-chip" data-cat="scores">Scores &amp; Results</span>
+        <span class="sh-chip" data-cat="home-edition">Home Edition</span>
+        <span class="sh-chip" data-cat="payment">Payment &amp; Refund</span>
+        <span class="sh-chip" data-cat="technical">Technical</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="faq-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar-nav">
+    <div class="sidebar-nav-title">Categories</div>
+    <ul class="sidebar-nav-list">
+      <li class="snl-item"><a href="#registration" class="active" data-cat="registration">Registration<span class="snl-count">8</span></a></li>
+      <li class="snl-item"><a href="#exam-day" data-cat="exam-day">Exam Day<span class="snl-count">7</span></a></li>
+      <li class="snl-item"><a href="#scores" data-cat="scores">Scores &amp; Results<span class="snl-count">6</span></a></li>
+      <li class="snl-item"><a href="#home-edition" data-cat="home-edition">Home Edition<span class="snl-count">6</span></a></li>
+      <li class="snl-item"><a href="#payment" data-cat="payment">Payment &amp; Refund<span class="snl-count">5</span></a></li>
+      <li class="snl-item"><a href="#technical" data-cat="technical">Technical<span class="snl-count">5</span></a></li>
+    </ul>
+    <div class="sidebar-contact">
+      <h4>Need More Help?</h4>
+      <p>Can&apos;t find your answer? Our support team is available Monday–Friday, 09:00–18:00 UTC.</p>
+      <a href="#" class="sidebar-contact-btn">Contact Support &rarr;</a>
+      <div class="sc-divider"></div>
+      <a href="#" class="sc-link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        support@ptw2027.org
+      </a>
+      <a href="#" class="sc-link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.41 2 2 0 0 1 3.59 2.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 17.5z"/></svg>
+        +1 (800) PTW-2027
+      </a>
+    </div>
+  </aside>
+
+  <!-- FAQ CONTENT -->
+  <div class="faq-content">
+
+    <!-- STATS STRIP -->
+    <div class="stats-strip">
+      <div class="stat-cell">
+        <div class="stat-n">37<span>+</span></div>
+        <div class="stat-l">Questions Answered</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">6</div>
+        <div class="stat-l">Topic Categories</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">&lt;24h</div>
+        <div class="stat-l">Avg. Support Response</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">98<span>%</span></div>
+        <div class="stat-l">Issues Resolved</div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────── -->
+    <!-- CATEGORY 1: REGISTRATION       -->
+    <!-- ─────────────────────────────── -->
+    <div class="faq-category" id="registration" data-cat="registration">
+      <div class="fc-header">
+        <div class="fc-icon reg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d32f2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+        </div>
+        <div>
+          <div class="fc-eyebrow">Category 01</div>
+          <div class="fc-title">Registration</div>
+        </div>
+        <div class="fc-count">8 questions</div>
+      </div>
+
+      <div class="accordion">
+
+        <div class="acc-item open" data-cat="registration" data-q="how do i register for ptw 2027 exam session">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q1</span>
+            <span class="acc-q-text">How do I register for a PTW 2027 exam session?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body" style="max-height:600px;">
+            <div class="acc-inner">
+              <p>Registration is completed entirely online through the PTW Candidate Portal. Follow these steps:</p>
+              <ol>
+                <li>Create or log in to your PTW Candidate Account at the registration portal.</li>
+                <li>Select your preferred test format — <strong>Test Center Edition</strong> or <strong>Home Edition</strong>.</li>
+                <li>Choose an available session from the <a href="ptw2027-calendar.html" class="link-btn">Exam Calendar &rarr;</a></li>
+                <li>Complete identity verification by uploading a valid government-issued photo ID.</li>
+                <li>Pay the exam fee. Your seat is only confirmed upon successful payment.</li>
+                <li>You will receive an email confirmation and a Candidate Admission Notice within 24 hours.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="registration" data-q="what is the registration deadline">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q2</span>
+            <span class="acc-q-text">What is the registration deadline for each session?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Registration closes <strong>7 calendar days</strong> before the scheduled exam date at <strong>23:59 UTC</strong>. Late registrations are not accepted under any circumstances. We strongly recommend registering at least 3 weeks in advance to ensure availability of your preferred session, as seats fill quickly.</p>
+              <p>For Home Edition sessions, registration closes <strong>5 days</strong> before the exam date to allow sufficient time for equipment checks and proctor scheduling.</p>
+              <div><span class="acc-tag gold">Tip</span> Check the Exam Calendar for exact deadlines per session.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="registration" data-q="can i register for multiple sessions at the same time">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q3</span>
+            <span class="acc-q-text">Can I register for multiple sessions at the same time?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>You may only hold <strong>one active registration</strong> at any given time. You may not register for a second session until after your upcoming exam date has passed, or until you have cancelled your current registration (subject to the refund policy).</p>
+              <p>If you need to change your session, use the Reschedule function in the Candidate Portal at least 7 days before your exam.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="registration" data-q="what documents do i need to register">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q4</span>
+            <span class="acc-q-text">What documents do I need to complete registration?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>You will need to provide the following during registration:</p>
+              <ul>
+                <li><strong>Valid government-issued photo ID</strong> — passport, national identity card, or driver&apos;s license. The ID must be in English or accompanied by a certified translation.</li>
+                <li><strong>A recent photograph</strong> — uploaded to your candidate profile (JPG/PNG, max 2 MB, white background, no eyewear).</li>
+                <li><strong>A valid email address</strong> for all official communications.</li>
+              </ul>
+              <p>The name on your ID <strong>must exactly match</strong> the name on your registration. Discrepancies may result in denial of entry to the exam.</p>
+              <div><span class="acc-tag red">Important</span> IDs that are expired at the time of the exam will not be accepted.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="registration" data-q="is there an age requirement to take ptw">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q5</span>
+            <span class="acc-q-text">Is there an age requirement to take the PTW exam?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>There is <strong>no minimum or maximum age requirement</strong> for taking the PTW exam. Candidates of all ages are welcome to register. However, candidates under the age of 16 must provide written parental or guardian consent during the registration process.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="registration" data-q="how many times can i take the exam">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q6</span>
+            <span class="acc-q-text">How many times can I take the PTW exam in a year?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Candidates may take the PTW exam <strong>up to 5 times in a 12-month period</strong>. There must be a minimum gap of <strong>3 calendar days</strong> between consecutive attempts. All score attempts remain on record and are reported together when submitting official score reports to institutions.</p>
+              <div><span class="acc-tag blue">Note</span> Some institutions may have their own retake policies. Check with your target institution before re-registering.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="registration" data-q="can i change my exam date after registering">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q7</span>
+            <span class="acc-q-text">Can I change my exam date or location after registering?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Yes. You may reschedule your exam once free of charge if the request is submitted <strong>at least 7 calendar days</strong> before your original exam date. A second reschedule incurs a fee of <strong>USD 30</strong>.</p>
+              <ul>
+                <li>Reschedule requests submitted fewer than 7 days before the exam are not permitted and forfeit the exam fee.</li>
+                <li>Location changes are treated as rescheduling and follow the same policy.</li>
+                <li>You cannot reschedule to a date earlier than 3 days from the request date.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="registration" data-q="what happens if i miss my exam">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q8</span>
+            <span class="acc-q-text">What happens if I miss my exam without cancelling?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Candidates who do not attend and have not cancelled their registration at least 7 days prior will be marked as <strong>No Show (NS)</strong>. No score is recorded. The exam fee is <strong>non-refundable</strong> in this case. You may register for a future session immediately.</p>
+              <p>If you missed your exam due to a documented medical emergency or bereavement, you may apply for a <strong>compassionate consideration</strong> within 7 days of the missed exam date. Supporting documentation is required.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="cat-divider"></div>
+
+    <!-- ─────────────────────────────── -->
+    <!-- CATEGORY 2: EXAM DAY            -->
+    <!-- ─────────────────────────────── -->
+    <div class="faq-category" id="exam-day" data-cat="exam-day">
+      <div class="fc-header">
+        <div class="fc-icon exam">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div>
+          <div class="fc-eyebrow">Category 02</div>
+          <div class="fc-title">Exam Day Rules</div>
+        </div>
+        <div class="fc-count">7 questions</div>
+      </div>
+
+      <div class="accordion">
+
+        <div class="acc-item" data-cat="exam-day" data-q="what time should i arrive at the test center">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q1</span>
+            <span class="acc-q-text">What time should I arrive at the test center?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Candidates must arrive at the test center <strong>at least 30 minutes before</strong> the scheduled start time. This allows time for identity verification, equipment setup, and seating. Candidates who arrive <strong>after the exam has commenced</strong> will not be permitted to enter and will forfeit their exam fee.</p>
+              <div><span class="acc-tag gold">Recommended</span> Arrive 45 minutes early, especially if it is your first time at that center.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="exam-day" data-q="what id should i bring on exam day">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q2</span>
+            <span class="acc-q-text">What ID must I bring on exam day?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>You must bring the <strong>same ID</strong> you used during registration. Accepted forms of ID are:</p>
+              <ul>
+                <li>Valid passport (most universally accepted)</li>
+                <li>National identity card (with photo)</li>
+                <li>Driver&apos;s license (with photo, not accepted in all regions — check with your test center)</li>
+              </ul>
+              <p>Digital or photocopied IDs are <strong>not accepted</strong>. The ID must be original, unexpired, and undamaged.</p>
+              <div><span class="acc-tag red">Warning</span> Failure to present valid ID will result in denial of entry with no refund.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="exam-day" data-q="what items are prohibited at the test center">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q3</span>
+            <span class="acc-q-text">What items are prohibited in the exam room?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>The following items <strong>must not</strong> be brought into the exam room:</p>
+              <ul>
+                <li>Mobile phones, smartwatches, or any internet-connected device</li>
+                <li>Printed or handwritten notes, textbooks, or dictionaries</li>
+                <li>Earbuds or personal headphones (center-provided equipment is used)</li>
+                <li>Food or drinks (sealed water may be permitted — check with your center)</li>
+                <li>Cameras or recording devices</li>
+                <li>Bags, wallets, or personal belongings (secure storage is provided)</li>
+              </ul>
+              <div><span class="acc-tag green">Allowed</span> Earplugs (without electronics), prescription medications, and required medical devices with prior written approval.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="exam-day" data-q="are there breaks during the exam">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q4</span>
+            <span class="acc-q-text">Are there scheduled breaks during the exam?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>There is one <strong>optional 10-minute break</strong> between the Reading and Listening sections. Taking the break is not mandatory, but the exam clock does not pause. Candidates who take the break will have slightly less time for the Listening section if it carries over.</p>
+              <p>Bathroom breaks are permitted at any time, but the exam timer continues to run. You must notify the proctor before leaving your seat.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="exam-day" data-q="what happens if i am disqualified or cheating is detected">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q5</span>
+            <span class="acc-q-text">What are the consequences of misconduct or cheating?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Any form of misconduct — including but not limited to use of unauthorized materials, communication with other candidates, impersonation, or tampering with exam equipment — will result in:</p>
+              <ul>
+                <li>Immediate removal from the exam</li>
+                <li>Cancellation of the exam score with no refund</li>
+                <li>A ban from PTW testing for a period of <strong>1 to 5 years</strong>, depending on severity</li>
+                <li>Notification to any institutions that requested score reports</li>
+              </ul>
+              <div><span class="acc-tag red">Serious Offence</span> Proven identity fraud or impersonation may be reported to local law enforcement.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="exam-day" data-q="what if there is a technical problem at the test center">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q6</span>
+            <span class="acc-q-text">What if there is a technical issue at the test center?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>If a technical problem occurs at the test center during your exam, immediately notify the proctor. Center proctors are trained to handle system incidents. In the event of a significant disruption:</p>
+              <ul>
+                <li>The affected portion of the exam will be rescheduled at no charge.</li>
+                <li>Your progress is auto-saved every 30 seconds, minimizing data loss.</li>
+                <li>If a complete re-sit is required, you will be offered the next available session free of charge.</li>
+              </ul>
+              <div><span class="acc-tag blue">Note</span> Technical issues caused by the candidate (e.g. accidentally closing the exam window) may not qualify for a free re-sit.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="exam-day" data-q="can i request special accommodations">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q7</span>
+            <span class="acc-q-text">Can I request special accommodations for disabilities?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Yes. PTW 2027 offers a range of <strong>test accommodations</strong> for candidates with documented disabilities or medical conditions. Available accommodations include:</p>
+              <ul>
+                <li>Extended time (25% or 50% additional time per section)</li>
+                <li>Separate testing room</li>
+                <li>Enlarged text on screen</li>
+                <li>Screen reader compatibility (for qualifying conditions)</li>
+                <li>Rest breaks as medically required</li>
+              </ul>
+              <p>Accommodation requests must be submitted at least <strong>21 days before the exam date</strong>, along with supporting documentation from a licensed healthcare provider.</p>
+              <a href="#" class="link-btn">Apply for Accommodations &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="cat-divider"></div>
+
+    <!-- ─────────────────────────────── -->
+    <!-- CATEGORY 3: SCORES & RESULTS    -->
+    <!-- ─────────────────────────────── -->
+    <div class="faq-category" id="scores" data-cat="scores">
+      <div class="fc-header">
+        <div class="fc-icon score">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <div class="fc-eyebrow">Category 03</div>
+          <div class="fc-title">Scores &amp; Results</div>
+        </div>
+        <div class="fc-count">6 questions</div>
+      </div>
+
+      <div class="accordion">
+
+        <div class="acc-item" data-cat="scores" data-q="when will i receive my scores">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q1</span>
+            <span class="acc-q-text">When will I receive my scores?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>PTW 2027 score reports are typically available within <strong>4 to 6 business days</strong> of your exam date. You will receive an email notification when your report is ready for download in the Candidate Portal.</p>
+              <p>Sessions with a higher volume of candidates (e.g. January, March, June) may take up to <strong>8 business days</strong>. Scores for Writing and Speaking sections may require an additional 1–2 days due to human rater review.</p>
+              <table class="mini-table">
+                <thead><tr><th>Section</th><th>Scoring Method</th><th>Turnaround</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">Listening</td><td>Automated</td><td>1 – 2 days</td></tr>
+                  <tr><td class="mono">Reading</td><td>Automated</td><td>1 – 2 days</td></tr>
+                  <tr><td class="mono">Writing</td><td>AI + Human</td><td>3 – 5 days</td></tr>
+                  <tr><td class="mono">Speaking</td><td>AI + Human</td><td>4 – 6 days</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="scores" data-q="what is the ptw scoring scale and band levels">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q2</span>
+            <span class="acc-q-text">What is the PTW scoring scale and what do the band levels mean?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>The PTW exam is scored on a total scale of <strong>0 – 120</strong>, with each of the four sections (Listening, Reading, Writing, Speaking) scored from <strong>0 – 30</strong>. Scores map to CEFR proficiency bands as follows:</p>
+              <table class="mini-table">
+                <thead><tr><th>PTW Score</th><th>CEFR Level</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">110 – 120</td><td>C2</td><td>Mastery / Proficiency</td></tr>
+                  <tr><td class="mono">95 – 109</td><td>C1</td><td>Advanced</td></tr>
+                  <tr><td class="mono">76 – 94</td><td>B2</td><td>Upper Intermediate</td></tr>
+                  <tr><td class="mono">55 – 75</td><td>B1</td><td>Intermediate</td></tr>
+                  <tr><td class="mono">30 – 54</td><td>A2 / B1</td><td>Elementary / Pre-Intermediate</td></tr>
+                  <tr><td class="mono">0 – 29</td><td>A1 / A2</td><td>Beginner / Elementary</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="scores" data-q="how long are ptw scores valid">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q3</span>
+            <span class="acc-q-text">How long are PTW scores valid?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>PTW scores are valid for <strong>2 years</strong> from the date of the exam. After this period, scores are considered expired and will not be accepted as proof of proficiency by most institutions.</p>
+              <p>PTW maintains score records for a period of <strong>10 years</strong> for candidates who may need historical verification. Expired scores can be retrieved as unofficial reference copies upon request.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="scores" data-q="can i request a score review or remark">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q4</span>
+            <span class="acc-q-text">Can I request a score review or re-mark?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Yes. If you believe your score does not accurately reflect your performance, you may submit a <strong>Score Review Request</strong> within <strong>14 days</strong> of receiving your results. A fee of <strong>USD 55</strong> applies, which is refundable if the score changes by 2 or more points in any section.</p>
+              <ul>
+                <li>Listening and Reading are re-checked for computational accuracy.</li>
+                <li>Writing and Speaking are independently re-scored by a qualified human rater.</li>
+                <li>Review results are final and are issued within 14 business days.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="scores" data-q="how do i send my scores to a university">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q5</span>
+            <span class="acc-q-text">How do I send my official scores to universities or institutions?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Official score reports are sent electronically from PTW directly to receiving institutions. To send scores:</p>
+              <ol>
+                <li>Log in to the Candidate Portal and navigate to "Score Reports."</li>
+                <li>Search for your target institution by name or institution code.</li>
+                <li>Select the exam attempt to report and confirm the recipient.</li>
+                <li>Pay the score send fee (<strong>USD 20 per institution</strong>). Your first 4 recipients at registration are free.</li>
+              </ol>
+              <div><span class="acc-tag green">Free</span> The first 4 institutions added during registration receive scores at no additional cost.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="scores" data-q="can my scores be cancelled">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q6</span>
+            <span class="acc-q-text">Can my scores be cancelled after they are issued?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>PTW reserves the right to cancel scores if there is evidence of:</p>
+              <ul>
+                <li>Exam misconduct or academic dishonesty</li>
+                <li>Identity fraud or impersonation</li>
+                <li>Irregularities detected during post-exam forensic review</li>
+              </ul>
+              <p>You may also <strong>voluntarily cancel</strong> your own score within <strong>5 days</strong> of receiving it, before it has been sent to any institution. Cancelled scores are permanently removed from your record.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="cat-divider"></div>
+
+    <!-- ─────────────────────────────── -->
+    <!-- CATEGORY 4: HOME EDITION        -->
+    <!-- ─────────────────────────────── -->
+    <div class="faq-category" id="home-edition" data-cat="home-edition">
+      <div class="fc-header">
+        <div class="fc-icon home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <div class="fc-eyebrow">Category 04</div>
+          <div class="fc-title">Home Edition</div>
+        </div>
+        <div class="fc-count">6 questions</div>
+      </div>
+
+      <div class="accordion">
+
+        <div class="acc-item" data-cat="home-edition" data-q="what is the ptw home edition">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q1</span>
+            <span class="acc-q-text">What is the PTW Home Edition and how does it work?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>The <strong>PTW Home Edition</strong> allows candidates to take the full PTW exam from any private location — typically their home or office — using a standard computer and webcam. The exam is supervised in real time by a certified online proctor.</p>
+              <p>The Home Edition is <strong>identical in format, difficulty, and scoring</strong> to the Test Center Edition. Scores are equally recognized by all accepting institutions worldwide.</p>
+              <div><span class="acc-tag blue">Available</span> Home Edition sessions are available 7 days a week, including weekends and public holidays, with session slots every 30 minutes.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="home-edition" data-q="what are the technical requirements for home edition">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q2</span>
+            <span class="acc-q-text">What are the technical requirements for Home Edition?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Your setup must meet the following minimum requirements:</p>
+              <table class="mini-table">
+                <thead><tr><th>Component</th><th>Requirement</th></tr></thead>
+                <tbody>
+                  <tr><td>Operating System</td><td>Windows 10/11 or macOS 12+</td></tr>
+                  <tr><td>Processor</td><td>Intel i5 / AMD Ryzen 5 or equivalent</td></tr>
+                  <tr><td>RAM</td><td>8 GB minimum</td></tr>
+                  <tr><td>Webcam</td><td>720p or higher, forward-facing</td></tr>
+                  <tr><td>Microphone</td><td>Built-in or external (no Bluetooth)</td></tr>
+                  <tr><td>Internet Speed</td><td>Minimum 10 Mbps upload &amp; download</td></tr>
+                  <tr><td>Browser</td><td>Google Chrome (latest version)</td></tr>
+                  <tr><td>Screen Resolution</td><td>1280 × 720 minimum</td></tr>
+                </tbody>
+              </table>
+              <p style="margin-top:12px;">A system check tool is available in your Candidate Portal. We strongly recommend running it at least 48 hours before your exam.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="home-edition" data-q="what are the room requirements for home edition">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q3</span>
+            <span class="acc-q-text">What are the room requirements for Home Edition?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Your testing environment must comply with these conditions:</p>
+              <ul>
+                <li>You must be <strong>alone in a private room</strong> for the entire duration of the exam.</li>
+                <li>The room must be <strong>quiet</strong> — background noise, TV, or music is not permitted.</li>
+                <li>Your desk must be <strong>clear of all materials</strong> — no paper, books, or writing instruments visible.</li>
+                <li>Adequate lighting is required. The proctor must be able to clearly see your face and workspace at all times.</li>
+                <li>The door to the room should remain closed. If someone enters the room during the exam, the session may be terminated.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="home-edition" data-q="can the proctor see and hear me during home edition">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q4</span>
+            <span class="acc-q-text">Can the proctor see and hear me during the Home Edition?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Yes. During the Home Edition, the proctor monitors you via <strong>live webcam and microphone feed</strong> throughout the entire exam. They will also conduct an initial environment check — scanning your room, ID, and workspace via webcam — before the exam begins.</p>
+              <p>The proctor has the authority to pause or terminate the session if a rule violation is detected. You can communicate with the proctor via a live chat window within the exam platform.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="home-edition" data-q="what if my internet drops during home edition">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q5</span>
+            <span class="acc-q-text">What if my internet connection drops during the Home Edition?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Brief disconnections of <strong>under 60 seconds</strong> are handled automatically — the exam platform will attempt to reconnect and resume. Your progress is saved continuously.</p>
+              <p>If the connection is lost for more than 60 seconds:</p>
+              <ul>
+                <li>The section in progress may be terminated by the proctor.</li>
+                <li>You will be prompted to contact support immediately for assistance.</li>
+                <li>If the disconnection is determined to be beyond your control (e.g., ISP outage), a free re-sit may be offered. Documentation such as a service provider outage report may be required.</li>
+              </ul>
+              <div><span class="acc-tag gold">Prevent Issues</span> Use a wired ethernet connection where possible, and close all unnecessary applications before starting.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="home-edition" data-q="is a speaking section required in home edition">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q6</span>
+            <span class="acc-q-text">Is the Speaking section included in the Home Edition?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Yes. The Speaking section is fully included in the Home Edition. Responses are recorded via your computer&apos;s microphone and submitted securely for AI and human rater evaluation.</p>
+              <p>You will speak your responses aloud into the microphone. The proctor monitors for the presence of any external coaching or prompting. Use of notes, scripts, or any unauthorized reference material during the Speaking section is strictly prohibited.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="cat-divider"></div>
+
+    <!-- ─────────────────────────────── -->
+    <!-- CATEGORY 5: PAYMENT & REFUND    -->
+    <!-- ─────────────────────────────── -->
+    <div class="faq-category" id="payment" data-cat="payment">
+      <div class="fc-header">
+        <div class="fc-icon payment">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div>
+          <div class="fc-eyebrow">Category 05</div>
+          <div class="fc-title">Payment &amp; Refund</div>
+        </div>
+        <div class="fc-count">5 questions</div>
+      </div>
+
+      <div class="accordion">
+
+        <div class="acc-item" data-cat="payment" data-q="what payment methods are accepted">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q1</span>
+            <span class="acc-q-text">What payment methods are accepted?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>PTW accepts the following payment methods:</p>
+              <ul>
+                <li>Major credit and debit cards (Visa, MasterCard, American Express, UnionPay)</li>
+                <li>PayPal</li>
+                <li>Apple Pay / Google Pay</li>
+                <li>Bank transfer (for group registrations of 10 or more — contact your regional office)</li>
+              </ul>
+              <p>All transactions are processed in <strong>USD</strong>. Currency conversion fees, if any, are charged by your bank and are not covered by PTW.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="payment" data-q="what is the exam fee for ptw 2027">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q2</span>
+            <span class="acc-q-text">What is the exam fee for PTW 2027?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Standard exam fees for PTW 2027 are:</p>
+              <table class="mini-table">
+                <thead><tr><th>Format</th><th>Standard Fee</th><th>Concession Fee*</th></tr></thead>
+                <tbody>
+                  <tr><td>Test Center Edition</td><td class="mono">USD 245</td><td class="mono">USD 180</td></tr>
+                  <tr><td>Home Edition</td><td class="mono">USD 215</td><td class="mono">USD 155</td></tr>
+                </tbody>
+              </table>
+              <p style="margin-top:10px;font-size:12px;color:var(--gray);">*Concession fees apply for candidates from qualifying low-income countries. Eligibility is determined at registration based on your country of residence.</p>
+              <div><span class="acc-tag gold">Group Discount</span> Groups of 10 or more from the same institution receive 15% off. Contact your regional PTW office.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="payment" data-q="can i get a refund if i cancel my registration">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q3</span>
+            <span class="acc-q-text">Can I get a refund if I cancel my registration?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Refund eligibility is based on how far in advance you cancel:</p>
+              <table class="mini-table">
+                <thead><tr><th>Cancellation Notice</th><th>Refund Amount</th></tr></thead>
+                <tbody>
+                  <tr><td>More than 14 days before exam</td><td class="mono">Full refund</td></tr>
+                  <tr><td>7 – 14 days before exam</td><td class="mono">50% refund</td></tr>
+                  <tr><td>Fewer than 7 days before exam</td><td class="mono">No refund</td></tr>
+                  <tr><td>No show</td><td class="mono">No refund</td></tr>
+                </tbody>
+              </table>
+              <p style="margin-top:10px;">Refunds are processed within <strong>7–10 business days</strong> to the original payment method. Processing times may vary by bank.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="payment" data-q="my payment failed but i was charged what do i do">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q4</span>
+            <span class="acc-q-text">My payment failed but I was charged. What should I do?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>This occasionally occurs due to a network interruption during payment processing. In most cases, these are <strong>authorization holds</strong> that are automatically released within 3–5 business days without any action required.</p>
+              <p>If the charge has not been reversed after 5 business days, please contact support at <strong>support@ptw2027.org</strong> with your transaction reference number, the date, and a screenshot from your bank statement. Do not attempt to pay again until the issue is resolved to avoid double-charging.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="payment" data-q="are there any fee waivers or scholarships available">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q5</span>
+            <span class="acc-q-text">Are there any fee waivers or scholarships available?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>PTW offers a limited number of <strong>fee waivers</strong> to candidates who can demonstrate financial hardship. Applications open twice yearly (January and July) and are awarded on a competitive basis. Applicants must provide proof of enrollment in an educational institution and a supporting statement.</p>
+              <p>Additionally, PTW partners with select NGOs, universities, and government programs to offer subsidized testing in qualifying regions. Contact your regional PTW representative for more information.</p>
+              <a href="#" class="link-btn">Apply for Fee Waiver &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="cat-divider"></div>
+
+    <!-- ─────────────────────────────── -->
+    <!-- CATEGORY 6: TECHNICAL           -->
+    <!-- ─────────────────────────────── -->
+    <div class="faq-category" id="technical" data-cat="technical">
+      <div class="fc-header">
+        <div class="fc-icon tech">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div>
+          <div class="fc-eyebrow">Category 06</div>
+          <div class="fc-title">Technical Support</div>
+        </div>
+        <div class="fc-count">5 questions</div>
+      </div>
+
+      <div class="accordion">
+
+        <div class="acc-item" data-cat="technical" data-q="i cannot log in to the candidate portal">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q1</span>
+            <span class="acc-q-text">I cannot log in to the Candidate Portal. What should I do?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Try the following steps in order:</p>
+              <ol>
+                <li>Clear your browser cache and cookies, then try again using <strong>Google Chrome</strong>.</li>
+                <li>Use the "Forgot Password" link on the login page. A reset link will be sent to your registered email within 5 minutes.</li>
+                <li>Check your spam or junk folder if you do not receive the email.</li>
+                <li>If your account has been locked (after 5 failed login attempts), wait 30 minutes before trying again, or contact support to unlock it immediately.</li>
+              </ol>
+              <div><span class="acc-tag blue">Note</span> Ensure cookies and JavaScript are enabled in your browser settings.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="technical" data-q="the exam software is not loading or crashing">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q2</span>
+            <span class="acc-q-text">The exam software is not loading or keeps crashing. What can I do?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>If you experience this issue <strong>before your exam</strong>:</p>
+              <ul>
+                <li>Ensure Chrome is fully updated. Go to chrome://settings/help to check.</li>
+                <li>Disable browser extensions — some ad blockers or security plugins can interfere with the exam platform.</li>
+                <li>Run the system check tool in your portal to identify conflicts.</li>
+                <li>Restart your computer and try again.</li>
+              </ul>
+              <p>If the issue occurs <strong>during the exam</strong>, contact proctor support immediately via the in-platform chat. Do not close the exam window if possible — this may cause your session to terminate.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="technical" data-q="my microphone or headset is not being detected">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q3</span>
+            <span class="acc-q-text">My microphone or headset is not being detected by the exam platform.</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Follow these troubleshooting steps:</p>
+              <ol>
+                <li>Check that Chrome has permission to access your microphone. Go to chrome://settings/content/microphone.</li>
+                <li>Ensure your microphone is set as the default input device in your OS audio settings.</li>
+                <li>Disconnect and reconnect the device. If using USB, try a different port.</li>
+                <li>Bluetooth audio devices are <strong>not supported</strong>. Use a wired microphone or your computer&apos;s built-in mic.</li>
+                <li>Restart Chrome after making any changes.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="technical" data-q="how do i download my score report or admission notice">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q4</span>
+            <span class="acc-q-text">How do I download my score report or admission notice?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>Documents are available in the <strong>Candidate Portal</strong> under the "Documents" tab. To download:</p>
+              <ol>
+                <li>Log in to your account and go to the "My Exams" section.</li>
+                <li>Select the relevant exam session.</li>
+                <li>Click "Download Score Report" or "Download Admission Notice."</li>
+                <li>Documents are generated as PDF files and require a PDF viewer.</li>
+              </ol>
+              <p>If a document does not appear, it may not yet be ready. Check the estimated release timeline in your portal dashboard. If the document is overdue, contact support.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" data-cat="technical" data-q="which browsers and operating systems are supported">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span class="acc-q-num">Q5</span>
+            <span class="acc-q-text">Which browsers and operating systems are officially supported?</span>
+            <span class="acc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <p>The PTW exam platform officially supports the following environments:</p>
+              <table class="mini-table">
+                <thead><tr><th>Browser</th><th>Support Level</th></tr></thead>
+                <tbody>
+                  <tr><td>Google Chrome (latest)</td><td><span class="acc-tag green" style="display:inline-block;margin:0;">Fully Supported</span></td></tr>
+                  <tr><td>Microsoft Edge (latest)</td><td><span class="acc-tag blue" style="display:inline-block;margin:0;">Supported</span></td></tr>
+                  <tr><td>Mozilla Firefox</td><td><span class="acc-tag gold" style="display:inline-block;margin:0;">Limited Support</span></td></tr>
+                  <tr><td>Safari</td><td><span class="acc-tag red" style="display:inline-block;margin:0;">Not Recommended</span></td></tr>
+                  <tr><td>Mobile Browsers</td><td><span class="acc-tag red" style="display:inline-block;margin:0;">Not Supported</span></td></tr>
+                </tbody>
+              </table>
+              <p style="margin-top:10px;">Supported OS: Windows 10/11 and macOS 12 (Monterey) or newer. Linux, ChromeOS, iPadOS, and iOS are not supported for the exam platform.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTACT BANNER -->
+    <div class="contact-banner">
+      <div class="cb-left">
+        <div class="cb-eyebrow">Still Have Questions?</div>
+        <div class="cb-title">Our Support Team Is Here</div>
+        <div class="cb-desc">Available Monday – Friday, 09:00 – 18:00 UTC. Average response time under 24 hours.</div>
+      </div>
+      <div class="cb-actions">
+        <a href="#" class="cb-btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email Support
+        </a>
+        <a href="ptw2027-guide.html" class="cb-btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Exam Guide
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /faq-content -->
+</div><!-- /faq-layout -->
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="lf">PTW 2027</div>
+      <p>Professional Test of Written and spoken English. Trusted by 3,000+ institutions in 160+ countries.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Test Takers</h5>
+      <ul>
+        <li>Register for an Exam</li>
+        <li>Exam Calendar</li>
+        <li>Exam Guide</li>
+        <li>Score Reports</li>
+        <li>Reschedule / Cancel</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Organisations</h5>
+      <ul>
+        <li>Score Verification</li>
+        <li>Institution Portal</li>
+        <li>Minimum Score Guide</li>
+        <li>Authorised Centers</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li>FAQ</li>
+        <li>Contact Support</li>
+        <li>Technical Help</li>
+        <li>Accommodation Requests</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2027 PTW Global Assessment. All rights reserved.</span>
+    <div class="fl">
+      <span>Privacy Policy</span>
+      <span>Terms of Use</span>
+      <span>Cookie Settings</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── ACCORDION ── */
+function toggleAcc(btn) {
+  const item = btn.closest('.acc-item');
+  const body = item.querySelector('.acc-body');
+  const isOpen = item.classList.contains('open');
+  if (isOpen) {
+    item.classList.remove('open');
+    body.style.maxHeight = '0';
+  } else {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+}
+
+/* ── SEARCH ── */
+const searchInput = document.getElementById('faq-search');
+searchInput.addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  const items = document.querySelectorAll('.acc-item');
+  const cats = document.querySelectorAll('.faq-category');
+  items.forEach(item => {
+    const text = item.dataset.q || '';
+    const body = item.querySelector('.acc-inner') ? item.querySelector('.acc-inner').textContent.toLowerCase() : '';
+    const match = !q || text.includes(q) || body.includes(q);
+    item.dataset.hidden = match ? 'false' : 'true';
+  });
+  cats.forEach(cat => {
+    const visible = [...cat.querySelectorAll('.acc-item')].some(i => i.dataset.hidden !== 'true');
+    cat.dataset.hidden = visible ? 'false' : 'true';
+  });
+});
+
+/* ── CATEGORY FILTER CHIPS (HERO) ── */
+document.querySelectorAll('.sh-chip[data-cat]').forEach(chip => {
+  chip.addEventListener('click', function() {
+    document.querySelectorAll('.sh-chip').forEach(c => c.classList.remove('active'));
+    this.classList.add('active');
+    const cat = this.dataset.cat;
+    document.querySelectorAll('.faq-category').forEach(sec => {
+      sec.dataset.hidden = (cat === 'all' || sec.dataset.cat === cat) ? 'false' : 'true';
+    });
+    document.getElementById('faq-search').value = '';
+    document.querySelectorAll('.acc-item').forEach(i => i.dataset.hidden = 'false');
+  });
+});
+
+/* ── SIDEBAR ACTIVE LINK ON SCROLL ── */
+const sections = document.querySelectorAll('.faq-category[id]');
+const sideLinks = document.querySelectorAll('.sidebar-nav-list .snl-item a[data-cat]');
+window.addEventListener('scroll', function() {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+  });
+  sideLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+
+  /* back to top */
+  const bt = document.getElementById('backTop');
+  if (window.scrollY > 400) bt.classList.add('visible');
+  else bt.classList.remove('visible');
+});
+
+/* ── SIDEBAR LINKS FILTER ── */
+sideLinks.forEach(link => {
+  link.addEventListener('click', function(e) {
+    const cat = this.dataset.cat;
+    if (cat) {
+      /* update hero chips */
+      document.querySelectorAll('.sh-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.cat === cat);
+      });
+      /* show matching sections */
+      document.querySelectorAll('.faq-category').forEach(sec => {
+        sec.dataset.hidden = sec.dataset.cat === cat ? 'false' : 'true';
+      });
+      document.querySelectorAll('.acc-item').forEach(i => i.dataset.hidden = 'false');
+      document.getElementById('faq-search').value = '';
+    }
+  });
+});
+
+/* ── OPEN FIRST ITEM IN EACH CATEGORY ── */
+document.querySelectorAll('.faq-category').forEach(cat => {
+  const first = cat.querySelector('.acc-item');
+  if (first) {
+    const body = first.querySelector('.acc-body');
+    first.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+});
+</script>
+
+
+<script id="ptw-static-i18n">
+(function(){
+  'use strict';
+  const LS_KEY = 'ptw_lang';
+  const langs = ['en','zh','ja','ko','fr','ru'];
+  const langNames = {en:'English (EN)', zh:'简体中文 (ZH)', ja:'日本語 (JA)', ko:'한국어 (KO)', fr:'Français (FR)', ru:'Русский (RU)'};
+  const cityBg = {
+    en:'url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2070&auto=format&fit=crop")',
+    zh:'url("https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?q=80&w=2070&auto=format&fit=crop")',
+    ja:'url("https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=2070&auto=format&fit=crop")',
+    ko:'url("https://images.unsplash.com/photo-1538485399081-7191377e8241?q=80&w=2068&auto=format&fit=crop")',
+    fr:'url("https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=2020&auto=format&fit=crop")',
+    ru:'url("https://images.unsplash.com/photo-1513326738677-b964603b136d?q=80&w=1949&auto=format&fit=crop")'
+  };
+  const exact = {
+    zh: {
+      'Back to Home':'返回首页','PTW 2027 Registration':'PTW 2027 报名','Complete all four steps to secure your exam seat. This page auto-saves your progress.':'完成四个步骤即可锁定考试席位。本页面会自动保存进度。','Account & Eligibility':'账户与资格','Select Session':'选择考试场次','Upload Documents':'上传材料','Confirm & Submit':'确认并提交','Step 1 — Account & Eligibility':'步骤 1 — 账户与资格','Create your PTW account and confirm your eligibility before proceeding.':'创建 PTW 账户并确认报考资格后继续。','Age Requirement':'年龄要求','Must be 16 years or older on the exam date. No upper age limit.':'考试当天须年满 16 周岁。无年龄上限。','Education':'学历要求','Minimum completion of secondary education (high school diploma or equivalent).':'至少完成中等教育（高中毕业或同等学历）。','Identity Documents':'身份证明文件','Valid passport (preferred), or government-issued national ID with photo.':'有效护照（推荐）或政府签发的带照片身份证件。','Home Edition: Tech':'居家版：设备要求','Requires a stable internet connection (≥10 Mbps), camera, and microphone.':'需要稳定网络连接（≥10 Mbps）、摄像头和麦克风。','See requirements →':'查看要求 →','I am 16 years of age or older on my intended exam date':'我在计划考试日期当天已年满 16 周岁','I hold a valid passport or government-issued photo ID':'我持有有效护照或政府签发的带照片身份证件','I have completed secondary education (high school) or higher':'我已完成高中或以上学历','I have read and agree to the PTW 2027 Candidate Agreement and Privacy Policy':'我已阅读并同意 PTW 2027 考生协议和隐私政策','Create Your Account':'创建账户','First Name':'名','Last Name':'姓','Full Name as in Passport / ID':'护照 / 证件上的完整姓名','Date of Birth':'出生日期','Nationality':'国籍','Email Address':'电子邮箱','Confirm Email':'确认邮箱','Username':'用户名','ID Document Type':'证件类型','Passport / ID Number':'护照 / 证件号码','Highest Education Level':'最高学历','Next: Select Session →':'下一步：选择考试场次 →','Step 2 — Select Exam Session':'步骤 2 — 选择考试场次','Choose your preferred test date and format. Seats are reserved on a first-come, first-served basis.':'请选择考试日期和考试形式。席位按先到先得原则保留。','All Sessions':'全部场次','Test Center':'考点考试','Home Edition':'居家考试','Rescheduling Policy':'改期政策','Reschedule requests must be submitted at least 7 days before the exam date. A rescheduling fee of USD 25 applies. Maximum 2 reschedules per registration. Refunds (80% of fee) accepted up to 14 days before exam.':'改期申请必须至少在考试前 7 天提交。改期费为 25 美元。每次报名最多可改期 2 次。考前 14 天前可申请退还 80% 考试费。','← Back':'← 返回','Next: Upload Documents →':'下一步：上传材料 →','Step 3 — Upload Documents':'步骤 3 — 上传材料','All documents must be uploaded in JPEG, PNG, or PDF format. Files must be clear, unobstructed, and within the size limits.':'所有材料必须以 JPEG、PNG 或 PDF 格式上传。文件必须清晰无遮挡，并符合大小限制。','Applicant Photo Requirements':'申请人照片要求','Applicant Photo':'申请人照片','Click to upload or drag & drop':'点击上传或拖放文件','Passport / ID Requirements':'护照 / 证件要求','Passport / ID Scan — Front':'护照 / 证件扫描件 — 正面','Upload Passport / ID Front':'上传护照 / 证件正面','ID Back Side':'证件背面','Upload ID Back Side':'上传证件背面','Next: Review & Confirm →':'下一步：核对并确认 →','Step 4 — Confirm & Submit':'步骤 4 — 确认并提交','Review your information carefully before submitting. Once submitted, changes may require manual review by PTW staff.':'提交前请仔细核对信息。提交后如需修改，可能需要 PTW 工作人员人工审核。','Application Summary':'申请摘要','Applicant':'申请人','Format':'考试形式','Session':'考试场次','Location':'地点','Registration Fee':'报名费','Processing Fee':'处理手续费','Unlimited sends':'无限次成绩寄送','Included':'已包含','Payment note':'支付说明','Chinese checkout supports WeChat Pay and AliPay. International cards are billed in USD.':'中文结账支持微信支付和支付宝。国际银行卡以美元结算。','English/international checkout supports PayPal, credit/debit cards, Apple Pay, and Google Pay.':'英文/国际结账支持 PayPal、信用卡/借记卡、Apple Pay 和 Google Pay。','Total':'合计','Need Help?':'需要帮助？','FAQ · Candidate Guide':'常见问题 · 考生指南','Submit Registration':'提交报名','Registration Submitted!':'报名已提交！','Your application has been received. You\'ll receive a confirmation email within 30 minutes. Document review takes 1–3 business days.':'我们已收到你的申请。你将在 30 分钟内收到确认邮件。材料审核需要 1–3 个工作日。','PTW Registration Number':'PTW 报名编号','Exam Date':'考试日期','Status':'状态','Pending Review':'待审核','Next Steps':'后续步骤','Return to PTW Home':'返回 PTW 首页','Check your email for the confirmation receipt (within 30 min)':'查看邮箱中的确认回执（30 分钟内）','Our team will review your documents within 1–3 business days':'我们的团队将在 1–3 个工作日内审核你的材料','If approved: you\'ll receive a Seat Confirmed notification':'审核通过后，你将收到席位确认通知','If documents need resubmission: you\'ll receive specific instructions':'如需重新提交材料，你将收到具体说明','4 days after your exam, your score report will appear in your portal':'考试后 4 天，你的成绩报告会显示在门户中',
+      'Test Takers':'考生','Organisations':'机构','Organizations':'机构','Calendar':'考试日历','Exam Guide':'考试指南','FAQ':'常见问题','Register for PTW':'报名 PTW','For Organizations':'机构入口','Recognized in 160+ Countries · Since 2019':'获得 160+ 国家认可 · 始于 2019','The World\'s Most':'全球最','Authoritative':'权威','Global':'全球','Communication Test':'沟通能力考试','Accepting Institutions':'认可机构','Countries & Regions':'国家与地区','Test Takers Worldwide':'全球考生','Day Score Delivery':'天出分','Score Validity':'成绩有效期','Global Recognition':'全球认可','Flexible Testing':'灵活考试','Assessment Framework':'评测框架','Institutional Trust':'机构信任','How It Works':'考试流程','Upcoming Test Dates':'近期考试日期','View Full Calendar →':'查看完整日历 →','Frequently Asked Questions':'常见问题','Registration':'报名','Exam Day':'考试日','Scores & Results':'成绩与结果','Payment & Refund':'付款与退款','Technical':'技术问题','Support':'支持','Contact Support →':'联系支持 →','Category':'类别','questions':'个问题','How do I register for a PTW 2027 exam session?':'如何报名 PTW 2027 考试场次？','Registration is completed entirely online through the PTW Candidate Portal. Follow these steps:':'报名完全通过 PTW 考生门户在线完成。请按以下步骤操作：','Create or log in to your PTW Candidate Account at the registration portal.':'在报名门户创建或登录 PTW 考生账户。','Select your preferred test format — Test Center Edition or Home Edition.':'选择你偏好的考试形式——考点版或居家版。','Choose an available session from the':'从可用场次中选择考试时间：','Exam Calendar →':'考试日历 →','Complete identity verification by uploading a valid government-issued photo ID.':'上传有效的政府签发带照片身份证件，完成身份核验。','Pay the exam fee. Your seat is only confirmed upon successful payment.':'支付考试费。付款成功后席位才会确认。','You will receive an email confirmation and a Candidate Admission Notice within 24 hours.':'你将在 24 小时内收到确认邮件和考生准考通知。'
+    },
+    ja: {
+      'Back to Home':'ホームに戻る','PTW 2027 Registration':'PTW 2027 受験登録','Complete all four steps to secure your exam seat. This page auto-saves your progress.':'4つの手順を完了して席を確保してください。このページは進行状況を自動保存します。','Account & Eligibility':'アカウント・資格','Select Session':'試験回選択','Upload Documents':'書類アップロード','Confirm & Submit':'確認・送信','Step 1 — Account & Eligibility':'ステップ1 — アカウント・資格','Create your PTW account and confirm your eligibility before proceeding.':'続行する前に PTW アカウントを作成し、受験資格を確認してください。','Age Requirement':'年齢要件','Must be 16 years or older on the exam date. No upper age limit.':'試験日当日に16歳以上である必要があります。年齢の上限はありません。','Education':'学歴','Minimum completion of secondary education (high school diploma or equivalent).':'中等教育修了以上（高校卒業または同等資格）が必要です。','Identity Documents':'本人確認書類','Valid passport (preferred), or government-issued national ID with photo.':'有効なパスポート（推奨）または政府発行の写真付き身分証明書。','Home Edition: Tech':'自宅受験版：技術要件','Requires a stable internet connection (≥10 Mbps), camera, and microphone.':'安定したインターネット接続（10 Mbps以上）、カメラ、マイクが必要です。','See requirements →':'要件を見る →','I am 16 years of age or older on my intended exam date':'予定している試験日に16歳以上です','I hold a valid passport or government-issued photo ID':'有効なパスポートまたは政府発行の写真付き身分証を所持しています','I have completed secondary education (high school) or higher':'中等教育（高校）以上を修了しています','I have read and agree to the PTW 2027 Candidate Agreement and Privacy Policy':'PTW 2027 受験者規約およびプライバシーポリシーを読み、同意します','Create Your Account':'アカウント作成','First Name':'名','Last Name':'姓','Full Name as in Passport / ID':'パスポート / ID 記載の氏名','Date of Birth':'生年月日','Nationality':'国籍','Email Address':'メールアドレス','Confirm Email':'メール確認','Username':'ユーザー名','ID Document Type':'身分証の種類','Passport / ID Number':'パスポート / ID 番号','Highest Education Level':'最終学歴','Next: Select Session →':'次へ：試験回を選択 →','Step 2 — Select Exam Session':'ステップ2 — 試験回を選択','Choose your preferred test date and format. Seats are reserved on a first-come, first-served basis.':'希望する試験日と形式を選択してください。席は先着順で確保されます。','All Sessions':'すべての回','Test Center':'テストセンター','Home Edition':'自宅受験版','Rescheduling Policy':'日程変更ポリシー','← Back':'← 戻る','Next: Upload Documents →':'次へ：書類アップロード →','Step 3 — Upload Documents':'ステップ3 — 書類アップロード','All documents must be uploaded in JPEG, PNG, or PDF format. Files must be clear, unobstructed, and within the size limits.':'すべての書類は JPEG、PNG、PDF 形式でアップロードしてください。ファイルは鮮明で、遮りがなく、サイズ制限内である必要があります。','Applicant Photo Requirements':'申請者写真の要件','Applicant Photo':'申請者写真','Click to upload or drag & drop':'クリックしてアップロード、またはドラッグ＆ドロップ','Passport / ID Requirements':'パスポート / ID の要件','Passport / ID Scan — Front':'パスポート / ID スキャン — 表面','Upload Passport / ID Front':'パスポート / ID 表面をアップロード','ID Back Side':'ID 裏面','Upload ID Back Side':'ID 裏面をアップロード','Next: Review & Confirm →':'次へ：確認 →','Step 4 — Confirm & Submit':'ステップ4 — 確認・送信','Application Summary':'申請概要','Applicant':'申請者','Format':'形式','Session':'試験回','Location':'場所','Registration Fee':'登録料','Processing Fee':'手数料','Unlimited sends':'無制限送信','Included':'含まれる','Payment note':'支払いメモ','English/international checkout supports PayPal, credit/debit cards, Apple Pay, and Google Pay.':'英語/国際決済では PayPal、クレジット/デビットカード、Apple Pay、Google Pay に対応しています。','Chinese checkout supports WeChat Pay and AliPay. International cards are billed in USD.':'中国語決済では WeChat Pay と AliPay に対応しています。国際カードは米ドルで請求されます。','Total':'合計','Need Help?':'お困りですか？','FAQ · Candidate Guide':'FAQ・受験ガイド','Submit Registration':'登録を送信','Registration Submitted!':'登録が送信されました！','Your application has been received. You\'ll receive a confirmation email within 30 minutes. Document review takes 1–3 business days.':'申請を受け付けました。30分以内に確認メールが届きます。書類審査には1〜3営業日かかります。','PTW Registration Number':'PTW 登録番号','Exam Date':'試験日','Status':'ステータス','Pending Review':'審査待ち','Next Steps':'次の手順','Return to PTW Home':'PTW ホームに戻る','Test Takers':'受験者','Organisations':'団体','Organizations':'団体','Calendar':'試験日程','Exam Guide':'受験ガイド','FAQ':'よくある質問','Register for PTW':'PTW に登録','For Organizations':'団体向け','Frequently Asked Questions':'よくある質問','Registration':'登録','Exam Day':'試験当日','Scores & Results':'スコアと結果','Payment & Refund':'支払いと返金','Technical':'技術','How do I register for a PTW 2027 exam session?':'PTW 2027 の試験回にはどのように登録しますか？','Registration is completed entirely online through the PTW Candidate Portal. Follow these steps:':'登録は PTW 受験者ポータルからすべてオンラインで完了します。手順は次のとおりです。','Create or log in to your PTW Candidate Account at the registration portal.':'登録ポータルで PTW 受験者アカウントを作成またはログインします。','Select your preferred test format — Test Center Edition or Home Edition.':'希望する試験形式（テストセンター版または自宅受験版）を選択します。','Choose an available session from the':'利用可能な試験回を次から選択します：','Exam Calendar →':'試験日程 →','Complete identity verification by uploading a valid government-issued photo ID.':'有効な政府発行の写真付き身分証をアップロードして本人確認を完了します。','Pay the exam fee. Your seat is only confirmed upon successful payment.':'受験料を支払います。支払い完了後に席が確定します。','You will receive an email confirmation and a Candidate Admission Notice within 24 hours.':'24時間以内に確認メールと受験許可通知を受け取ります。'
+    },
+    ko: {
+      'Back to Home':'홈으로 돌아가기','PTW 2027 Registration':'PTW 2027 등록','Complete all four steps to secure your exam seat. This page auto-saves your progress.':'네 단계를 모두 완료하여 시험 좌석을 확보하세요. 이 페이지는 진행 상황을 자동 저장합니다.','Account & Eligibility':'계정 및 자격','Select Session':'시험 회차 선택','Upload Documents':'서류 업로드','Confirm & Submit':'확인 및 제출','Step 1 — Account & Eligibility':'1단계 — 계정 및 자격','Create your PTW account and confirm your eligibility before proceeding.':'계속하기 전에 PTW 계정을 만들고 응시 자격을 확인하세요.','Age Requirement':'연령 요건','Must be 16 years or older on the exam date. No upper age limit.':'시험일 기준 만 16세 이상이어야 합니다. 상한 연령은 없습니다.','Education':'학력','Minimum completion of secondary education (high school diploma or equivalent).':'최소 중등교육 이수(고등학교 졸업 또는 동등 학력)가 필요합니다.','Identity Documents':'신분증 서류','Valid passport (preferred), or government-issued national ID with photo.':'유효한 여권(권장) 또는 정부 발급 사진 신분증.','Home Edition: Tech':'홈 에디션: 기술 요건','Requires a stable internet connection (≥10 Mbps), camera, and microphone.':'안정적인 인터넷 연결(10 Mbps 이상), 카메라, 마이크가 필요합니다.','See requirements →':'요건 보기 →','Create Your Account':'계정 만들기','First Name':'이름','Last Name':'성','Full Name as in Passport / ID':'여권 / 신분증상의 전체 이름','Date of Birth':'생년월일','Nationality':'국적','Email Address':'이메일 주소','Confirm Email':'이메일 확인','Username':'사용자 이름','ID Document Type':'신분증 유형','Passport / ID Number':'여권 / 신분증 번호','Highest Education Level':'최종 학력','Next: Select Session →':'다음: 시험 회차 선택 →','Step 2 — Select Exam Session':'2단계 — 시험 회차 선택','All Sessions':'전체 회차','Test Center':'시험 센터','Home Edition':'홈 에디션','← Back':'← 뒤로','Next: Upload Documents →':'다음: 서류 업로드 →','Step 3 — Upload Documents':'3단계 — 서류 업로드','Applicant Photo':'지원자 사진','Click to upload or drag & drop':'클릭하여 업로드 또는 드래그 앤 드롭','Step 4 — Confirm & Submit':'4단계 — 확인 및 제출','Application Summary':'신청 요약','Applicant':'지원자','Format':'형식','Session':'회차','Location':'위치','Registration Fee':'등록비','Processing Fee':'처리 수수료','Unlimited sends':'무제한 발송','Included':'포함','Payment note':'결제 안내','Total':'합계','Need Help?':'도움이 필요하신가요?','Submit Registration':'등록 제출','Registration Submitted!':'등록이 제출되었습니다!','PTW Registration Number':'PTW 등록 번호','Exam Date':'시험일','Status':'상태','Pending Review':'검토 대기','Next Steps':'다음 단계','Return to PTW Home':'PTW 홈으로 돌아가기','Test Takers':'응시자','Organisations':'기관','Organizations':'기관','Calendar':'시험 일정','Exam Guide':'응시 가이드','FAQ':'자주 묻는 질문','Register for PTW':'PTW 등록','For Organizations':'기관용','Frequently Asked Questions':'자주 묻는 질문','Registration':'등록','Exam Day':'시험 당일','Scores & Results':'점수 및 결과','Payment & Refund':'결제 및 환불','Technical':'기술 지원'
+    },
+    fr: {
+      'Back to Home':'Retour à l’accueil','PTW 2027 Registration':'Inscription PTW 2027','Complete all four steps to secure your exam seat. This page auto-saves your progress.':'Terminez les quatre étapes pour réserver votre place. Cette page enregistre automatiquement votre progression.','Account & Eligibility':'Compte et admissibilité','Select Session':'Choisir une session','Upload Documents':'Téléverser les documents','Confirm & Submit':'Confirmer et envoyer','Step 1 — Account & Eligibility':'Étape 1 — Compte et admissibilité','Create your PTW account and confirm your eligibility before proceeding.':'Créez votre compte PTW et confirmez votre admissibilité avant de continuer.','Age Requirement':'Condition d’âge','Must be 16 years or older on the exam date. No upper age limit.':'Vous devez avoir au moins 16 ans le jour de l’examen. Il n’y a pas de limite d’âge supérieure.','Education':'Niveau d’études','Minimum completion of secondary education (high school diploma or equivalent).':'Un niveau secondaire terminé au minimum est requis (diplôme de lycée ou équivalent).','Identity Documents':'Pièces d’identité','Valid passport (preferred), or government-issued national ID with photo.':'Passeport valide (recommandé) ou pièce d’identité officielle avec photo.','Home Edition: Tech':'Édition à domicile : technique','Requires a stable internet connection (≥10 Mbps), camera, and microphone.':'Nécessite une connexion Internet stable (≥10 Mbps), une caméra et un microphone.','See requirements →':'Voir les exigences →','Create Your Account':'Créer votre compte','First Name':'Prénom','Last Name':'Nom','Full Name as in Passport / ID':'Nom complet sur le passeport / l’ID','Date of Birth':'Date de naissance','Nationality':'Nationalité','Email Address':'Adresse e-mail','Confirm Email':'Confirmer l’e-mail','Username':'Nom d’utilisateur','ID Document Type':'Type de pièce d’identité','Passport / ID Number':'Numéro de passeport / ID','Highest Education Level':'Niveau d’études le plus élevé','Next: Select Session →':'Suivant : choisir une session →','Step 2 — Select Exam Session':'Étape 2 — Choisir une session','All Sessions':'Toutes les sessions','Test Center':'Centre d’examen','Home Edition':'Édition à domicile','← Back':'← Retour','Next: Upload Documents →':'Suivant : téléverser les documents →','Step 3 — Upload Documents':'Étape 3 — Téléverser les documents','Applicant Photo':'Photo du candidat','Click to upload or drag & drop':'Cliquez pour téléverser ou glissez-déposez','Step 4 — Confirm & Submit':'Étape 4 — Confirmer et envoyer','Application Summary':'Résumé de la demande','Applicant':'Candidat','Format':'Format','Session':'Session','Location':'Lieu','Registration Fee':'Frais d’inscription','Processing Fee':'Frais de traitement','Unlimited sends':'Envois illimités','Included':'Inclus','Payment note':'Note de paiement','Total':'Total','Need Help?':'Besoin d’aide ?','Submit Registration':'Envoyer l’inscription','Registration Submitted!':'Inscription envoyée !','PTW Registration Number':'Numéro d’inscription PTW','Exam Date':'Date d’examen','Status':'Statut','Pending Review':'En attente d’examen','Next Steps':'Étapes suivantes','Return to PTW Home':'Retour à l’accueil PTW','Test Takers':'Candidats','Organisations':'Organisations','Organizations':'Organisations','Calendar':'Calendrier','Exam Guide':'Guide d’examen','FAQ':'FAQ','Register for PTW':'S’inscrire à PTW','For Organizations':'Pour les organisations','Frequently Asked Questions':'Questions fréquentes','Registration':'Inscription','Exam Day':'Jour de l’examen','Scores & Results':'Scores et résultats','Payment & Refund':'Paiement et remboursement','Technical':'Technique'
+    },
+    ru: {
+      'Back to Home':'Назад на главную','PTW 2027 Registration':'Регистрация PTW 2027','Complete all four steps to secure your exam seat. This page auto-saves your progress.':'Выполните все четыре шага, чтобы закрепить место на экзамене. Страница автоматически сохраняет прогресс.','Account & Eligibility':'Аккаунт и право участия','Select Session':'Выбор сессии','Upload Documents':'Загрузка документов','Confirm & Submit':'Подтверждение и отправка','Step 1 — Account & Eligibility':'Шаг 1 — Аккаунт и право участия','Create your PTW account and confirm your eligibility before proceeding.':'Создайте аккаунт PTW и подтвердите право участия перед продолжением.','Age Requirement':'Возрастное требование','Must be 16 years or older on the exam date. No upper age limit.':'На дату экзамена вам должно быть не менее 16 лет. Верхнего возрастного ограничения нет.','Education':'Образование','Minimum completion of secondary education (high school diploma or equivalent).':'Требуется как минимум завершенное среднее образование (аттестат или эквивалент).','Identity Documents':'Документы, удостоверяющие личность','Valid passport (preferred), or government-issued national ID with photo.':'Действующий паспорт (предпочтительно) или государственное удостоверение личности с фото.','Home Edition: Tech':'Домашняя версия: техника','Requires a stable internet connection (≥10 Mbps), camera, and microphone.':'Требуется стабильное интернет-соединение (≥10 Mbps), камера и микрофон.','See requirements →':'Смотреть требования →','Create Your Account':'Создать аккаунт','First Name':'Имя','Last Name':'Фамилия','Full Name as in Passport / ID':'Полное имя как в паспорте / ID','Date of Birth':'Дата рождения','Nationality':'Гражданство','Email Address':'Электронная почта','Confirm Email':'Подтвердите e-mail','Username':'Имя пользователя','ID Document Type':'Тип документа','Passport / ID Number':'Номер паспорта / ID','Highest Education Level':'Самый высокий уровень образования','Next: Select Session →':'Далее: выбрать сессию →','Step 2 — Select Exam Session':'Шаг 2 — Выбор сессии','All Sessions':'Все сессии','Test Center':'Тестовый центр','Home Edition':'Домашняя версия','← Back':'← Назад','Next: Upload Documents →':'Далее: загрузить документы →','Step 3 — Upload Documents':'Шаг 3 — Загрузка документов','Applicant Photo':'Фото заявителя','Click to upload or drag & drop':'Нажмите для загрузки или перетащите файл','Step 4 — Confirm & Submit':'Шаг 4 — Подтверждение и отправка','Application Summary':'Сводка заявки','Applicant':'Заявитель','Format':'Формат','Session':'Сессия','Location':'Место','Registration Fee':'Регистрационный сбор','Processing Fee':'Комиссия обработки','Unlimited sends':'Неограниченные отправки','Included':'Включено','Payment note':'Примечание к оплате','Total':'Итого','Need Help?':'Нужна помощь?','Submit Registration':'Отправить регистрацию','Registration Submitted!':'Регистрация отправлена!','PTW Registration Number':'Регистрационный номер PTW','Exam Date':'Дата экзамена','Status':'Статус','Pending Review':'Ожидает проверки','Next Steps':'Следующие шаги','Return to PTW Home':'Вернуться на главную PTW','Test Takers':'Кандидаты','Organisations':'Организации','Organizations':'Организации','Calendar':'Календарь','Exam Guide':'Руководство','FAQ':'FAQ','Register for PTW':'Зарегистрироваться на PTW','For Organizations':'Для организаций','Frequently Asked Questions':'Частые вопросы','Registration':'Регистрация','Exam Day':'День экзамена','Scores & Results':'Баллы и результаты','Payment & Refund':'Оплата и возврат','Technical':'Технические вопросы'
+    }
+  };
+  const terms = {
+    zh: [['Registration','报名'],['Application','申请'],['Summary','摘要'],['Applicant','申请人'],['Format','考试形式'],['Session','场次'],['Location','地点'],['Status','状态'],['Payment','支付'],['Refund','退款'],['Documents','材料'],['Document','材料'],['Upload','上传'],['Submit','提交'],['Confirm','确认'],['Review','审核'],['Pending','待处理'],['Approved','已批准'],['Test Center','考点考试'],['Home Edition','居家考试'],['Exam Calendar','考试日历'],['Candidate Guide','考生指南'],['Candidate','考生'],['Account','账户'],['Eligibility','资格'],['Education','学历'],['Nationality','国籍'],['Passport','护照'],['ID','证件'],['Photo','照片'],['Email','邮箱'],['Username','用户名'],['Date','日期'],['Fee','费用'],['Total','合计'],['Included','已包含'],['Open','开放'],['Seats','席位'],['remaining','剩余'],['Worldwide','全球'],['Support','支持'],['Help','帮助'],['Questions','问题'],['Question','问题'],['Category','类别'],['Technical','技术'],['Scores','成绩'],['Results','结果'],['Reading','阅读'],['Listening','听力'],['Writing','写作'],['Speaking','口语'],['Calendar','日历'],['Guide','指南'],['Requirements','要求'],['Privacy Policy','隐私政策'],['Candidate Agreement','考生协议']],
+    ja: [['Registration','登録'],['Application','申請'],['Summary','概要'],['Applicant','申請者'],['Format','形式'],['Session','試験回'],['Location','場所'],['Status','ステータス'],['Payment','支払い'],['Refund','返金'],['Documents','書類'],['Document','書類'],['Upload','アップロード'],['Submit','送信'],['Confirm','確認'],['Review','審査'],['Pending','保留中'],['Approved','承認済み'],['Test Center','テストセンター'],['Home Edition','自宅受験版'],['Exam Calendar','試験日程'],['Candidate Guide','受験ガイド'],['Candidate','受験者'],['Account','アカウント'],['Eligibility','資格'],['Education','学歴'],['Nationality','国籍'],['Passport','パスポート'],['ID','ID'],['Photo','写真'],['Email','メール'],['Username','ユーザー名'],['Date','日付'],['Fee','料金'],['Total','合計'],['Included','含まれる'],['Open','受付中'],['Seats','席'],['remaining','残り'],['Worldwide','世界中'],['Support','サポート'],['Help','ヘルプ'],['Questions','質問'],['Question','質問'],['Category','カテゴリ'],['Technical','技術'],['Scores','スコア'],['Results','結果'],['Reading','リーディング'],['Listening','リスニング'],['Writing','ライティング'],['Speaking','スピーキング'],['Calendar','日程'],['Guide','ガイド'],['Requirements','要件']],
+    ko: [['Registration','등록'],['Application','신청'],['Summary','요약'],['Applicant','지원자'],['Format','형식'],['Session','회차'],['Location','장소'],['Status','상태'],['Payment','결제'],['Refund','환불'],['Documents','서류'],['Document','서류'],['Upload','업로드'],['Submit','제출'],['Confirm','확인'],['Review','검토'],['Pending','대기'],['Approved','승인됨'],['Test Center','시험 센터'],['Home Edition','홈 에디션'],['Exam Calendar','시험 일정'],['Candidate Guide','응시 가이드'],['Candidate','응시자'],['Account','계정'],['Eligibility','자격'],['Education','학력'],['Nationality','국적'],['Passport','여권'],['ID','신분증'],['Photo','사진'],['Email','이메일'],['Username','사용자 이름'],['Date','날짜'],['Fee','수수료'],['Total','합계'],['Included','포함'],['Open','열림'],['Seats','좌석'],['remaining','남음'],['Worldwide','전 세계'],['Support','지원'],['Help','도움말'],['Questions','질문'],['Question','질문'],['Category','카테고리'],['Technical','기술'],['Scores','점수'],['Results','결과'],['Reading','읽기'],['Listening','듣기'],['Writing','쓰기'],['Speaking','말하기'],['Calendar','일정'],['Guide','가이드'],['Requirements','요건']],
+    fr: [['Registration','Inscription'],['Application','Demande'],['Summary','Résumé'],['Applicant','Candidat'],['Format','Format'],['Session','Session'],['Location','Lieu'],['Status','Statut'],['Payment','Paiement'],['Refund','Remboursement'],['Documents','Documents'],['Document','Document'],['Upload','Téléverser'],['Submit','Envoyer'],['Confirm','Confirmer'],['Review','Examen'],['Pending','En attente'],['Approved','Approuvé'],['Test Center','Centre d’examen'],['Home Edition','Édition à domicile'],['Exam Calendar','Calendrier d’examen'],['Candidate Guide','Guide candidat'],['Candidate','Candidat'],['Account','Compte'],['Eligibility','Admissibilité'],['Education','Études'],['Nationality','Nationalité'],['Passport','Passeport'],['ID','ID'],['Photo','Photo'],['Email','E-mail'],['Username','Nom d’utilisateur'],['Date','Date'],['Fee','Frais'],['Total','Total'],['Included','Inclus'],['Open','Ouvert'],['Seats','Places'],['remaining','restantes'],['Worldwide','Monde entier'],['Support','Assistance'],['Help','Aide'],['Questions','Questions'],['Question','Question'],['Category','Catégorie'],['Technical','Technique'],['Scores','Scores'],['Results','Résultats'],['Reading','Lecture'],['Listening','Écoute'],['Writing','Écriture'],['Speaking','Expression orale'],['Calendar','Calendrier'],['Guide','Guide'],['Requirements','Exigences']],
+    ru: [['Registration','Регистрация'],['Application','Заявка'],['Summary','Сводка'],['Applicant','Заявитель'],['Format','Формат'],['Session','Сессия'],['Location','Место'],['Status','Статус'],['Payment','Оплата'],['Refund','Возврат'],['Documents','Документы'],['Document','Документ'],['Upload','Загрузить'],['Submit','Отправить'],['Confirm','Подтвердить'],['Review','Проверка'],['Pending','Ожидает'],['Approved','Одобрено'],['Test Center','Тестовый центр'],['Home Edition','Домашняя версия'],['Exam Calendar','Календарь экзаменов'],['Candidate Guide','Руководство кандидата'],['Candidate','Кандидат'],['Account','Аккаунт'],['Eligibility','Право участия'],['Education','Образование'],['Nationality','Гражданство'],['Passport','Паспорт'],['ID','ID'],['Photo','Фото'],['Email','E-mail'],['Username','Имя пользователя'],['Date','Дата'],['Fee','Сбор'],['Total','Итого'],['Included','Включено'],['Open','Открыто'],['Seats','Места'],['remaining','осталось'],['Worldwide','По всему миру'],['Support','Поддержка'],['Help','Помощь'],['Questions','Вопросы'],['Question','Вопрос'],['Category','Категория'],['Technical','Технические'],['Scores','Баллы'],['Results','Результаты'],['Reading','Чтение'],['Listening','Аудирование'],['Writing','Письмо'],['Speaking','Говорение'],['Calendar','Календарь'],['Guide','Руководство'],['Requirements','Требования']]
+  };
+  function preserveBrand(s){ return s.replace(/ＰＴＷ/g,'PTW').replace(/PTW\s*2027/g,'PTW 2027'); }
+  function looksLikeTranslatable(s){ return /[A-Za-z]/.test(s) && !/^[A-Z0-9_\-./:@\s]+$/.test(s.trim()); }
+  function normalize(s){ return s.replace(/\s+/g,' ').trim(); }
+  function translateText(input, lang){
+    if(!input || lang === 'en') return input;
+    const leading = input.match(/^\s*/)[0], trailing = input.match(/\s*$/)[0];
+    const raw = input.trim();
+    if(!raw) return input;
+    const m = exact[lang] || {};
+    if(m[raw]) return leading + m[raw] + trailing;
+    const n = normalize(raw);
+    if(m[n]) return leading + m[n] + trailing;
+    let out = raw;
+    (terms[lang] || []).sort((a,b)=>b[0].length-a[0].length).forEach(([a,b])=>{
+      out = out.replace(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'), b);
+    });
+    out = out.replace(/Step\s+(\d+)\s+of\s+(\d+)/g, lang==='zh'?'第 $1 / $2 步':lang==='ja'?'ステップ $1 / $2':lang==='ko'?'$1 / $2 단계':lang==='fr'?'Étape $1 sur $2':'Шаг $1 из $2');
+    out = out.replace(/(\d+)\s+questions/g, lang==='zh'?'$1 个问题':lang==='ja'?'$1 件の質問':lang==='ko'?'$1개 질문':lang==='fr'?'$1 questions':'$1 вопросов');
+    out = out.replace(/Registration closes:/g, lang==='zh'?'报名截止：':lang==='ja'?'登録締切：':lang==='ko'?'등록 마감:':lang==='fr'?'Clôture des inscriptions :':'Регистрация закрывается:');
+    out = out.replace(/Seats:/g, lang==='zh'?'席位：':lang==='ja'?'席：':lang==='ko'?'좌석:':lang==='fr'?'Places :':'Места:');
+    out = out.replace(/Session:/g, lang==='zh'?'场次：':lang==='ja'?'試験回：':lang==='ko'?'회차:':lang==='fr'?'Session :':'Сессия:');
+    out = preserveBrand(out);
+    if(out === raw && looksLikeTranslatable(raw)) return input;
+    return leading + out + trailing;
+  }
+  function skipNode(node){
+    let el = node.parentElement;
+    while(el){
+      const tag = el.tagName;
+      if(['SCRIPT','STYLE','NOSCRIPT','SVG','CODE','PRE','TEXTAREA'].includes(tag)) return true;
+      if(el.classList && el.classList.contains('notranslate')) return true;
+      if(tag === 'SELECT' && el.classList.contains('lang-select')) return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
+  function collectTextNodes(root=document.body){
+    const nodes=[];
+    const walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode(node){
+      if(skipNode(node)) return NodeFilter.FILTER_REJECT;
+      if(!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    return nodes;
+  }
+  function applyLanguage(lang){
+    if(!langs.includes(lang)) lang='en';
+    localStorage.setItem(LS_KEY, lang);
+    document.documentElement.lang = lang==='zh' ? 'zh-CN' : lang;
+    document.querySelectorAll('.lang-select').forEach(sel => { if(sel.value !== lang) sel.value = lang; });
+    const hero=document.getElementById('heroSection');
+    if(hero && cityBg[lang]) hero.style.backgroundImage = `linear-gradient(135deg,rgba(0,0,0,.46) 0%,rgba(0,0,0,.66) 100%), ${cityBg[lang]}`;
+    collectTextNodes().forEach(node => {
+      if(!node.__ptwOriginalText) node.__ptwOriginalText = node.nodeValue;
+      node.nodeValue = lang==='en' ? node.__ptwOriginalText : translateText(node.__ptwOriginalText, lang);
+    });
+    document.querySelectorAll('[placeholder]').forEach(el => {
+      if(!el.__ptwOriginalPlaceholder) el.__ptwOriginalPlaceholder = el.getAttribute('placeholder') || '';
+      el.setAttribute('placeholder', lang==='en' ? el.__ptwOriginalPlaceholder : translateText(el.__ptwOriginalPlaceholder, lang));
+    });
+    if(typeof window.loadAnnouncements === 'function') { try { window.loadAnnouncements(); } catch(e){} }
+  }
+  function init(){
+    document.querySelectorAll('.lang-select').forEach(sel => {
+      [...sel.options].forEach(opt => { if(langNames[opt.value]) opt.textContent = langNames[opt.value]; });
+      sel.addEventListener('change', function(){ setTimeout(()=>applyLanguage(this.value), 0); });
+    });
+    const originalChange = window.changeLanguage;
+    window.changeLanguage = function(lang){
+      if(typeof originalChange === 'function') { try { originalChange(lang); } catch(e) { console.warn(e); } }
+      applyLanguage(lang);
+    };
+    ['renderSessions','buildReview','updateSummary'].forEach(fn => {
+      const old = window[fn];
+      if(typeof old === 'function') window[fn] = function(){ const ret = old.apply(this, arguments); applyLanguage(localStorage.getItem(LS_KEY) || document.querySelector('.lang-select')?.value || 'en'); return ret; };
+    });
+    applyLanguage(localStorage.getItem(LS_KEY) || document.querySelector('.lang-select')?.value || 'en');
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+</body>
+</html>
