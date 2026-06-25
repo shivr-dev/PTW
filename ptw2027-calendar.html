@@ -424,7 +424,7 @@ a { color: inherit; }
 </footer>
 
 <script>
-const sessions = [
+const fallbackSessions = [
   // JANUARY
   {id:1,format:'center',month:'January 2027',day:'11',weekday:'Mon',date:'Jan 11, 2027',city:'Beijing',country:'China',venue:'HBBSS International Exam Center, Chaoyang',time:'09:00 — 12:30',regDeadline:'Jan 3, 2027',regDeadlineTs:new Date('2027-01-03'),status:'closed',seats:0,totalSeats:200,price:'¥1,580',region:'Asia Pacific'},
   {id:2,format:'home',month:'January 2027',day:'15',weekday:'Fri',date:'Jan 15, 2027',city:'Home Edition',country:'Global',venue:'Online — Secure Proctored',time:'Flexible (24-hr window)',regDeadline:'Jan 9, 2027',regDeadlineTs:new Date('2027-01-09'),status:'closed',seats:0,totalSeats:9999,price:'$185',region:'Global'},
@@ -447,10 +447,96 @@ const sessions = [
   {id:16,format:'center',month:'April 2027',day:'28',weekday:'Wed',date:'Apr 28, 2027',city:'Mumbai',country:'India',venue:'IIT Bombay Examination Hall',time:'09:00 — 12:30',regDeadline:'Apr 20, 2027',regDeadlineTs:new Date('2027-04-20'),status:'limited',seats:18,totalSeats:200,price:'₹12,500',region:'South Asia'},
 ];
 
+let sessions = fallbackSessions.slice();
+
+const SUPABASE_URL = 'https://yexttnnhemdihitqxhha.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlleHR0bm5oZW1kaWhpdHF4aGhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MzY1MzMsImV4cCI6MjA5NzQxMjUzM30.LTm5wUoVVe6hK4k7bejNuGtYRlAB_p6kO72AIq1tsZI';
+
 let currentFormat = 'all';
 let currentStatus = 'all';
 let currentSearch = '';
 let currentView = 'grid';
+
+
+async function sbGet(ep) {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${ep}`, {
+      headers: {'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`}
+    });
+    const text = await r.text();
+    if (!r.ok) { console.warn('Calendar Supabase GET failed', r.status, text); return null; }
+    return text ? JSON.parse(text) : [];
+  } catch (err) {
+    console.warn('Calendar Supabase unavailable; using fallback sessions.', err);
+    return null;
+  }
+}
+
+function pad2(n){ return String(n).padStart(2,'0'); }
+function formatDateParts(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  if (isNaN(d.getTime())) return {month:'Unknown', day:'--', weekday:'', date: dateStr || ''};
+  return {
+    month: d.toLocaleDateString('en-US', {month:'long', year:'numeric'}),
+    day: pad2(d.getDate()),
+    weekday: d.toLocaleDateString('en-US', {weekday:'short'}),
+    date: d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'})
+  };
+}
+function isExamFinished(row) {
+  const end = row.exam_date ? new Date(`${row.exam_date}T${row.exam_end_time || '23:59:59'}`) : null;
+  return end && !isNaN(end.getTime()) && end.getTime() < Date.now();
+}
+function deriveCalendarStatus(row) {
+  const base = String(row.status || 'open').toLowerCase();
+  const deadline = row.registration_closes ? new Date(row.registration_closes) : null;
+  const total = Number(row.total_seats || 0);
+  const booked = Number(row.booked_seats || 0);
+  if (base !== 'open') return 'closed';
+  if (deadline && !isNaN(deadline.getTime()) && deadline.getTime() < Date.now()) return 'closed';
+  if (total && booked >= total) return 'closed';
+  const remaining = total ? total - booked : 9999;
+  return remaining <= Math.max(20, total * 0.2) ? 'limited' : 'open';
+}
+function transformSupabaseSession(row) {
+  const parts = formatDateParts(row.exam_date);
+  const type = String(row.session_type || 'center').toLowerCase().includes('home') ? 'home' : 'center';
+  const total = Number(row.total_seats || (type === 'home' ? 9999 : 0));
+  const booked = Number(row.booked_seats || 0);
+  const remaining = Math.max(total - booked, 0);
+  const city = type === 'home' ? 'Home Edition' : (row.center_city || 'Test Center');
+  const venue = type === 'home' ? 'Online — Secure Proctored' : (row.center_name || 'PTW Authorized Test Center');
+  const time = row.exam_start_time && row.exam_end_time ? `${row.exam_start_time} — ${row.exam_end_time}` : 'Time TBA';
+  const deadline = row.registration_closes ? new Date(row.registration_closes) : null;
+  const regDeadline = deadline && !isNaN(deadline.getTime()) ? deadline.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : 'TBA';
+  return {
+    id: String(row.id),
+    format: type,
+    month: parts.month,
+    day: parts.day,
+    weekday: parts.weekday,
+    date: parts.date,
+    city,
+    country: type === 'home' ? 'Global' : (row.country || ''),
+    venue,
+    time,
+    regDeadline,
+    regDeadlineTs: deadline,
+    status: deriveCalendarStatus(row),
+    seats: type === 'home' ? 9999 : remaining,
+    totalSeats: type === 'home' ? 9999 : total,
+    price: row.price ? String(row.price) : (type === 'home' ? '$185' : '$220'),
+    region: row.region || (type === 'home' ? 'Global' : 'PTW Network')
+  };
+}
+async function loadCalendarSessions() {
+  const data = await sbGet('ptw_exam_sessions?select=*&order=exam_date.asc');
+  if (data && data.length) {
+    const live = data.filter(row => !isExamFinished(row)).map(transformSupabaseSession);
+    if (live.length) sessions = live;
+  }
+  renderSessions();
+}
 
 function getStatusLabel(s){ return {open:'Open',limited:'Limited Seats',closed:'Closed'}[s]||s; }
 function getSeatsPct(card){ return card.format==='home' ? 1 : card.seats/card.totalSeats; }
@@ -571,7 +657,7 @@ function renderSessions(){
   document.getElementById('countNum').textContent = shown;
 
   document.querySelectorAll('.session-card,.sl-card').forEach(el=>{
-    el.addEventListener('click', ()=> openModal(parseInt(el.dataset.id)));
+    el.addEventListener('click', ()=> openModal(el.dataset.id));
   });
 }
 
@@ -596,7 +682,7 @@ function setView(v){
 }
 
 function openModal(id){
-  const c = sessions.find(s=>s.id===id);
+  const c = sessions.find(s=>String(s.id)===String(id));
   if(!c) return;
   document.getElementById('modalHdTop').className = 'modal-hd-top '+(c.format==='home'?'home':'');
   document.getElementById('modalTitle').textContent = c.city+(c.country!=='Global'?', '+c.country:'');
@@ -649,7 +735,7 @@ function openModal(id){
 function closeModal(){ document.getElementById('detailModal').classList.remove('active'); }
 document.getElementById('detailModal').addEventListener('click', e=>{ if(e.target===e.currentTarget) closeModal(); });
 
-renderSessions();
+loadCalendarSessions();
 </script>
 
 <script id="ptw-static-i18n">

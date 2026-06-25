@@ -571,6 +571,25 @@ let currentStep = 1;
 let selectedSession = null;
 const appState = {};
 
+function humanizeError(err) {
+  const raw = String((err && err.message) || err || '');
+  let detail = raw;
+  try {
+    const m = raw.match(/(\{[\s\S]*\})/);
+    if (m) detail = JSON.parse(m[1]).message || JSON.parse(m[1]).details || raw;
+  } catch (_) {}
+  const txt = (raw + ' ' + detail).toLowerCase();
+  if (txt.includes('duplicate key') && txt.includes('ptw_applicants_email_key')) return 'This email is already registered. Please use another email address, or contact support if this registration belongs to you.';
+  if (txt.includes('duplicate key') && txt.includes('username')) return 'This username is already taken. Please choose a different username.';
+  if (txt.includes('row-level security') || txt.includes('unauthorized') || raw.includes('403')) return 'The server rejected this save because database or Storage permissions are not open for this action. Please check Supabase RLS policies and Storage upload policies.';
+  if (txt.includes('bucket') && (txt.includes('not found') || raw.includes('404'))) return 'The document storage bucket could not be found. Please create the Supabase Storage bucket named ptw-documents.';
+  if (txt.includes('could not find') && txt.includes('schema cache')) return 'A database column used by this page does not exist yet. Please run the latest setup SQL and refresh the page.';
+  if (txt.includes('no open seats') || txt.includes('session not found')) return 'This exam session is no longer available or has no seats left. Please choose another session.';
+  if (txt.includes('failed to fetch') || txt.includes('network')) return 'Network connection failed. Please check your internet connection and try again.';
+  if (txt.includes('invalid input syntax') && txt.includes('uuid')) return 'The selected exam session ID does not match the database format. Please refresh the page and choose a session from the live list.';
+  return 'Registration could not be submitted. Please check your information and try again. Technical detail: ' + raw;
+}
+
 async function sbGet(ep) {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/${ep}`, {
     headers: {'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`}
@@ -727,23 +746,8 @@ async function uploadRegistrationDocuments(regNum) {
   };
 }
 
-async function incrementBookedSeatsForSelectedSession() {
-  if (!selectedSession || !selectedSession.id) return;
-
-  // Preferred: atomic DB-side increment. Create this SQL function from supabase_setup.sql.
-  try {
-    await sbRpc('increment_ptw_session_booked_seats', { p_session_id: selectedSession.id });
-    selectedSession.booked_seats = Number(selectedSession.booked_seats || 0) + 1;
-    return;
-  } catch (rpcErr) {
-    console.warn('Atomic seat increment RPC failed; trying direct PATCH fallback.', rpcErr);
-  }
-
-  // Fallback: works only when anon role has UPDATE permission. Less safe under simultaneous registrations.
-  const nextBookedSeats = Number(selectedSession.booked_seats || 0) + 1;
-  await sbPatch(`ptw_exam_sessions?id=eq.${encodeURIComponent(selectedSession.id)}`, { booked_seats: nextBookedSeats }, { returnRepresentation:false });
-  selectedSession.booked_seats = nextBookedSeats;
-}
+// Seat counts are intentionally NOT updated from this public registration page.
+// booked_seats should be increased by the exam/admin system only after payment is confirmed.
 
 // Stepper
 function setStep(n) {
@@ -827,9 +831,21 @@ const fallbackSessions = [
 let allSessions = [];
 let sessionFilter = 'all';
 
+function isRegistrationOpenSession(s) {
+  const now = new Date();
+  const deadline = s.registration_closes ? new Date(s.registration_closes) : null;
+  const notClosed = String(s.status || 'open').toLowerCase() === 'open';
+  const beforeDeadline = !deadline || isNaN(deadline.getTime()) || deadline.getTime() >= now.getTime();
+  const total = Number(s.total_seats || 0);
+  const booked = Number(s.booked_seats || 0);
+  const hasSeat = !total || booked < total || String(s.session_type || '').toLowerCase() === 'home';
+  return notClosed && beforeDeadline && hasSeat;
+}
+
 async function loadSessions() {
   const data = await sbGet('ptw_exam_sessions?status=eq.open&order=exam_date.asc&select=*');
-  allSessions = (data && data.length) ? data : fallbackSessions;
+  const source = (data && data.length) ? data : fallbackSessions;
+  allSessions = source.filter(isRegistrationOpenSession);
   renderSessions();
 }
 
@@ -1000,8 +1016,8 @@ async function submitRegistration() {
     document.getElementById('loadingText').textContent = 'Saving registration record…';
     await postWithBasicFallback('ptw_registrations', registrationFullPayload, registrationBasicPayload);
 
-    document.getElementById('loadingText').textContent = 'Updating remaining seats…';
-    await incrementBookedSeatsForSelectedSession();
+    // Do not update ptw_exam_sessions.booked_seats here.
+    // Seats are counted only after payment confirmation in the exam/admin system.
 
     // Best-effort document table sync. The file itself is already in Storage; this writes metadata if your table has matching fields.
     document.getElementById('loadingText').textContent = 'Saving document metadata…';
@@ -1028,7 +1044,7 @@ async function submitRegistration() {
       applicant_schema_fallback: applicantSync.usedFallback,
       documents_uploaded: documentUrls.documents.length,
       document_rows_synced: docRowsSynced,
-      session_booked_seats_updated: true
+      session_booked_seats_updated: false
     });
 
     document.getElementById('loadingText').textContent = 'Finalising…';
@@ -1042,7 +1058,7 @@ async function submitRegistration() {
   } catch (err) {
     lo.classList.remove('show');
     console.error(err);
-    alert((err && err.message) ? err.message : 'Registration failed. No success page was shown because data was not saved to Supabase.');
+    alert(humanizeError(err));
   }
 }
 </script>
