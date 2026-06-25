@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTW 2027 | Official Client Download</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d32f2f;--red-d:#b71c1c;--dark:#0d1117;--gray:#6b7280;
+  --gray-mid:#374151;--bg:#f8fafc;--border:#e5e7eb;--gold:#f59e0b;
+  --green:#16a34a;--font-h:'Montserrat',sans-serif;--font-b:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#fff;color:var(--dark);font-family:var(--font-b);overflow-x:hidden;}
+
+/* ── ANNOUNCE TICKER ── */
+.announce-bar{background:var(--dark);color:#fff;padding:0;overflow:hidden;position:fixed;top:0;width:100%;z-index:201;height:32px;display:flex;align-items:center;}
+.announce-label{background:var(--red);font-family:var(--font-h);font-size:10px;font-weight:800;letter-spacing:2px;padding:0 14px;height:32px;display:flex;align-items:center;white-space:nowrap;flex-shrink:0;text-transform:uppercase;}
+.ticker-wrap{overflow:hidden;flex:1;height:32px;position:relative;}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 38s linear infinite;align-items:center;height:32px;}
+.ticker-track:hover{animation-play-state:paused;}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;font-size:12px;padding:0 48px;color:rgba(255,255,255,.85);}
+.ticker-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.ticker-dot.policy{background:#60a5fa;}
+.ticker-dot.deadline{background:#f59e0b;}
+.ticker-dot.venue{background:#a78bfa;}
+.ticker-dot.update{background:#34d399;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--red);display:flex;justify-content:space-between;align-items:center;padding:13px 48px;position:fixed;width:100%;top:32px;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.18);}
+.nav-left{display:flex;align-items:center;gap:40px;}
+.logo{font-family:var(--font-h);font-size:24px;font-weight:900;color:#fff;letter-spacing:-1px;cursor:pointer;text-decoration:none;}
+.logo em{font-style:normal;color:rgba(255,255,255,.5);font-size:11px;font-weight:400;letter-spacing:3px;margin-left:7px;vertical-align:middle;}
+.nav-links{display:flex;gap:22px;list-style:none;}
+.nav-links li a{font-family:var(--font-h);font-size:11px;font-weight:700;color:#fff;opacity:.85;cursor:pointer;transition:.2s;text-transform:uppercase;letter-spacing:.6px;text-decoration:none;}
+.nav-links li a:hover,.nav-links li a.active{opacity:1;}
+.nav-links li a.active{border-bottom:2px solid rgba(255,255,255,.7);padding-bottom:2px;}
+.lang-select{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 12px;border-radius:4px;font-family:var(--font-h);font-weight:700;font-size:11px;cursor:pointer;outline:none;}
+.lang-select option{color:#000;}
+
+/* ── HERO ── */
+.hero{background:var(--dark);padding:140px 24px 80px;position:relative;overflow:hidden;margin-top:64px;text-align:center;}
+.hero::before{content:'PTW';position:absolute;font-family:var(--font-h);font-size:340px;font-weight:900;font-style:italic;color:rgba(255,255,255,.03);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;letter-spacing:-10px;}
+.hero-glow{position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(211,47,47,.18) 0%,transparent 70%);pointer-events:none;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-h);font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:22px;border:1px solid rgba(245,158,11,.35);padding:6px 18px;border-radius:2px;background:rgba(245,158,11,.07);}
+.hero-eyebrow-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:pulse-gold 2s ease-in-out infinite;}
+@keyframes pulse-gold{0%,100%{opacity:.5;transform:scale(1);}50%{opacity:1;transform:scale(1.4);}}
+.hero h1{font-family:var(--font-h);font-size:3.8rem;font-weight:900;font-style:italic;color:#fff;line-height:1.05;letter-spacing:-2px;margin-bottom:20px;position:relative;}
+.hero h1 span{color:var(--red);}
+.hero-sub{color:rgba(255,255,255,.6);font-size:16px;max-width:540px;margin:0 auto 48px;line-height:1.75;position:relative;}
+.version-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px 20px;font-family:var(--font-h);font-size:12px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:52px;position:relative;}
+.version-badge .ver-label{color:#fff;}
+.version-sep{width:1px;height:14px;background:rgba(255,255,255,.18);}
+.verified-badge{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-size:11px;}
+
+/* ── PLATFORM CARDS ── */
+.platforms-section{background:var(--bg);padding:80px 24px;border-top:1px solid var(--border);}
+.platforms-inner{max-width:1100px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:56px;}
+.eyebrow{font-family:var(--font-h);font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
+.section-title{font-family:var(--font-h);font-size:2.2rem;font-weight:900;line-height:1.15;letter-spacing:-.8px;margin-bottom:12px;}
+.section-desc{font-size:15px;color:var(--gray);line-height:1.75;max-width:540px;margin:0 auto;}
+
+.platforms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:24px;}
+.platforms-single{display:grid;grid-template-columns:1fr;gap:24px;}
+
+.platform-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;transition:.25s;position:relative;}
+.platform-card:hover{box-shadow:0 16px 48px rgba(0,0,0,.1);transform:translateY(-3px);}
+.platform-card.featured{border-color:var(--red);box-shadow:0 4px 24px rgba(211,47,47,.12);}
+
+.pc-header{padding:28px 28px 20px;display:flex;align-items:flex-start;gap:18px;border-bottom:1px solid var(--border);}
+.pc-icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pc-icon.win{background:#0078d4;}
+.pc-icon.mac{background:#1d1d1f;}
+.pc-icon.android{background:#3ddc84;}
+.pc-icon-inner svg{width:28px;height:28px;}
+.pc-meta{flex:1;}
+.pc-os{font-family:var(--font-h);font-size:18px;font-weight:900;margin-bottom:4px;}
+.pc-desc{font-size:13px;color:var(--gray);line-height:1.55;}
+.pc-featured-tag{position:absolute;top:16px;right:16px;background:var(--red);color:#fff;font-family:var(--font-h);font-size:9px;font-weight:800;letter-spacing:1.5px;padding:4px 10px;border-radius:3px;text-transform:uppercase;}
+
+.pc-body{padding:22px 28px;}
+
+/* Sub-variants (Apple Silicon / Intel) */
+.variant-list{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+.variant-item{border:1.5px solid var(--border);border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:.2s;text-decoration:none;color:var(--dark);}
+.variant-item:hover{border-color:var(--red);background:#fef9f9;}
+.vi-icon{width:36px;height:36px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.vi-info{flex:1;}
+.vi-name{font-family:var(--font-h);font-size:13px;font-weight:800;margin-bottom:2px;}
+.vi-detail{font-size:12px;color:var(--gray);}
+.vi-size{font-family:var(--font-h);font-size:12px;font-weight:700;color:var(--gray);flex-shrink:0;}
+.vi-arrow{color:var(--gray);flex-shrink:0;transition:.2s;}
+.variant-item:hover .vi-arrow{color:var(--red);transform:translateX(3px);}
+
+/* Single download button */
+.dl-btn{display:flex;align-items:center;gap:12px;width:100%;padding:16px 20px;background:var(--dark);color:#fff;border:none;border-radius:10px;cursor:pointer;transition:.2s;margin-bottom:12px;text-decoration:none;}
+.dl-btn:hover{background:#1a2232;transform:translateX(2px);}
+.dl-btn.red{background:var(--red);}
+.dl-btn.red:hover{background:var(--red-d);}
+.dl-btn-icon{width:36px;height:36px;background:rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.dl-btn-info{flex:1;}
+.dl-btn-title{font-family:var(--font-h);font-size:13px;font-weight:800;line-height:1;}
+.dl-btn-sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px;}
+.dl-btn-size{font-family:var(--font-h);font-size:12px;font-weight:700;color:rgba(255,255,255,.5);}
+
+
+
+/* Tags under button */
+.pc-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.pc-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--gray);background:var(--bg);border:1px solid var(--border);padding:4px 10px;border-radius:20px;}
+.pc-tag svg{flex-shrink:0;}
+.pc-tag.green{color:var(--green);background:#f0fdf4;border-color:#bbf7d0;}
+.pc-tag.gold{color:#92400e;background:#fffbeb;border-color:#fde68a;}
+
+/* ── REQUIREMENTS TABLE ── */
+.req-section{padding:80px 24px;max-width:1100px;margin:0 auto;}
+.req-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;}
+.req-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.05);}
+.req-table thead th{padding:14px 20px;font-family:var(--font-h);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;text-align:left;background:var(--dark);color:rgba(255,255,255,.75);}
+.req-table thead th:first-child{color:#fff;}
+.req-table thead th.hl{background:var(--red);color:#fff;}
+.req-table tbody td{padding:15px 20px;font-size:13px;border-top:1px solid var(--border);color:var(--gray-mid);}
+.req-table tbody tr:hover td{background:#fef9f9;}
+.req-table tbody td.row-label{font-family:var(--font-h);font-size:13px;font-weight:800;color:var(--dark);}
+.req-table td.hl{background:#fff5f5;}
+.check-y{color:var(--green);font-weight:700;}
+.check-n{color:#9ca3af;}
+.check-p{color:var(--gold);font-weight:600;}
+
+/* ── INSTALL STEPS ── */
+.install-section{background:var(--dark);padding:80px 24px;position:relative;overflow:hidden;}
+.install-section::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(211,47,47,.12) 0%,transparent 70%);pointer-events:none;}
+.install-inner{max-width:900px;margin:0 auto;}
+.install-header{text-align:center;margin-bottom:60px;}
+.install-header .section-title{color:#fff;}
+.install-header .section-desc{color:rgba(255,255,255,.5);}
+
+.install-tabs{display:flex;gap:0;border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden;margin-bottom:40px;width:fit-content;margin-left:auto;margin-right:auto;}
+.itab{padding:10px 22px;font-family:var(--font-h);font-size:11px;font-weight:700;color:rgba(255,255,255,.5);cursor:pointer;transition:.2s;border:none;background:transparent;text-transform:uppercase;letter-spacing:.6px;}
+.itab.active{background:var(--red);color:#fff;}
+.itab:hover:not(.active){color:#fff;background:rgba(255,255,255,.08);}
+
+.install-steps{display:none;}
+.install-steps.active{display:flex;flex-direction:column;gap:0;position:relative;}
+.install-steps::before{content:'';position:absolute;left:23px;top:46px;bottom:46px;width:2px;background:linear-gradient(to bottom,var(--red),rgba(211,47,47,.15));}
+
+.istep{display:flex;gap:22px;align-items:flex-start;padding:0 0 36px;}
+.istep:last-child{padding-bottom:0;}
+.istep-n{width:46px;height:46px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:15px;font-weight:900;color:#fff;flex-shrink:0;position:relative;z-index:1;border:3px solid var(--dark);}
+.istep-body{flex:1;padding-top:10px;}
+.istep-title{font-family:var(--font-h);font-size:15px;font-weight:800;color:#fff;margin-bottom:6px;}
+.istep-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;}
+.istep-note{display:inline-block;margin-top:10px;padding:8px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;font-size:12px;color:rgba(255,255,255,.6);line-height:1.5;}
+.istep-note strong{color:var(--gold);}
+.istep-code{margin-top:10px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:10px 14px;font-family:'Courier New',monospace;font-size:12px;color:#86efac;}
+
+/* ── SECURITY NOTICE ── */
+.security-section{padding:60px 24px;max-width:1100px;margin:0 auto;}
+.security-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.sec-card{border:1px solid var(--border);border-radius:12px;padding:26px 24px;}
+.sec-card:first-child{border-color:#bbf7d0;background:#f0fdf4;}
+.sec-card:nth-child(2){border-color:#fde68a;background:#fffbeb;}
+.sec-card:last-child{border-color:#fecaca;background:#fff5f5;}
+.sec-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+.sec-icon.green{background:#dcfce7;}
+.sec-icon.gold{background:#fef9c3;}
+.sec-icon.red{background:#fee2e2;}
+.sec-card h3{font-family:var(--font-h);font-size:14px;font-weight:800;margin-bottom:8px;}
+.sec-card p{font-size:13px;line-height:1.65;color:var(--gray-mid);}
+
+/* ── NOTICE BANNER ── */
+.notice-banner{background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;padding:20px 24px;display:flex;align-items:flex-start;gap:16px;margin:0 24px 48px;max-width:1052px;margin-left:auto;margin-right:auto;}
+.nb-icon{width:36px;height:36px;background:#fef3c7;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nb-body h4{font-family:var(--font-h);font-size:13px;font-weight:800;color:#92400e;margin-bottom:4px;}
+.nb-body p{font-size:13px;color:#78350f;line-height:1.6;}
+.nb-body a{color:var(--red);font-weight:600;}
+
+/* ── HASH VERIFY ── */
+.hash-section{background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:60px 24px;}
+.hash-inner{max-width:1100px;margin:0 auto;}
+.hash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+.hash-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.hash-table th{padding:12px 18px;font-family:var(--font-h);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:var(--dark);color:rgba(255,255,255,.6);text-align:left;}
+.hash-table td{padding:13px 18px;font-size:12px;border-top:1px solid var(--border);color:var(--gray-mid);}
+.hash-table td:first-child{font-family:var(--font-h);font-weight:700;color:var(--dark);}
+.hash-table td.mono{font-family:'Courier New',monospace;font-size:11px;color:var(--gray);letter-spacing:.3px;word-break:break-all;}
+.copy-btn{background:none;border:1px solid var(--border);padding:4px 10px;border-radius:5px;font-family:var(--font-h);font-size:10px;font-weight:700;cursor:pointer;transition:.2s;color:var(--gray);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.copy-btn:hover{border-color:var(--red);color:var(--red);}
+.copy-btn.copied{border-color:var(--green);color:var(--green);}
+
+/* ── CTA STRIP ── */
+.cta-strip{background:linear-gradient(135deg,var(--red) 0%,#b71c1c 100%);padding:70px 24px;text-align:center;position:relative;overflow:hidden;}
+.cta-strip::before{content:'PTW';position:absolute;font-family:var(--font-h);font-size:280px;font-weight:900;font-style:italic;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+.cta-strip h2{font-family:var(--font-h);font-size:2.6rem;font-weight:900;font-style:italic;color:#fff;letter-spacing:-1px;margin-bottom:14px;position:relative;}
+.cta-strip p{color:rgba(255,255,255,.7);font-size:15px;margin-bottom:36px;position:relative;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;}
+.cbtn{padding:15px 34px;font-family:var(--font-h);font-size:13px;font-weight:800;cursor:pointer;border:2px solid transparent;transition:.2s;text-transform:uppercase;letter-spacing:.4px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+.cbtn:hover{transform:translateY(-2px);}
+.cbtn-white{background:#fff;color:var(--red);border-color:#fff;}
+.cbtn-white:hover{background:transparent;color:#fff;}
+.cbtn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);}
+.cbtn-outline:hover{background:rgba(255,255,255,.1);}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:rgba(255,255,255,.42);padding:52px 48px 32px;}
+.footer-top{display:flex;justify-content:space-between;gap:40px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
+.lf{font-family:var(--font-h);font-size:22px;font-weight:900;color:#fff;margin-bottom:10px;}
+.footer-brand p{font-size:13px;max-width:260px;line-height:1.7;}
+.footer-col h5{font-family:var(--font-h);font-size:10px;font-weight:700;color:#fff;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.footer-col ul li a{font-size:13px;color:rgba(255,255,255,.42);text-decoration:none;transition:.2s;}
+.footer-col ul li a:hover{color:rgba(255,255,255,.75);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.fl{display:flex;gap:18px;}
+.fl a{color:rgba(255,255,255,.42);text-decoration:none;transition:.2s;}
+.fl a:hover{color:rgba(255,255,255,.7);}
+
+/* ── TOOLTIP ── */
+.tooltip-wrap{position:relative;display:inline-flex;}
+.tooltip-wrap:hover .tooltip{opacity:1;pointer-events:auto;transform:translateY(0);}
+.tooltip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);background:var(--dark);color:#fff;font-size:11px;padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;z-index:10;font-family:var(--font-h);}
+.tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--dark);}
+
+/* Global link reset: keep PTW design, never browser blue underline */
+a, a:visited { text-decoration:none !important; }
+a:not(.dl-btn):not(.variant-item):not(.cbtn):not(.logo):not(.ql-item):not(.nav-back), a:visited:not(.dl-btn):not(.variant-item):not(.cbtn):not(.logo):not(.ql-item):not(.nav-back){ color:inherit; }
+.nb-body a, .notice-banner a { color:var(--red) !important; font-weight:700; }
+.download-status{max-width:1100px;margin:18px auto 0;padding:12px 18px;border-radius:10px;border:1px solid var(--border);background:#fff;font-size:13px;color:var(--gray-mid);display:none;}
+.download-status.warn{display:block;background:#fffbeb;border-color:#fde68a;color:#78350f;}
+.download-status.error{display:block;background:#fef2f2;border-color:#fca5a5;color:#991b1b;}
+.download-status.ok{display:none;}
+
+.download-wait-overlay{position:fixed;inset:0;background:rgba(13,17,23,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:2000;padding:24px;}
+.download-wait-overlay.show{display:flex;}
+.download-wait-box{width:min(420px,100%);background:#fff;border-radius:14px;padding:30px 28px;text-align:center;box-shadow:0 28px 70px rgba(0,0,0,.28);}
+.download-spinner{width:42px;height:42px;border:4px solid var(--border);border-top-color:var(--red);border-radius:50%;margin:0 auto 18px;animation:spin .75s linear infinite;}
+.download-wait-title{font-family:var(--font-h);font-size:17px;font-weight:900;margin-bottom:8px;}
+.download-wait-text{font-size:13px;color:var(--gray);line-height:1.6;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.variant-item.disabled,.dl-btn.disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.2);}
+.variant-item.disabled:hover,.dl-btn.disabled:hover{transform:none;border-color:var(--border);background:inherit;}
+
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE TICKER -->
+<div class="announce-bar">
+  <div class="announce-label">NOTICE</div>
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot update"></span>PTW Proctor Client v4.2.1 is now available — all candidates must update before June 30, 2027</span>
+      <span class="ticker-item"><span class="ticker-dot policy"></span>macOS 15 Sequoia is now fully supported as of v4.2.0</span>
+      <span class="ticker-item"><span class="ticker-dot deadline"></span>Home Edition candidates: install and complete the system check no later than 48 hours before your exam</span>
+      <span class="ticker-item"><span class="ticker-dot venue"></span>Windows 11 24H2 compatibility confirmed — no action required</span>
+      <span class="ticker-item"><span class="ticker-dot update"></span>PTW Proctor Client v4.2.1 is now available — all candidates must update before June 30, 2027</span>
+      <span class="ticker-item"><span class="ticker-dot policy"></span>macOS 15 Sequoia is now fully supported as of v4.2.0</span>
+      <span class="ticker-item"><span class="ticker-dot deadline"></span>Home Edition candidates: install and complete the system check no later than 48 hours before your exam</span>
+      <span class="ticker-item"><span class="ticker-dot venue"></span>Windows 11 24H2 compatibility confirmed — no action required</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-left">
+    <a class="logo" href="index.html">PTW <em>2027</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-nav="home">Home</a></li>
+      <li><a href="ptw2027-calendar.html" data-nav="calendar">Calendar</a></li>
+      <li><a href="ptw2027-register.html" data-nav="register">Register</a></li>
+      <li><a href="ptw2027-guide.html" data-nav="guide">Exam Guide</a></li>
+      <li><a href="ptw2027-download.html" class="active" data-nav="download">Download</a></li>
+      <li><a href="ptw2027-faq.html" data-nav="faq">FAQ</a></li>
+      <li><a href="ptw2027-news.html" data-nav="news">News</a></li>
+    </ul>
+  </div>
+  <select class="lang-select" id="langSelect" aria-label="Language">
+    <option value="en">English (EN)</option>
+    <option value="zh">简体中文 (ZH)</option>
+    <option value="ja">日本語 (JA)</option>
+    <option value="ko">한국어 (KO)</option>
+    <option value="fr">Français (FR)</option>
+    <option value="ru">Русский (RU)</option>
+  </select>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">
+    <span class="hero-eyebrow-dot"></span>
+    Official Client — Latest Release
+  </div>
+  <h1>PTW ProctorClient<br><span>2027</span></h1>
+  <p class="hero-sub">The secure, AI-proctored exam environment required for all PTW Home Edition sessions. Download, install, and run a system check before your exam date.</p>
+  <div class="version-badge">
+    <span>Current Version:</span>
+    <span class="ver-label" id="heroVersion">v4.2.1</span>
+    <span class="version-sep"></span>
+    <span>Released:</span>
+    <span class="ver-label" id="heroReleaseDate">14 Jun 2027</span>
+    <span class="version-sep"></span>
+    <span class="verified-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      SHA-256 Verified
+    </span>
+  </div>
+</section>
+
+<!-- NOTICE BANNER -->
+<div class="notice-banner" style="margin-top:48px;">
+  <div class="nb-icon">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  </div>
+  <div class="nb-body">
+    <h4>For Home Edition candidates only</h4>
+    <p>The PTW ProctorClient is <strong>required exclusively for Home Edition (remote-proctored) sessions</strong>. If you are taking the exam at a PTW-certified Test Center, you do <strong>not</strong> need to install this software. Check your registration confirmation to verify your session type. <a href="ptw2027-guide.html">Learn more about Home Edition requirements &rarr;</a></p>
+  </div>
+</div>
+
+<!-- PLATFORM DOWNLOAD CARDS -->
+<section class="platforms-section">
+  <div class="platforms-inner">
+    <div class="section-header">
+      <div class="eyebrow">Download</div>
+      <h2 class="section-title">Choose Your Platform</h2>
+      <p class="section-desc">All packages are digitally signed and SHA-256 verified. Only download from this official page.</p>
+    </div>
+    <div class="download-status" id="downloadStatus"></div>
+<div class="download-wait-overlay" id="downloadWaitOverlay" role="status" aria-live="polite">
+  <div class="download-wait-box">
+    <div class="download-spinner"></div>
+    <div class="download-wait-title" id="downloadWaitTitle">Preparing your download…</div>
+    <div class="download-wait-text" id="downloadWaitText">Please wait while we verify the official file. Do not close this page.</div>
+  </div>
+</div>
+
+
+    <!-- Row 1: Windows + macOS -->
+    <div class="platforms-grid">
+
+      <!-- WINDOWS -->
+      <div class="platform-card featured">
+        <div class="pc-featured-tag">Most Common</div>
+        <div class="pc-header">
+          <div class="pc-icon win">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.551H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-13.051-1.949"/>
+            </svg>
+          </div>
+          <div class="pc-meta">
+            <div class="pc-os">Windows</div>
+            <div class="pc-desc">Windows 10 (22H2) or Windows 11. Both 64-bit and ARM64 variants available.</div>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="variant-list">
+            <a class="variant-item" href="#" data-download-key="windows_x64">
+              <div class="vi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--dark)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div class="vi-info">
+                <div class="vi-name">Windows 64-bit (x86_64)</div>
+                <div class="vi-detail">Compatible with all standard Intel / AMD PCs &middot; .exe installer</div>
+              </div>
+              <div class="vi-size">148 MB</div>
+              <div class="vi-arrow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </a>
+            <a class="variant-item" href="#" data-download-key="windows_arm64">
+              <div class="vi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--dark)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div class="vi-info">
+                <div class="vi-name">Windows ARM64</div>
+                <div class="vi-detail">For Snapdragon X / Qualcomm-based Windows on ARM devices &middot; .exe installer</div>
+              </div>
+              <div class="vi-size">134 MB</div>
+              <div class="vi-arrow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </a>
+          </div>
+          <div class="pc-tags">
+            <span class="pc-tag green">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Digitally Signed
+            </span>
+            <span class="pc-tag green">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              SmartScreen Approved
+            </span>
+            <span class="pc-tag">Win 10 (22H2) / Win 11</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- macOS -->
+      <div class="platform-card">
+        <div class="pc-header">
+          <div class="pc-icon mac">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.37 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+          </div>
+          <div class="pc-meta">
+            <div class="pc-os">macOS</div>
+            <div class="pc-desc">macOS 13 Ventura or later. Native builds for Apple Silicon and Intel.</div>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="variant-list">
+            <a class="variant-item" href="#" data-download-key="macos_arm64">
+              <div class="vi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--dark)" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.37 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                </svg>
+              </div>
+              <div class="vi-info">
+                <div class="vi-name">Apple Silicon (M1 / M2 / M3 / M4)</div>
+                <div class="vi-detail">Native ARM64 build &middot; .dmg disk image &middot; Best performance on Apple chips</div>
+              </div>
+              <div class="vi-size">162 MB</div>
+              <div class="vi-arrow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </a>
+            <a class="variant-item" href="#" data-download-key="macos_x64">
+              <div class="vi-icon">
+                <!-- Intel chip icon: simplified CPU die -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="6" width="12" height="12" rx="2"/>
+                  <path d="M9 6V3M12 6V3M15 6V3M9 18v3M12 18v3M15 18v3M6 9H3M6 12H3M6 15H3M18 9h3M18 12h3M18 15h3"/>
+                </svg>
+              </div>
+              <div class="vi-info">
+                <div class="vi-name">Intel Mac (x86_64)</div>
+                <div class="vi-detail">For Macs with Intel Core processors &middot; .dmg disk image &middot; macOS 13+</div>
+              </div>
+              <div class="vi-size">178 MB</div>
+              <div class="vi-arrow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </a>
+          </div>
+          <div class="pc-tags">
+            <span class="pc-tag green">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Apple Notarized
+            </span>
+            <span class="pc-tag green">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Gatekeeper Approved
+            </span>
+            <span class="pc-tag">macOS 13 Ventura+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Android (full width) -->
+    <div class="platforms-single">
+      <div class="platform-card">
+        <div class="pc-header">
+          <div class="pc-icon android">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.523 15.341A8 8 0 0 0 20 9H4a8 8 0 0 0 2.477 6.341M7.5 9V7a4.5 4.5 0 0 1 9 0v2M4 9h16M5 21l1.5-6M19 21l-1.5-6M9 21h6M8.5 5.5l-1-1.7M15.5 5.5l1-1.7"/>
+              <circle cx="9" cy="9" r="1" fill="#3ddc84"/><circle cx="15" cy="9" r="1" fill="#3ddc84"/>
+            </svg>
+          </div>
+          <div class="pc-meta">
+            <div class="pc-os">Android</div>
+            <div class="pc-desc">Android 10.0 or later. ARM64 and ARMv7 supported. Download the APK directly to your device.</div>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div>
+              <a class="dl-btn red" href="#" data-download-key="android_arm64">
+                <div class="dl-btn-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </div>
+                <div class="dl-btn-info">
+                  <div class="dl-btn-title">Download APK (ARM64)</div>
+                  <div class="dl-btn-sub">For devices with 64-bit ARM processor &mdash; most phones since 2018</div>
+                </div>
+                <div class="dl-btn-size">86 MB</div>
+              </a>
+              <a class="dl-btn" href="#" data-download-key="android_armv7">
+                <div class="dl-btn-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </div>
+                <div class="dl-btn-info">
+                  <div class="dl-btn-title">Download APK (ARMv7)</div>
+                  <div class="dl-btn-sub">For older 32-bit ARM devices &mdash; Android 10+ required</div>
+                </div>
+                <div class="dl-btn-size">79 MB</div>
+              </a>
+              <div class="pc-tags" style="margin-top:4px;">
+                <span class="pc-tag gold">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  Enable "Unknown Sources" in Android Settings to install
+                </span>
+                <span class="pc-tag">Android 10+</span>
+                <span class="pc-tag">Camera &amp; Mic required</span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SYSTEM REQUIREMENTS TABLE -->
+<section class="req-section">
+  <div class="req-header">
+    <div>
+      <div class="eyebrow">Compatibility</div>
+      <h2 class="section-title" style="font-size:1.9rem;">System Requirements</h2>
+    </div>
+  </div>
+  <table class="req-table">
+    <thead>
+      <tr>
+        <th>Requirement</th>
+        <th class="hl">Windows</th>
+        <th>macOS (Apple Silicon)</th>
+        <th>macOS (Intel)</th>
+        <th>Android</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-label">Minimum OS Version</td>
+        <td class="hl">Windows 10 22H2 / Win 11</td>
+        <td>macOS 13 Ventura</td>
+        <td>macOS 13 Ventura</td>
+        <td>Android 10.0 (API 29)</td>
+      </tr>
+      <tr>
+        <td class="row-label">Processor</td>
+        <td class="hl">Intel Core i5 8th gen+ / AMD Ryzen 5+</td>
+        <td>Apple M1 or later</td>
+        <td>Intel Core i5 (2018+)</td>
+        <td>ARM64 or ARMv7 (1.8 GHz+)</td>
+      </tr>
+      <tr>
+        <td class="row-label">RAM</td>
+        <td class="hl">8 GB minimum, 16 GB recommended</td>
+        <td>8 GB minimum</td>
+        <td>8 GB minimum</td>
+        <td>4 GB minimum</td>
+      </tr>
+      <tr>
+        <td class="row-label">Storage</td>
+        <td class="hl">500 MB free disk space</td>
+        <td>500 MB free</td>
+        <td>500 MB free</td>
+        <td>200 MB free</td>
+      </tr>
+      <tr>
+        <td class="row-label">Internet Speed</td>
+        <td class="hl">10 Mbps download, 5 Mbps upload (stable)</td>
+        <td>10 Mbps / 5 Mbps</td>
+        <td>10 Mbps / 5 Mbps</td>
+        <td>10 Mbps / 5 Mbps</td>
+      </tr>
+      <tr>
+        <td class="row-label">Camera</td>
+        <td class="hl"><span class="check-y">Required</span> — 720p or higher webcam</td>
+        <td><span class="check-y">Required</span> — Built-in FaceTime HD or external</td>
+        <td><span class="check-y">Required</span> — Built-in or USB webcam</td>
+        <td><span class="check-y">Required</span> — Front-facing, 5 MP+</td>
+      </tr>
+      <tr>
+        <td class="row-label">Microphone</td>
+        <td class="hl"><span class="check-y">Required</span></td>
+        <td><span class="check-y">Required</span></td>
+        <td><span class="check-y">Required</span></td>
+        <td><span class="check-y">Required</span></td>
+      </tr>
+      <tr>
+        <td class="row-label">Screen Resolution</td>
+        <td class="hl">1280 × 720 minimum</td>
+        <td>1440 × 900 minimum</td>
+        <td>1440 × 900 minimum</td>
+        <td>1080 × 2160 (portrait) preferred</td>
+      </tr>
+      <tr>
+        <td class="row-label">System Check Tool</td>
+        <td class="hl"><span class="check-y">&#10003; Included in installer</span></td>
+        <td><span class="check-y">&#10003; Included in .dmg</span></td>
+        <td><span class="check-y">&#10003; Included in .dmg</span></td>
+        <td><span class="check-y">&#10003; In-app system check</span></td>
+      </tr>
+      <tr>
+        <td class="row-label">iOS / iPadOS Support</td>
+        <td class="hl"><span class="check-n">N/A</span></td>
+        <td><span class="check-n">Not supported</span></td>
+        <td><span class="check-n">Not supported</span></td>
+        <td><span class="check-n">Not available on iOS</span></td>
+      </tr>
+      <tr>
+        <td class="row-label">Linux Support</td>
+        <td class="hl"><span class="check-n">N/A</span></td>
+        <td><span class="check-n">Not supported</span></td>
+        <td><span class="check-n">Not supported</span></td>
+        <td><span class="check-n">N/A</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--gray);margin-top:14px;">* iOS and iPadOS are not supported due to OS-level restrictions on kiosk/lockdown mode required for proctored exams. Chromebooks and Linux distributions are also not supported.</p>
+</section>
+
+<!-- INSTALL STEPS -->
+<section class="install-section">
+  <div class="install-inner">
+    <div class="install-header">
+      <div class="eyebrow" style="color:rgba(255,255,255,.45);">Setup Guide</div>
+      <h2 class="section-title">Installation Steps</h2>
+      <p class="section-desc">Follow the steps for your platform. Complete setup at least 48 hours before your exam.</p>
+    </div>
+
+    <div class="install-tabs">
+      <button class="itab active" onclick="showTab('win')">Windows</button>
+      <button class="itab" onclick="showTab('mac-as')">macOS Apple Silicon</button>
+      <button class="itab" onclick="showTab('mac-intel')">macOS Intel</button>
+      <button class="itab" onclick="showTab('android')">Android</button>
+    </div>
+
+    <!-- Windows -->
+    <div class="install-steps active" id="tab-win">
+      <div class="istep">
+        <div class="istep-n">1</div>
+        <div class="istep-body">
+          <div class="istep-title">Download the installer</div>
+          <div class="istep-desc">Click the Windows 64-bit download button above. Verify that the file name is <strong style="color:#fff;">PTWProctorClient_4.2.1_win64.exe</strong> before running it.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">2</div>
+        <div class="istep-body">
+          <div class="istep-title">Allow the UAC prompt</div>
+          <div class="istep-desc">Windows will display a User Account Control (UAC) dialog asking for administrator permission. Click "Yes" to proceed. The publisher should read <strong style="color:#fff;">PTW Global Assessment Authority</strong>.</div>
+          <div class="istep-note"><strong>Note:</strong> If you see a "Windows protected your PC" SmartScreen warning, click "More info" and then "Run anyway." This is a one-time prompt for newly released versions.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">3</div>
+        <div class="istep-body">
+          <div class="istep-title">Complete the installation wizard</div>
+          <div class="istep-desc">Follow the on-screen prompts. The default install path is <code style="background:rgba(255,255,255,.08);padding:2px 6px;border-radius:4px;font-size:12px;">C:\Program Files\PTW ProctorClient</code>. Do not change the path unless necessary.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">4</div>
+        <div class="istep-body">
+          <div class="istep-title">Launch &amp; sign in</div>
+          <div class="istep-desc">Open PTW ProctorClient from your desktop or Start Menu. Sign in with your PTW candidate account (the same credentials used for registration).</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">5</div>
+        <div class="istep-body">
+          <div class="istep-title">Run the System Check</div>
+          <div class="istep-desc">From the home screen, click "Run System Check." The tool will verify your camera, microphone, internet speed, and screen resolution. All checks must pass before your exam.</div>
+          <div class="istep-note"><strong>Required:</strong> Complete the system check at least <strong>48 hours</strong> before your exam start time. You will not be permitted to enter the exam room if the check has not been passed.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- macOS Apple Silicon -->
+    <div class="install-steps" id="tab-mac-as">
+      <div class="istep">
+        <div class="istep-n">1</div>
+        <div class="istep-body">
+          <div class="istep-title">Check your chip type</div>
+          <div class="istep-desc">Go to Apple menu &rarr; About This Mac. If "Chip" shows Apple M1, M2, M3, or M4, use the Apple Silicon build. If it shows Intel Core, use the Intel build instead.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">2</div>
+        <div class="istep-body">
+          <div class="istep-title">Download the .dmg file</div>
+          <div class="istep-desc">Download <strong style="color:#fff;">PTWProctorClient_4.2.1_mac_arm64.dmg</strong>. Open the downloaded file — a disk image window will appear.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">3</div>
+        <div class="istep-body">
+          <div class="istep-title">Drag to Applications</div>
+          <div class="istep-desc">Drag the PTW ProctorClient icon into the Applications folder shown in the disk image window. Wait for the copy to complete, then eject the disk image.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">4</div>
+        <div class="istep-body">
+          <div class="istep-title">Allow Gatekeeper on first launch</div>
+          <div class="istep-desc">On first open, macOS may display a Gatekeeper dialog. Go to System Settings &rarr; Privacy &amp; Security and click "Open Anyway" next to PTW ProctorClient.</div>
+          <div class="istep-note"><strong>Note:</strong> This app is Apple Notarized. The Gatekeeper dialog appears only on the very first launch for downloaded apps.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">5</div>
+        <div class="istep-body">
+          <div class="istep-title">Grant Camera, Microphone &amp; Screen Recording permissions</div>
+          <div class="istep-desc">macOS will request Camera, Microphone, and Screen Recording access on first launch. All three must be granted for the exam to function correctly.</div>
+          <div class="istep-code">System Settings &rarr; Privacy &amp; Security &rarr; Screen Recording &rarr; enable PTW ProctorClient</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">6</div>
+        <div class="istep-body">
+          <div class="istep-title">Sign in and run System Check</div>
+          <div class="istep-desc">Log in with your PTW candidate credentials and complete the System Check from the home screen. All items must show a green pass status.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- macOS Intel -->
+    <div class="install-steps" id="tab-mac-intel">
+      <div class="istep">
+        <div class="istep-n">1</div>
+        <div class="istep-body">
+          <div class="istep-title">Confirm Intel processor</div>
+          <div class="istep-desc">Apple menu &rarr; About This Mac. The Chip / Processor line should show "Intel Core i5," "i7," or similar. Download <strong style="color:#fff;">PTWProctorClient_4.2.1_mac_x86_64.dmg</strong>.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">2</div>
+        <div class="istep-body">
+          <div class="istep-title">Install from .dmg</div>
+          <div class="istep-desc">Open the disk image and drag PTW ProctorClient to Applications. The Intel build requires macOS 13 Ventura or later — upgrade via System Settings if needed.</div>
+          <div class="istep-note"><strong>Performance tip:</strong> Close memory-intensive apps before running the exam client to ensure smooth performance on older Intel hardware.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">3</div>
+        <div class="istep-body">
+          <div class="istep-title">Grant all required permissions</div>
+          <div class="istep-desc">Same as Apple Silicon: grant Camera, Microphone, and Screen Recording permissions on first launch via System Settings &rarr; Privacy &amp; Security.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">4</div>
+        <div class="istep-body">
+          <div class="istep-title">Sign in and run System Check</div>
+          <div class="istep-desc">Log in and run the System Check at least 48 hours in advance. If the internet speed check fails, try a wired Ethernet connection instead of Wi-Fi.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Android -->
+    <div class="install-steps" id="tab-android">
+      <div class="istep">
+        <div class="istep-n">1</div>
+        <div class="istep-body">
+          <div class="istep-title">Enable Unknown Sources</div>
+          <div class="istep-desc">Go to Settings &rarr; Apps &rarr; Special App Access &rarr; Install unknown apps, and enable permission for your browser or file manager.</div>
+          <div class="istep-note"><strong>Note:</strong> This setting path may differ by Android skin (MIUI, One UI, ColorOS). Search "Install unknown apps" in your Settings search bar if needed.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">2</div>
+        <div class="istep-body">
+          <div class="istep-title">Download the APK</div>
+          <div class="istep-desc">Tap the ARM64 download button above (or scan the QR code on your device). Download <strong style="color:#fff;">PTWProctorClient_4.2.1_arm64.apk</strong> to your device storage.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">3</div>
+        <div class="istep-body">
+          <div class="istep-title">Install the APK</div>
+          <div class="istep-desc">Open your Downloads folder and tap the APK file. Confirm the install prompt. The app will appear in your launcher as <strong style="color:#fff;">PTW ProctorClient</strong>.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">4</div>
+        <div class="istep-body">
+          <div class="istep-title">Grant Camera &amp; Microphone</div>
+          <div class="istep-desc">On first launch, grant Camera and Microphone permissions. The app also requires Location permission for anti-fraud verification — this data is only captured during the exam session.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">5</div>
+        <div class="istep-body">
+          <div class="istep-title">Disable Battery Optimization</div>
+          <div class="istep-desc">Go to Settings &rarr; Battery &rarr; find PTW ProctorClient &rarr; set to "Unrestricted" or "No restrictions." This prevents the OS from suspending the proctoring session mid-exam.</div>
+        </div>
+      </div>
+      <div class="istep">
+        <div class="istep-n">6</div>
+        <div class="istep-body">
+          <div class="istep-title">Sign in and run System Check</div>
+          <div class="istep-desc">Log in with your PTW candidate account. Run the in-app System Check — ensure camera, mic, battery level (&gt;80% or plugged in), and internet all pass before exam day.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SHA-256 HASH VERIFICATION -->
+<section class="hash-section">
+  <div class="hash-inner">
+    <div class="hash-header">
+      <div>
+        <div class="eyebrow">File Integrity</div>
+        <h2 class="section-title" style="font-size:1.9rem;">SHA-256 Checksums</h2>
+      </div>
+      <p style="font-size:13px;color:var(--gray);max-width:400px;text-align:right;line-height:1.6;">Verify the downloaded file matches the official checksum to confirm it has not been tampered with.</p>
+    </div>
+    <table class="hash-table">
+      <thead>
+        <tr>
+          <th>Package</th>
+          <th>Version</th>
+          <th>Size</th>
+          <th>SHA-256 Hash</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="hashTableBody">
+        <tr>
+          <td>Windows x86_64 (.exe)</td>
+          <td>v4.2.1</td>
+          <td>148 MB</td>
+          <td class="mono">a3f2c81e9d04b7f56c2e1a8d3b0f9e72c4d1a5b8f2e7c3d0a9b6e4f1c8d5a2b9</td>
+          <td><button class="copy-btn" onclick="copyHash(this,'a3f2c81e9d04b7f56c2e1a8d3b0f9e72c4d1a5b8f2e7c3d0a9b6e4f1c8d5a2b9')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button></td>
+        </tr>
+        <tr>
+          <td>Windows ARM64 (.exe)</td>
+          <td>v4.2.1</td>
+          <td>134 MB</td>
+          <td class="mono">b7e4d2a1c9f3e8b5a0d6c2f4e1b8a3c7d9f2e5b1a4c8f0e3b6a9d2c5f7e0b3a6</td>
+          <td><button class="copy-btn" onclick="copyHash(this,'b7e4d2a1c9f3e8b5a0d6c2f4e1b8a3c7d9f2e5b1a4c8f0e3b6a9d2c5f7e0b3a6')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button></td>
+        </tr>
+        <tr>
+          <td>macOS Apple Silicon (.dmg)</td>
+          <td>v4.2.1</td>
+          <td>162 MB</td>
+          <td class="mono">c1a8e4f2b7d3c9a5e0b6f4c2a8d5e1b9c7f3a0e6b2d8c4a1f7e3b5d9c0a2e8f4</td>
+          <td><button class="copy-btn" onclick="copyHash(this,'c1a8e4f2b7d3c9a5e0b6f4c2a8d5e1b9c7f3a0e6b2d8c4a1f7e3b5d9c0a2e8f4')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button></td>
+        </tr>
+        <tr>
+          <td>macOS Intel (.dmg)</td>
+          <td>v4.2.1</td>
+          <td>178 MB</td>
+          <td class="mono">d4f9b2a6c1e8f4b0a3c7e2b5d8f1c4a9e7b3c0f6a2e5b8d1c9f7a4e0b6c3d8f2</td>
+          <td><button class="copy-btn" onclick="copyHash(this,'d4f9b2a6c1e8f4b0a3c7e2b5d8f1c4a9e7b3c0f6a2e5b8d1c9f7a4e0b6c3d8f2')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button></td>
+        </tr>
+        <tr>
+          <td>Android ARM64 (.apk)</td>
+          <td>v4.2.1</td>
+          <td>86 MB</td>
+          <td class="mono">e6c3f0a7b4d9e2c8f5a1b7d4c0e9f3b6a8d2c5e1f7b0a4d6c2e8f5b3a9d7c1e4</td>
+          <td><button class="copy-btn" onclick="copyHash(this,'e6c3f0a7b4d9e2c8f5a1b7d4c0e9f3b6a8d2c5e1f7b0a4d6c2e8f5b3a9d7c1e4')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button></td>
+        </tr>
+        <tr>
+          <td>Android ARMv7 (.apk)</td>
+          <td>v4.2.1</td>
+          <td>79 MB</td>
+          <td class="mono">f8a5c2e9b1d7f4a0c6e3b9d5f2a8c4e0b7d3a6f1c8e5b2d9a4f6c1e7b0d2a5c9</td>
+          <td><button class="copy-btn" onclick="copyHash(this,'f8a5c2e9b1d7f4a0c6e3b9d5f2a8c4e0b7d3a6f1c8e5b2d9a4f6c1e7b0d2a5c9')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--gray);margin-top:14px;">On Windows: run <code style="background:var(--border);padding:2px 6px;border-radius:4px;">certutil -hashfile PTWProctorClient_4.2.1_win64.exe SHA256</code> in Command Prompt to verify. On macOS/Linux: use <code style="background:var(--border);padding:2px 6px;border-radius:4px;">shasum -a 256 &lt;filename&gt;</code>.</p>
+  </div>
+</section>
+
+<!-- SECURITY NOTICES -->
+<section class="security-section">
+  <div class="eyebrow" style="text-align:center;">Security</div>
+  <h2 class="section-title" style="text-align:center;margin-bottom:10px;">Download Security Guidelines</h2>
+  <p class="section-desc" style="text-align:center;margin-bottom:36px;">Protect yourself from phishing and fraudulent software.</p>
+  <div class="security-grid">
+    <div class="sec-card">
+      <div class="sec-icon green">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3 style="color:#14532d;">Only Download from This Page</h3>
+      <p>The only legitimate source for PTW ProctorClient is <strong>ptw2027.org/download</strong>. Never install versions shared via email, social media, or third-party download sites.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sec-icon gold">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3 style="color:#78350f;">Verify the Digital Signature</h3>
+      <p>On Windows, right-click the installer &rarr; Properties &rarr; Digital Signatures. On macOS, run <code>codesign -v</code>. Publisher must be <strong>PTW Global Assessment Authority</strong>.</p>
+    </div>
+    <div class="sec-card">
+      <div class="sec-icon red">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h3 style="color:#7f1d1d;">Report Suspicious Software</h3>
+      <p>If you encounter a site claiming to offer the PTW client or receive unsolicited download links, report immediately at <strong>security@ptw2027.org</strong>. Do not run the file.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <h2>Ready to Take the Exam?</h2>
+  <p>Install the client, complete the system check, and you are all set for your PTW 2027 session.</p>
+  <div class="cta-btns">
+    <a class="cbtn cbtn-white" href="ptw2027-register.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Register for PTW 2027
+    </a>
+    <a class="cbtn cbtn-outline" href="ptw2027-guide.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Exam Guide &amp; Rules
+    </a>
+    <a class="cbtn cbtn-outline" href="ptw2027-faq.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      FAQ
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="lf">PTW <span style="color:var(--red);font-style:italic;">2027</span></div>
+      <p>The Global Communication Standard. Recognized by universities, employers, and immigration authorities worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Exam</h5>
+      <ul>
+        <li><a href="ptw2027-calendar.html">Exam Calendar</a></li>
+        <li><a href="ptw2027-register.html">Registration</a></li>
+        <li><a href="ptw2027-guide.html" data-nav="guide">Exam Guide</a></li>
+        <li><a href="ptw2027-faq.html" data-nav="faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Resources</h5>
+      <ul>
+        <li><a href="ptw2027-download.html">Download Client</a></li>
+        <li><a href="ptw2027-news.html">News &amp; Notices</a></li>
+        <li><a href="#">Score Reports</a></li>
+        <li><a href="#">Practice Tests</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Technical Help</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Accessibility</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2027 PTW Global Assessment Authority. All rights reserved.</span>
+    <div class="fl">
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+      <a href="#">Security</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const SUPABASE_URL = 'https://yexttnnhemdihitqxhha.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlleHR0bm5oZW1kaWhpdHF4aGhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MzY1MzMsImV4cCI6MjA5NzQxMjUzM30.LTm5wUoVVe6hK4k7bejNuGtYRlAB_p6kO72AIq1tsZI';
+const DOWNLOAD_BUCKET = 'ptw-client-downloads';
+const DOWNLOAD_TABLE = 'ptw_downloads';
+const PLATFORM_ORDER = ['windows_x64','windows_arm64','macos_arm64','macos_x64','android_arm64','android_armv7'];
+const PLATFORM_FALLBACK = {
+  windows_x64: {title_en:'Windows 64-bit (x86_64)', file_name:'PTWProctorClient_4.2.1_win64.exe'},
+  windows_arm64: {title_en:'Windows ARM64', file_name:'PTWProctorClient_4.2.1_win_arm64.exe'},
+  macos_arm64: {title_en:'macOS Apple Silicon (ARM64)', file_name:'PTWProctorClient_4.2.1_mac_arm64.dmg'},
+  macos_x64: {title_en:'macOS Intel (x86_64)', file_name:'PTWProctorClient_4.2.1_mac_x86_64.dmg'},
+  android_arm64: {title_en:'Android APK (ARM64)', file_name:'PTWProctorClient_4.2.1_arm64.apk'},
+  android_armv7: {title_en:'Android APK (ARMv7)', file_name:'PTWProctorClient_4.2.1_armv7.apk'}
+};
+const UI = {
+  en:{home:'Home',calendar:'Calendar',register:'Register',guide:'Exam Guide',download:'Download',faq:'FAQ',news:'News',loading:'Loading official download links from database…',loaded:'Official download links loaded.',empty:'No active client downloads are configured in the database yet.',error:'Unable to load official download links. Please check database permissions and the download file storage bucket.',unavailable:'This package is not available yet. Please check again later.',preparing:'Preparing your download…',checking:'Please wait while we verify the official file. Do not close this page.',downloadFailed:'The official file could not be reached. Please try again later or contact technical support.',copy:'Copy',copied:'Copied!'},
+  zh:{home:'首页',calendar:'考试日历',register:'报名',guide:'受验指南',download:'客户端下载',faq:'常见问题',news:'通知',loading:'正在从数据库加载官方下载链接…',loaded:'官方下载链接已加载。',empty:'数据库里还没有配置可下载的客户端安装包。',error:'无法加载官方下载链接。请检查数据库读取权限和下载文件存储桶设置。',unavailable:'这个安装包暂时不可下载，请稍后再试。',preparing:'正在准备下载…',checking:'请稍候，正在验证官方文件。请不要关闭此页面。',downloadFailed:'无法访问官方文件。请稍后重试，或联系技术支持。',copy:'复制',copied:'已复制！'},
+  ja:{home:'ホーム',calendar:'試験日程',register:'登録',guide:'受験ガイド',download:'ダウンロード',faq:'FAQ',news:'お知らせ',loading:'データベースから公式ダウンロードリンクを読み込み中…',loaded:'公式リンクを読み込みました。',empty:'有効なダウンロードがまだ設定されていません。',error:'公式ダウンロードリンクを読み込めません。',unavailable:'このパッケージはまだ利用できません。',preparing:'ダウンロードを準備しています…',checking:'公式ファイルを確認しています。このページを閉じないでください。',downloadFailed:'公式ファイルにアクセスできません。後でもう一度お試しください。',copy:'コピー',copied:'コピー済み'},
+  ko:{home:'홈',calendar:'시험 일정',register:'등록',guide:'응시 가이드',download:'다운로드',faq:'FAQ',news:'공지',loading:'데이터베이스에서 공식 다운로드 링크를 불러오는 중…',loaded:'공식 다운로드 링크를 불러왔습니다.',empty:'활성 다운로드가 아직 설정되지 않았습니다.',error:'공식 다운로드 링크를 불러올 수 없습니다.',unavailable:'이 패키지는 아직 사용할 수 없습니다.',preparing:'다운로드를 준비하는 중…',checking:'공식 파일을 확인하는 중입니다. 이 페이지를 닫지 마세요.',downloadFailed:'공식 파일에 접근할 수 없습니다. 나중에 다시 시도해 주세요.',copy:'복사',copied:'복사됨'},
+  fr:{home:'Accueil',calendar:'Calendrier',register:'Inscription',guide:'Guide',download:'Télécharger',faq:'FAQ',news:'Annonces',loading:'Chargement des liens officiels depuis la base de données…',loaded:'Liens officiels chargés.',empty:'Aucun téléchargement actif n’est configuré.',error:'Impossible de charger les liens officiels.',unavailable:'Ce paquet n’est pas encore disponible.',preparing:'Préparation du téléchargement…',checking:'Vérification du fichier officiel. Ne fermez pas cette page.',downloadFailed:'Le fichier officiel est inaccessible. Réessayez plus tard.',copy:'Copier',copied:'Copié !'},
+  ru:{home:'Главная',calendar:'Календарь',register:'Регистрация',guide:'Руководство',download:'Скачать',faq:'FAQ',news:'Новости',loading:'Загрузка официальных ссылок из базы данных…',loaded:'Официальные ссылки загружены.',empty:'Активные загрузки ещё не настроены.',error:'Не удалось загрузить официальные ссылки.',unavailable:'Этот пакет пока недоступен.',preparing:'Подготовка загрузки…',checking:'Проверяем официальный файл. Не закрывайте страницу.',downloadFailed:'Официальный файл недоступен. Попробуйте позже.',copy:'Копировать',copied:'Скопировано!'}
+};
+function lang(){ return document.getElementById('langSelect')?.value || localStorage.getItem('ptw_lang') || 'en'; }
+function ui(){ return UI[lang()] || UI.en; }
+function esc(s){return String(s ?? '').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function pick(row, base){ const l=lang(); return row?.[`${base}_${l}`] || row?.[`${base}_en`] || row?.[base] || ''; }
+function formatBytes(n){ if(!n) return ''; const u=['B','KB','MB','GB']; let i=0, v=Number(n); while(v>=1024 && i<u.length-1){v/=1024;i++;} return `${v.toFixed(v>=100||i===0?0:1)} ${u[i]}`; }
+function formatDate(v){ if(!v) return ''; const d=new Date(v); if(isNaN(d)) return String(v); const loc=lang()==='zh'?'zh-CN':lang()==='ja'?'ja-JP':lang()==='ko'?'ko-KR':lang()==='fr'?'fr-FR':lang()==='ru'?'ru-RU':'en-GB'; return d.toLocaleDateString(loc,{year:'numeric',month:'short',day:'numeric'}); }
+function storagePublicUrl(bucket, path){ if(!path) return ''; return `${SUPABASE_URL}/storage/v1/object/public/${encodeURIComponent(bucket||DOWNLOAD_BUCKET)}/${String(path).split('/').map(encodeURIComponent).join('/')}`; }
+async function sbGet(endpoint){ const r=await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}`,{headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json'}}); if(!r.ok) throw new Error(await r.text()); return r.json(); }
+function showStatus(kind, msg){ const box=document.getElementById('downloadStatus'); if(!box) return; if(!kind || kind==='ok' || !msg){ box.className='download-status'; box.textContent=''; return; } box.className='download-status '+kind; box.textContent=msg; }
+function fileUrl(row){ return row.download_url || storagePublicUrl(row.bucket_name || DOWNLOAD_BUCKET, row.storage_path); }
+function normalizeRows(rows){ return (rows||[]).filter(r=>r && (r.platform || r.package_key)).sort((a,b)=>{ const ai=a.sort_order ?? PLATFORM_ORDER.indexOf(a.platform||a.package_key); const bi=b.sort_order ?? PLATFORM_ORDER.indexOf(b.platform||b.package_key); return ai-bi; }); }
+function updateAnchor(key,row){ const a=document.querySelector(`[data-download-key="${key}"]`); if(!a) return; const url=row ? fileUrl(row) : ''; const title=pick(row,'title') || PLATFORM_FALLBACK[key]?.title_en || key; const sub=pick(row,'subtitle') || pick(row,'description') || ''; const size=row?.size_label || formatBytes(row?.size_bytes) || '';
+  a.href=url || '#'; a.classList.toggle('disabled', !url); if(row?.file_name) a.setAttribute('download', row.file_name); else a.removeAttribute('download');
+  const viName=a.querySelector('.vi-name'), viDetail=a.querySelector('.vi-detail'), viSize=a.querySelector('.vi-size');
+  const dlTitle=a.querySelector('.dl-btn-title'), dlSub=a.querySelector('.dl-btn-sub'), dlSize=a.querySelector('.dl-btn-size');
+  if(viName) viName.textContent=title; if(viDetail && sub) viDetail.textContent=sub; if(viSize && size) viSize.textContent=size;
+  if(dlTitle) dlTitle.textContent=title; if(dlSub && sub) dlSub.textContent=sub; if(dlSize && size) dlSize.textContent=size;
+}
+function renderHashes(rows){ const body=document.getElementById('hashTableBody'); if(!body || !rows.length) return; body.innerHTML=rows.map(row=>{ const key=row.platform||row.package_key; const name=pick(row,'title') || PLATFORM_FALLBACK[key]?.title_en || key; const ver=row.version || ''; const size=row.size_label || formatBytes(row.size_bytes) || ''; const hash=row.sha256 || '—'; return `<tr><td>${esc(name)}</td><td>${esc(ver)}</td><td>${esc(size)}</td><td class="mono">${esc(hash)}</td><td>${row.sha256 ? `<button class="copy-btn" onclick="copyHash(this,'${esc(row.sha256)}')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> ${esc(ui().copy)}</button>` : ''}</td></tr>`; }).join(''); }
+function updateHero(rows){ if(!rows.length) return; const latest=rows.slice().sort((a,b)=>new Date(b.release_date||b.created_at||0)-new Date(a.release_date||a.created_at||0))[0]; if(latest?.version) document.getElementById('heroVersion').textContent=latest.version; if(latest?.release_date) document.getElementById('heroReleaseDate').textContent=formatDate(latest.release_date); }
+async function loadDownloads(){ showStatus('', ''); try{ const rows=normalizeRows(await sbGet(`${DOWNLOAD_TABLE}?select=*&status=eq.active&order=sort_order.asc.nullslast,platform.asc`)); if(!rows.length){ showStatus('warn', ui().empty); PLATFORM_ORDER.forEach(k=>updateAnchor(k,null)); return; } const map={}; rows.forEach(r=>map[r.platform||r.package_key]=r); PLATFORM_ORDER.forEach(k=>updateAnchor(k,map[k])); renderHashes(rows); updateHero(rows); showStatus('', ''); }catch(e){ console.warn(e); showStatus('error', ui().error); }}
+function applyNavLanguage(){ document.querySelectorAll('[data-nav]').forEach(a=>{ const key=a.getAttribute('data-nav'); if(ui()[key]) a.textContent=ui()[key]; }); }
+// Install tab switcher
+function showTab(id) { document.querySelectorAll('.install-steps').forEach(s => s.classList.remove('active')); document.querySelectorAll('.itab').forEach(t => t.classList.remove('active')); document.getElementById('tab-' + id).classList.add('active'); if(event?.currentTarget) event.currentTarget.classList.add('active'); }
+// Copy hash to clipboard
+function copyHash(btn, hash) { navigator.clipboard.writeText(hash).then(() => { btn.classList.add('copied'); btn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> '+ui().copied; setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> '+ui().copy; }, 2000); }); }
+
+function setDownloadBusy(on){
+  const ov=document.getElementById('downloadWaitOverlay');
+  if(!ov) return;
+  document.getElementById('downloadWaitTitle').textContent=ui().preparing;
+  document.getElementById('downloadWaitText').textContent=ui().checking;
+  ov.classList.toggle('show', !!on);
+  document.querySelectorAll('[data-download-key]').forEach(el=>{ if(on) el.setAttribute('aria-disabled','true'); else el.removeAttribute('aria-disabled'); });
+}
+let downloadBusy=false;
+function triggerBrowserDownload(url, filename){
+  const tmp=document.createElement('a');
+  tmp.href=url;
+  if(filename) tmp.download=filename;
+  tmp.rel='noopener';
+  tmp.style.display='none';
+  document.body.appendChild(tmp);
+  tmp.click();
+  setTimeout(()=>tmp.remove(),1000);
+}
+async function verifyAndDownload(a){
+  if(downloadBusy) return;
+  const url=a.getAttribute('href');
+  if(!url || url==='#'){ alert(ui().unavailable); return; }
+  downloadBusy=true; setDownloadBusy(true);
+  try{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),9000);
+    const res=await fetch(url,{method:'HEAD',cache:'no-store',signal:controller.signal});
+    clearTimeout(timer);
+    if(!res.ok) throw new Error('download-unavailable');
+    triggerBrowserDownload(url, a.getAttribute('download') || '');
+    setTimeout(()=>setDownloadBusy(false),900);
+  }catch(err){
+    console.warn('Download check failed:', err);
+    setDownloadBusy(false);
+    alert(ui().downloadFailed || ui().unavailable);
+  }finally{
+    setTimeout(()=>{ downloadBusy=false; },950);
+  }
+}
+document.addEventListener('click', e=>{ const a=e.target.closest('[data-download-key]'); if(a){ e.preventDefault(); verifyAndDownload(a); }});
+document.addEventListener('DOMContentLoaded',()=>{ const saved=localStorage.getItem('ptw_lang'); if(saved && document.getElementById('langSelect')) document.getElementById('langSelect').value=saved; applyNavLanguage(); loadDownloads(); document.getElementById('langSelect')?.addEventListener('change', e=>{ localStorage.setItem('ptw_lang', e.target.value); applyNavLanguage(); loadDownloads(); }); });
+</script>
+<script src="ptw-i18n-fix.js"></script>
+</body>
+</html>
