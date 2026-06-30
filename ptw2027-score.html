@@ -827,7 +827,7 @@ a, a:link, a:visited, a:hover, a:active{text-decoration:none!important;}
       <span class="fmt">QR</span><span class="fmt">CODE 128</span><span class="fmt">CODE 39</span><span class="fmt">EAN-13</span><span class="fmt">PDF417</span>
     </div>
     <div class="scan-hint" id="scanHint">
-      <b>对准框内</b> · 系统自动识别 <b>考号</b>(PTW27-…) 或 <b>证书编号</b>(PTW-CERT-…)
+      <b>对准框内</b> · 系统自动识别 <b>验证链接</b>、<b>成绩单编号</b>(PTW-SR-…) 或 <b>证书编号</b>(PTW-CERT-…)
     </div>
     <div class="scan-actions">
       <button class="sact" id="scanUpload" type="button">
@@ -1015,6 +1015,17 @@ async function verifyScoreFromSupabase(candidateId,last4){
   if(!rec || rec.valid === false) return { ok:false, reason: rec?.reason || 'No matching official score report.' };
   return { ok:true, record: normalizeScoreRecord(rec) };
 }
+
+async function verifyScoreReportByReportFromSupabase(reportId){
+  if(!ptwRegistry) throw new Error('Database connection is not available.');
+  const { data, error } = await ptwRegistry.rpc('verify_score_report_by_report', {
+    p_report_id: normalizeCandidateId(reportId)
+  });
+  if(error) throw error;
+  const rec = Array.isArray(data) ? data[0] : data;
+  if(!rec || rec.valid === false) return { ok:false, reason: rec?.reason || 'No matching official score report.' };
+  return { ok:true, record: normalizeScoreRecord(rec) };
+}
 async function verifyCertificateFromSupabase(serial,holderName){
   if(!ptwRegistry) throw new Error('Database connection is not available.');
   const { data, error } = await ptwRegistry.rpc('verify_certificate', {
@@ -1061,6 +1072,154 @@ function runScan(logs,done){
     },i*620);
   });
   setTimeout(done,logs.length*620+500);
+}
+
+
+function renderScoreRecord(rec){
+  window._ptwHolder=rec.name;
+  window._ptwScoreRecord=rec;
+  window._ptwLastVerifiedReportId=rec.reportId || rec.id;
+  document.getElementById('scoreNum').textContent=rec.score;
+  document.getElementById('scoreMax').textContent='/' + rec.scoreMax;
+  document.getElementById('scoreBandLabel').textContent=rec.bandLabel ? `${rec.band} · ${rec.bandLabel}` : rec.band;
+  document.getElementById('scoreGrade').textContent=`${rec.grade} · ${rec.cheatingStatus}`;
+  document.getElementById('rCand').textContent=rec.id;
+  document.getElementById('rCenter').textContent=rec.center;
+  document.getElementById('rDate').textContent=rec.date;
+  document.getElementById('rValidity').textContent=rec.validity;
+  const rows=document.getElementById('scoreRows');rows.innerHTML='';
+  rec.breakdown.forEach(([label,val,max])=>{
+    rows.innerHTML+=`<div class="score-row"><div class="sr-label">${label}</div><div class="sr-bar"><div class="sr-fill" style="width:0"></div></div><div class="sr-val">${val}<span style="color:rgba(255,255,255,.3)">/${max}</span></div></div>`;
+  });
+  vaultShow('score');
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('#scoreRows .sr-fill').forEach((f,i)=>{
+      const [,v,m]=rec.breakdown[i];setTimeout(()=>{f.style.width=(v/m*100)+'%';},80+i*120);
+    });
+  });
+  renderAnalysis(rec);
+}
+
+function renderCertificateRecord(rec,sn){
+  if(rec&&rec.valid!==false&&String(rec.status||rec.certificate_status||'valid').toLowerCase()!=='revoked'){
+    window._ptwCertRecord=rec;
+    window._ptwLastVerifiedCert=rec.certificate_serial || rec.serial || sn;
+    const check=document.getElementById('certCheck');check.classList.remove('invalid');
+    document.getElementById('certIcon').innerHTML='<path d="M5 13l4 4L19 7"/>';
+    document.getElementById('certStatus').textContent=(rec.status_label || 'CERTIFICATE VALID');
+    document.getElementById('certStatus').style.color='#4ade80';
+    document.getElementById('certStatusSub').textContent='Verified by PTW Official Database · 已通过官方记录核验';
+    document.getElementById('cHolder').textContent=rec.holder_name_masked || rec.holder_name || rec.candidate_name_masked || 'PTW Candidate';
+    document.getElementById('cBand').textContent=rec.credential_title || rec.performance_band || rec.band || 'PTW 2027 Certificate';
+    document.getElementById('cSerial').textContent=rec.certificate_serial || rec.serial || sn;
+    document.getElementById('cIssued').textContent=safeDate(rec.issued_at || rec.created_at);
+    document.getElementById('cExpires').textContent=safeDate(rec.expires_at) || '—';
+    document.getElementById('cReg').textContent=rec.registrar || 'PTW Official Database';
+    document.getElementById('cHash').textContent=rec.public_hash || rec.report_id || 'Official database record';
+    vaultShow('cert');
+  }else{
+    window._ptwCertRecord=null;
+    window._ptwLastVerifiedCert=sn;
+    const check=document.getElementById('certCheck');check.classList.add('invalid');
+    document.getElementById('certIcon').innerHTML='<path d="M6 6l12 12M18 6L6 18"/>';
+    document.getElementById('certStatus').textContent='CERTIFICATE NOT VALID';
+    document.getElementById('certStatus').style.color='#f87171';
+    document.getElementById('certStatusSub').textContent=rec?.reason || rec?.status_label || 'No valid certificate record found.';
+    document.getElementById('cHolder').textContent='— · 未找到有效记录';
+    document.getElementById('cBand').textContent='— ';
+    document.getElementById('cSerial').textContent=sn;
+    document.getElementById('cIssued').textContent='—';
+    document.getElementById('cExpires').textContent='—';
+    document.getElementById('cReg').textContent='—';
+    document.getElementById('cHash').textContent='No matching active record in the official database.';
+    vaultShow('cert');
+  }
+}
+
+function parseVerifyParamsFromText(text){
+  const raw=String(text||'').trim();
+  if(!raw) return null;
+  try{
+    const u=new URL(raw, window.location.href);
+    const verify=(u.searchParams.get('verify')||'').toLowerCase();
+    const report=u.searchParams.get('report');
+    const cert=u.searchParams.get('cert');
+    if(verify==='score' && report) return { type:'score', report:report.trim() };
+    if(verify==='certificate' && cert) return { type:'certificate', cert:cert.trim() };
+  }catch{}
+  try{
+    const qs=raw.includes('?') ? raw.split('?').pop() : raw;
+    const p=new URLSearchParams(qs);
+    const verify=(p.get('verify')||'').toLowerCase();
+    const report=p.get('report');
+    const cert=p.get('cert');
+    if(verify==='score' && report) return { type:'score', report:report.trim() };
+    if(verify==='certificate' && cert) return { type:'certificate', cert:cert.trim() };
+  }catch{}
+  return null;
+}
+
+async function runAutoVerifyFromParams(params){
+  const verify=(params.get('verify')||'').toLowerCase();
+  const report=(params.get('report')||'').trim();
+  const cert=(params.get('cert')||'').trim();
+  if(verify==='score' && report){
+    document.querySelector('[data-tab="score"]').click();
+    document.getElementById('candId').value=report.toUpperCase();
+    document.getElementById('idLast4').required=false;
+    document.getElementById('captchaIn').required=false;
+    runScan([
+      'Reading secure verification link…',
+      'Querying PTW Official Database…',
+      'Checking score report registry…',
+      'Compiling verified score report…'
+    ],async()=>{
+      try{
+        const res=await verifyScoreReportByReportFromSupabase(report);
+        if(res.ok){
+          renderScoreRecord(res.record);
+          ptwToast('自动验证完成','成绩单已从官方数据库核验',true);
+        }else{
+          vaultShow('error');
+          document.getElementById('errTitle').textContent='Score Report Not Found';
+          document.getElementById('errDesc').textContent=res.reason || 'This score report ID is not listed in the official database.';
+        }
+      }catch(err){
+        vaultShow('error');
+        document.getElementById('errTitle').textContent='Verification Link Failed';
+        document.getElementById('errDesc').textContent=humanRegistryError(err,'score');
+      }
+    });
+    return true;
+  }
+  if(verify==='certificate' && cert){
+    document.querySelector('[data-tab="cert"]').click();
+    document.getElementById('certSerial').value=cert.toUpperCase();
+    document.getElementById('certName').value='';
+    runScan([
+      'Reading secure verification link…',
+      'Looking up certificate serial…',
+      'Checking current certificate status…',
+      'Compiling verification report…'
+    ],async()=>{
+      try{
+        const rec=await verifyCertificateFromSupabase(cert,null);
+        renderCertificateRecord(rec,cert);
+        ptwToast('自动验证完成','证书已从官方数据库核验',true);
+      }catch(err){
+        vaultShow('error');
+        document.getElementById('errTitle').textContent='Verification Link Failed';
+        document.getElementById('errDesc').textContent=humanRegistryError(err,'cert');
+      }
+    });
+    return true;
+  }
+  return false;
+}
+window.PTWAutoVerifyFromParams=runAutoVerifyFromParams;
+
+function initAutoVerifyFromUrl(){
+  runAutoVerifyFromParams(new URLSearchParams(window.location.search));
 }
 
 // === SCORE submit ===
@@ -1338,7 +1497,7 @@ h1{font-family:'Montserrat';font-style:italic;font-weight:900;font-size:46px;lin
     stage.classList.toggle('barcode',mode==='barcode');
     const fl=document.getElementById('scanFmtLbl');if(fl)fl.textContent=mode==='qr'?'QR':'BARCODE';
     hint.innerHTML=mode==='qr'
-      ? '<b>对准二维码</b> · 系统自动识别 <b>考号</b>(PTW27-…) 或 <b>证书编号</b>(PTW-CERT-…)'
+      ? '<b>对准二维码</b> · 系统自动识别 <b>验证链接</b>、<b>成绩单编号</b>(PTW-SR-…) 或 <b>证书编号</b>(PTW-CERT-…)'
       : '<b>横向对准条形码</b> · 自动识别考号 / 证书编号';
     if(zxingControls){stopCam();start();}
   }));
@@ -1416,8 +1575,28 @@ h1{font-family:'Montserrat';font-style:italic;font-weight:900;font-size:46px;lin
 
   // Auto-route based on decoded text
   function onDecoded(text){
-    const t=(text||'').trim().toUpperCase();
-    if(/^PTW27-?[A-Z0-9]{6,}$/.test(t)){
+    const raw=(text||'').trim();
+    const auto=parseVerifyParamsFromText(raw);
+    if(auto){
+      close();
+      const params=new URLSearchParams();
+      if(auto.type==='score'){
+        params.set('verify','score');params.set('report',auto.report);
+        toast('识别成功 · 自动验证成绩单',auto.report,true);
+      }else{
+        params.set('verify','certificate');params.set('cert',auto.cert);
+        toast('识别成功 · 自动验证证书',auto.cert,true);
+      }
+      if(window.PTWAutoVerifyFromParams) window.PTWAutoVerifyFromParams(params);
+      return;
+    }
+    const t=raw.toUpperCase();
+    if(/^PTW-SR-2027-[A-Z0-9]{6,}$/.test(t)){
+      close();
+      const params=new URLSearchParams();params.set('verify','score');params.set('report',t);
+      toast('识别成功 · 自动验证成绩单',t,true);
+      if(window.PTWAutoVerifyFromParams) window.PTWAutoVerifyFromParams(params);
+    }else if(/^PTW27-?[A-Z0-9]{6,}$/.test(t)){
       const norm=t.startsWith('PTW27-')?t:('PTW27-'+t.slice(5));
       close();
       document.querySelector('[data-tab="score"]').click();
@@ -1426,10 +1605,9 @@ h1{font-family:'Montserrat';font-style:italic;font-weight:900;font-size:46px;lin
       toast('识别成功 · 查询成绩',norm,true);
     }else if(/^PTW-CERT-/.test(t)){
       close();
-      document.querySelector('[data-tab="cert"]').click();
-      document.getElementById('certSerial').value=t;
-      document.getElementById('certSerial').focus();
-      toast('识别成功 · 证书验证',t,true);
+      const params=new URLSearchParams();params.set('verify','certificate');params.set('cert',t);
+      toast('识别成功 · 自动验证证书',t,true);
+      if(window.PTWAutoVerifyFromParams) window.PTWAutoVerifyFromParams(params);
     }else{
       toast('未匹配的编码',t.slice(0,40)+(t.length>40?'…':''),false);
     }
@@ -1621,10 +1799,13 @@ let _shareKind='score';
 async function openShare(kind){
   _shareKind=kind;
   const isScore=kind==='score';
-  const id=isScore?document.getElementById('rCand').textContent:document.getElementById('cSerial').textContent;
+  const id=isScore
+    ? (window._ptwLastVerifiedReportId || window._ptwScoreRecord?.reportId || document.getElementById('rCand').textContent)
+    : (window._ptwLastVerifiedCert || document.getElementById('cSerial').textContent);
   const name=isScore?(window._ptwHolder||'PTW Candidate'):document.getElementById('cHolder').textContent;
   const sub=isScore?document.getElementById('scoreBandLabel').textContent:document.getElementById('cBand').textContent;
-  const url=`https://verify.ptw2027.org/${isScore?'r':'c'}/${encodeURIComponent(id)}`;
+  const base=new URL('ptw2027-score.html', window.location.href).href;
+  const url=`${base}?verify=${isScore?'score':'certificate'}&${isScore?'report':'cert'}=${encodeURIComponent(id)}`;
   document.getElementById('shareKind').textContent=isScore?'SCORE REPORT · 成绩报告':'VERIFICATION · 证书验证';
   document.getElementById('shareName').textContent=name;
   document.getElementById('shareId').textContent=`${id} · ${sub}`;
@@ -1721,6 +1902,12 @@ function ptwToast(title,sub,ok){
   el.classList.add('show');clearTimeout(window._toastT);
   window._toastT=setTimeout(()=>el.classList.remove('show'),3200);
 }
+
+// === URL parameter auto verification for QR / barcode links ===
+// Examples:
+//   ptw2027-score.html?verify=score&report=PTW-SR-2027-XXXXXXXXXXXX
+//   ptw2027-score.html?verify=certificate&cert=PTW-CERT-2027-XXXXXXXXXX
+initAutoVerifyFromUrl();
 </script>
 <script src="ptw-i18n-fix.js"></script>
 </body>
